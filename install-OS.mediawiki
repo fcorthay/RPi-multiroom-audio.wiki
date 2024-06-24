@@ -1,4 +1,4 @@
-= Install Operating System =
+= Install the OS =
 
 Install the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
 
@@ -8,7 +8,7 @@ As the operating system, choose <code>Raspberry Pi OS (other) > Raspberry Pi OS 
 
 Next, <code>edit settings</code> and:
 * in the tab <code>general</code>
-** set a hostname which will change from one machine to the other
+** set a hostname (e.g. <code>audioAmp</code>) which will change from one machine to the other
 ** set a user name (I suggest <code>amp</code>) and password
 ** don't configure the wireless LAN if you plan to go wired
 * in the tab <code>services</code>
@@ -16,4 +16,14 @@ Next, <code>edit settings</code> and:
 
 Save the settings and write the SD.
 
-When done place the SD into te RPi's slot and power it on.
+When done, insert the SD into the Raspberry Pi (RPi) board and power it on.
+Once the RPi powered-up, one can continue either on the RPi itself, with a keyboard and a screen, or via SSH.
+In the latter case, open a terminal window on your PC and connect (adapting the names):
+ ssh amp@audioAmp.local
+
+Update the operating system:
+ sudo apt update
+ sudo apt list --upgradable 2>/dev/null | cut -d ' ' -f 1
+ sudo apt upgrade -y
+ sudo apt autoremove -y
+
