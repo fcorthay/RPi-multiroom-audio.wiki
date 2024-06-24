@@ -18,14 +18,22 @@ and on [https://mjaggard.github.io/snapcast/ Snapcast] for the distribution.
 == Server ==
 
 The minimal server system consists of a [https://mopidy.com/ Mopidy] music source
-controlled by a [https://mopidy.com/ext/iris/ web interface]
+controlled by its [https://mopidy.com/ext/iris/ web interface]
 and a [https://github.com/badaix/snapcast#server server] distributing the audio to the different rooms.
 
 == Clients ==
 
 The minimal [https://github.com/badaix/snapcast#client client] receives the audio stream and plays it on the amplifier hat.
+Yet a room amplifier also wants to play local music or act as a Bluetooth receiver.
 
-A room amplifier also wants to play local music or act as a Bluetooth receiver.
+Optionally, a [https://github.com/HEnquist/camilladsp Digital Signal Processor] (DSP) might allow to better shape the loudspeakers response to a given room or to split the audio for the different drivers of an active loudspeaker.
 
 Note that the server RPi can also act as one of the clients.
 Also, desktop computers can also be used as clients and play the multiroom audio.
+
+== Audio infrasctructure ==
+
+Working on headless RPi's and mixing functionalities such as server and client operations bases on the support of [https://www.alsa-project.org Advanced Linux Sound Architecture] (ALSA), which is part of the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
+Not only does ALSA provide access to the audio devices, but it allows to mix channels and to distribute a given channel to several devices in parallel.
+
+The setup described here limits itself to ALSA and doesn't make use of higher level systems such as [https://jackaudio.org/ JACK] or [https://www.freedesktop.org/wiki/Software/PulseAudio/ PulseAudio].
