@@ -27,3 +27,6 @@ Update the operating system:
  sudo apt upgrade -y
  sudo apt autoremove -y
 
+Add the <code>amp</code> user to the <code>users</code> group:
+ sudo usermod -G users amp
+ cat /etc/group | grep users
