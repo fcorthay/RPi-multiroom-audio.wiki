@@ -33,7 +33,11 @@ Also, desktop computers can also be used as clients and play the multiroom audio
 
 == Audio infrasctructure ==
 
-Working on headless RPi's and mixing functionalities such as server and client operations bases on the support of [https://www.alsa-project.org Advanced Linux Sound Architecture] (ALSA), which is part of the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
-Not only does ALSA provide access to the audio devices, but it allows to mix channels and to distribute a given channel to several devices in parallel.
+Working on headless RPi's and mixing functionalities such as server and client operations on the same machine
+bases on the support of [https://www.alsa-project.org Advanced Linux Sound Architecture] (ALSA),
+which is part of the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
+Not only does ALSA provide access to the audio devices,
+but it allows to mix channels and to distribute a given channel to several devices in parallel.
 
-The setup described here limits itself to ALSA and doesn't make use of higher level systems such as [https://jackaudio.org/ JACK] or [https://www.freedesktop.org/wiki/Software/PulseAudio/ PulseAudio].
+The setup described here limits itself to ALSA and doesn't make use of higher level systems such as
+[https://jackaudio.org/ JACK] or [https://www.freedesktop.org/wiki/Software/PulseAudio/ PulseAudio].
