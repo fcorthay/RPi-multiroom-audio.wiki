@@ -1,0 +1,19 @@
+= Install Operating System =
+
+Install the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
+
+On a PC, this can be done with the help of the [https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
+
+As the operating system, choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> for a Raspberry&nbsp;Pi&nbsp;3.
+
+Next, <code>edit settings</code> and:
+* in the tab <code>general</code>
+** set a hostname which will change from one machine to the other
+** set a user name (I suggest <code>amp</code>) and password
+** don't configure the wireless LAN if you plan to go wired
+* in the tab <code>services</code>
+** enable SSH
+
+Save the settings and write the SD.
+
+When done place the SD into te RPi's slot and power it on.
