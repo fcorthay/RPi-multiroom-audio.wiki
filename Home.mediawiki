@@ -41,3 +41,13 @@ but it allows to mix channels and to distribute a given channel to several devic
 
 The setup described here limits itself to ALSA and doesn't make use of higher level systems such as
 [https://jackaudio.org/ JACK] or [https://www.freedesktop.org/wiki/Software/PulseAudio/ PulseAudio].
+
+= Installation =
+
+The installation is done in the following steps:
+* the [[install OS|operating system]]
+* the [[install mopidy|sound source]], both on the server and on the clients
+* the [[install snapserver|audio streamer]], typically on the server only
+* the [[install snapclient|multiroom audio receiver]] on the clients
+* the [[install audio path|audio path control]] on the room amplifiers
+* optionally, the [[install DSP|audio signal processing]] on the room amplifiers
