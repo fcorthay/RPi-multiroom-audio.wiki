@@ -4,7 +4,7 @@ Install the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
 
 On a PC, this can be done with the help of the [https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
 
-<del>Choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> ss the operating system</del>
+<del>Choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> as the operating system</del>
 (<code>aplay -l</code> reported <code>no soundcards found</code>).
 For a Raspberry&nbsp;Pi&nbsp;3, choose <code>Raspberry Pi OS (64-bit)</code> as the operating system.
 
