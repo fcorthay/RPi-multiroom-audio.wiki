@@ -20,3 +20,28 @@ sudo chgrp -R users /etc/mopidy
 sudo chmod 775 /etc/mopidy
 sudo chmod 664 /etc/mopidy/*
 </pre>
+
+Update the configuration:
+<pre>
+cat << EOF >> /etc/mopidy/mopidy.conf
+[audio]
+output = alsasink device=$AMPLIFIER_SOUNDCARD
+
+[http]
+hostname = 0.0.0.0
+EOF
+</pre>
+
+Start the service:
+<pre>
+sudo systemctl enable mopidy
+</pre>
+
+Check what is going on:
+<pre>
+sudo service mopidy status | cat
+ps aux | grep -i mopidy  | grep -v grep
+sudo mopidyctl config
+</pre>
+
+Further information is provided in [https://docs.mopidy.com/ the docs].
