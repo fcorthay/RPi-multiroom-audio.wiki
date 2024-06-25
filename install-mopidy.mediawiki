@@ -12,6 +12,7 @@ AMPLIFIER_SOUNDCARD_ID=2  # adapt
 AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
 echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
+speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
 </pre>
 
 Change the volume:
