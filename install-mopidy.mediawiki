@@ -34,7 +34,7 @@ Update the configuration:
 <pre>
 cat << EOF >> /etc/mopidy/mopidy.conf
 [audio]
-output = alsasink device=$AMPLIFIER_SOUNDCARD
+output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD
 
 [http]
 hostname = 0.0.0.0
@@ -43,6 +43,18 @@ hostname = 0.0.0.0
 media_dir = /home/$(whoami)/Music
 included_file_extensions = .flac
 EOF
+</pre>
+
+Within this configuration, the <code>dmix</code> prefix permits audio channel mixing.
+This allows to play to the same device from another application:
+<pre>
+alias play2amp="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$AMPLIFIER_SOUNDCARD' ffplay -autoexit -loglevel quiet"
+play2amp /usr/share/sounds/alsa/Front_Center.wav
+</pre>
+Here, the <code>aplay</code> command, instead of <code>play2amp</code>,
+doesn't work because <code>/usr/share/sounds/alsa/Front_Center.wav</code> is mono, as shown by:
+<pre>
+file /usr/share/sounds/alsa/Front_Center.wav
 </pre>
 
 Start the service:
