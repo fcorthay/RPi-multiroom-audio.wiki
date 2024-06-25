@@ -17,7 +17,7 @@ Next, <code>edit settings</code> and:
 Save the settings and write the SD.
 
 When done, insert the SD into the Raspberry Pi (RPi) board and power it on.
-Once the RPi powered-up, one can continue either on the RPi itself, with a keyboard and a screen, or via SSH.
+Once the RPi powered-up, one can continue either on the RPi itself, with a keyboard and a screen, or headless via SSH.
 In the latter case, open a terminal window on your PC and connect (adapting the names):
  ssh amp@audioAmp.local
 
@@ -30,3 +30,4 @@ Update the operating system:
 Add the <code>amp</code> user to the <code>users</code> group:
  sudo usermod -G users amp
  cat /etc/group | grep users
+ sudo chown amp:users /home/amp
