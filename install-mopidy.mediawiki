@@ -1,17 +1,25 @@
-= Install the music server =
+= Music server =
 
-Look for the available sound cards and play some sound:
+Look for the available sound cards:
 <pre>
 aplay -l
 aplay -l | grep ^card
+</pre>
+
+Play some sound (adapt the card id):
+<pre>
 AMPLIFIER_SOUNDCARD_ID=2  # adapt
 AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
 echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
-aplay /usr/share/sounds/alsa/Front_Center.wav
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 </pre>
 
-Install [https://mopidy.com/ Mopidy]:
+Change the volume:
+<pre>
+alsamixer -D hw:$AMPLIFIER_SOUNDCARD
+</pre>
+
+Install the [https://mopidy.com/ Mopidy] music server:
 <pre>
 sudo apt update
 sudo apt install -y mopidy
@@ -50,9 +58,9 @@ sudo mopidyctl config
 
 Further information is provided in [https://docs.mopidy.com/ the docs].
 
-= Install the user interface =
+= User interface =
 
-Install [https://mopidy.com/ext/iris/ Iris]:
+Install [https://mopidy.com/ext/iris/ Iris] user interface:
 <pre>
 sudo pip3 install --break-system-packages Mopidy-Iris
 sudo pip3 install --break-system-packages Mopidy-Local
@@ -60,4 +68,27 @@ sudo sh -c 'echo "mopidy ALL=NOPASSWD: /usr/local/lib/python3.7/dist-packages/mo
 sudo service mopidy restart
 </pre>
 
-Start a web browser and go to <code>http://<hostname>:6680/iris/</code>.
+Start a web browser and go to <code>http://audioAmp.local:6680/iris/</code> (adapt the hostname).
+
+= Music file library =
+
+Add music files in <code>~/Music</code>.
+
+Provide access to the music library:
+<pre>
+USER='control'
+chgrp users /home/$USER
+chmod 750 /home/$USER
+chgrp -R users /home/$USER/Music
+</pre>
+
+Scan the music library:
+<pre>
+sudo mopidyctl local scan
+</pre>
+
+Check the output in order to verify that the media directory was accessed properly
+and that the files were found.
+
+From the <code>http://audioAmp.local:6680/iris/</code> browser,
+refresh the music list ans start playing some.
