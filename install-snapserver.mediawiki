@@ -9,10 +9,10 @@ sudo chgrp users /etc/snapserver.conf
 sudo chmod 664 /etc/snapserver.conf
 </pre>
 
- nano /etc/snapserver.conf
-and change:
- #bind_to_address = 0.0.0.0
- bind_to_address = ::
+Allow streaming to both IPV4 and IPV6:
+<pre>
+sed -i 's/#bind_to_address = 0.0.0.0/#bind_to_address = 0.0.0.0\nbind_to_address = ::/' /etc/snapserver.conf
+</pre>
 
 Restart Snapserver:
  sudo service snapserver restart
