@@ -1,0 +1,11 @@
+= Install the music server =
+
+Install [https://mopidy.com/ Mopidy]:
+<pre>
+sudo apt update
+sudo apt install -y mopidy
+sudo usermod -a -G users mopidy
+sudo chgrp -R users /etc/mopidy
+sudo chmod 775 /etc/mopidy
+sudo chmod 664 /etc/mopidy/*
+</pre>
