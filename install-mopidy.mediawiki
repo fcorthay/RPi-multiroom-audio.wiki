@@ -1,10 +1,17 @@
 = Install the music server =
 
+Look for the available sound cards and play some sound:
+<pre>
+aplay -l
+aplay /usr/share/sounds/alsa/Front_Center.wav
+aplay /usr/share/sounds/alsa/Front_Center.wav
+</pre>
+
 Install [https://mopidy.com/ Mopidy]:
 <pre>
 sudo apt update
 sudo apt install -y mopidy
-sudo usermod -a -G users mopidy
+sudo usermod -a -G users,video mopidy
 sudo chgrp -R users /etc/mopidy
 sudo chmod 775 /etc/mopidy
 sudo chmod 664 /etc/mopidy/*
