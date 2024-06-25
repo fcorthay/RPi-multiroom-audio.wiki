@@ -76,10 +76,8 @@ Add music files in <code>~/Music</code>.
 
 Provide access to the music library:
 <pre>
-USER='control'
-chgrp users /home/$USER
-chmod 750 /home/$USER
-chgrp -R users /home/$USER/Music
+chmod 750 ~/
+chgrp -R users ~/Music
 </pre>
 
 Scan the music library:
