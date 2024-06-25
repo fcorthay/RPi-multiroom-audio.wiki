@@ -1,0 +1,32 @@
+= Streaming =
+
+Multiroom audio is implemented through [https://mjaggard.github.io/snapcast/ Snapcast].
+
+In order to stream the music, install the Snap server:
+<pre>
+sudo apt install -y snapserver
+sudo chgrp users /etc/snapserver.conf
+sudo chmod 664 /etc/snapserver.conf
+</pre>
+
+ nano /etc/snapserver.conf
+and change:
+ #bind_to_address = 0.0.0.0
+ bind_to_address = ::
+
+Restart Snapserver:
+ sudo service snapserver restart
+
+Change the Mopidy configuration to sink the audio to Snapcast:
+ nano /etc/mopidy/mopidy.conf
+and change:
+ #output = alsasink device=hw:1,0
+ output = audioresample ! audioconvert ! audio/x-raw,rate=48000,channels=2,format=S16LE ! wavenc ! filesink location=/tmp/snapfifo
+
+Restart Mopidy:
+ sudo service mopidy restart
+
+With this, the sound is no more served to the audio output of the machine and it will mute.
+Commands such as
+ aplay /usr/share/sounds/alsa/Front_Center.wav
+work again.
