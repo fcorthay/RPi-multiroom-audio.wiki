@@ -45,3 +45,15 @@ sudo mopidyctl config
 </pre>
 
 Further information is provided in [https://docs.mopidy.com/ the docs].
+
+= Install the user interface =
+
+Install [https://mopidy.com/ext/iris/ Iris]:
+<pre>
+sudo pip3 install --break-system-packages Mopidy-Iris
+sudo pip3 install --break-system-packages Mopidy-Local
+sudo sh -c 'echo "mopidy ALL=NOPASSWD: /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers'
+sudo service mopidy restart
+</pre>
+
+Start a web browser and go to <code>http://<hostname>:6680/iris/</code>.
