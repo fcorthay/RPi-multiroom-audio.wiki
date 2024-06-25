@@ -22,7 +22,6 @@ alsamixer -D hw:$AMPLIFIER_SOUNDCARD
 
 Install the [https://mopidy.com/ Mopidy] music server:
 <pre>
-sudo apt update
 sudo apt install -y mopidy
 sudo usermod -a -G users,video mopidy
 sudo chgrp -R users /etc/mopidy
