@@ -24,12 +24,32 @@ In the latter case, open a terminal window on your PC and connect (adapting the 
  ssh amp@audioAmp.local
 
 Update the operating system:
- sudo apt update
- sudo apt list --upgradable 2>/dev/null | cut -d ' ' -f 1
- sudo apt upgrade -y
- sudo apt autoremove -y
+<pre>
+sudo apt update
+sudo apt list --upgradable 2>/dev/null | cut -d ' ' -f 1
+sudo apt upgrade -y
+sudo apt autoremove -y
+</pre>
+
+Configure the operating system:
+<pre>
+sudo raspi-config
+</pre>
+Change (as you prefer):
+* 1 System Options
+** S5 Boot / Auto Login
+*** B2 Console Autologin
+** S6 Splash Screen
+*** No
+* 2 Display Options
+** D2 Screen Blanking
+*** No
+** D3 VNC resolution
+*** 1280x720
 
 Add the <code>amp</code> user to the <code>users</code> group:
- sudo usermod -G users amp
- cat /etc/group | grep users
- sudo chown amp:users /home/amp
+<pre>
+sudo usermod -G users amp
+cat /etc/group | grep users
+sudo chown amp:users /home/amp
+</pre>
