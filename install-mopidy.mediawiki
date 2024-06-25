@@ -3,8 +3,12 @@
 Look for the available sound cards and play some sound:
 <pre>
 aplay -l
+aplay -l | grep ^card
+AMPLIFIER_SOUNDCARD_ID=2  # adapt
+AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
+echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
 aplay /usr/share/sounds/alsa/Front_Center.wav
-aplay /usr/share/sounds/alsa/Front_Center.wav
+aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 </pre>
 
 Install [https://mopidy.com/ Mopidy]:
