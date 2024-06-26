@@ -63,19 +63,6 @@ sudo hostnamectl deployment development
 hostnamectl status
 </pre>
 
-=== Amplifier soundcard ===
-
-In order to declare the amplifier hat as an [https://www.alsa-project.org ALSA] soundcard,
-one usually has to edit <code>/boot/firmware/config.txt</code>.
-Yet some get automatically discovered by the RPi OS.
-
-Check if the amplifier hat has been discovered:
-<pre>
-aplay -l | grep ^card
-</pre>
-
-If you don't find the amplifier in the list, install it as described by its manufacturer.
-
 === Loopback device ===
 
 In order to pipe audio streams from one application to the other,
@@ -90,9 +77,28 @@ snd-timer
 snd-pcm
 snd-aloop
 EOF'
+sudo modprobe snd-aloop
 </pre>
 
-This will, after the next reboot, reveal a new sound card called <code>Loopback</code>.
+This will, reveal a new sound card called <code>Loopback</code>.
+
+=== Amplifier soundcard ===
+
+In order to declare the amplifier hat as an [https://www.alsa-project.org ALSA] soundcard,
+one usually has to edit <code>/boot/firmware/config.txt</code>.
+Yet some get automatically discovered by the RPi OS.
+
+Check if the amplifier hat has been discovered:
+<pre>
+aplay -l | grep ^card
+</pre>
+
+If you don't find the amplifier in the list, install it as described by its manufacturer.
+
+Check the amplifier's capacities:
+<pre>
+aplay -l | grep ^card | grep -v Headphones | grep -v vc4hdmi | grep -v Loopback
+</pre>
 
 === Locales ===
 
