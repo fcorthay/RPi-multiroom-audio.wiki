@@ -1,6 +1,7 @@
 = Install the OS =
 
-Install the [https://www.raspberrypi.com/software/ Raspberry Pi OS].
+The very first step is to install [https://www.raspberrypi.com/software/ Raspberry Pi OS].
+In the present case, it is a <i>Debian GNU/Linux 12 (bookworm)</i>.
 
 == On a PC ==
 
@@ -54,6 +55,31 @@ Change (as you prefer):
 *** No
 ** D3 VNC resolution
 *** 1280x720
+
+Provide further information about the machine:
+<pre>
+sudo hostnamectl chassis embedded
+sudo hostnamectl deployment development
+hostnamectl status
+</pre>
+
+=== Loopback device ===
+
+In order to pipe audio streams from one application to the other,
+we might want to use [https://www.alsa-project.org ALSA] loopback.
+
+Install this anyway:
+<pre>
+sudo bash -c 'cat << EOF > /etc/modules-load.d/aloop.conf
+# alsa loopback
+snd
+snd-timer
+snd-pcm
+snd-aloop
+EOF'
+</pre>
+
+This will, after the next reboot, reveal a new sound card called <code>Loopback</code>.
 
 === Locales ===
 
