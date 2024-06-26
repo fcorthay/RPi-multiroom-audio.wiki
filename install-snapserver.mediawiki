@@ -11,11 +11,15 @@ sudo chmod 664 /etc/snapserver.conf
 
 Allow streaming to both IPV4 and IPV6:
 <pre>
-sed -i 's/#bind_to_address = 0.0.0.0/#bind_to_address = 0.0.0.0\nbind_to_address = ::/' /etc/snapserver.conf
+ORIGINAL='#bind_to_address = 0.0.0.0'
+REPLACEMENT="$ORIGINAL\nbind_to_address = ::"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
 Restart Snapserver:
- sudo service snapserver restart
+<pre>
+sudo service snapserver restart
+</pre>
 
 Change the Mopidy configuration to sink the audio to Snapcast:
  nano /etc/mopidy/mopidy.conf
