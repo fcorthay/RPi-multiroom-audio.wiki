@@ -1,5 +1,7 @@
 = Streaming =
 
+== Server ==
+
 Multiroom audio is implemented through [https://mjaggard.github.io/snapcast/ Snapcast].
 
 In order to stream the music, install the Snap server:
@@ -29,9 +31,11 @@ ALSA_LOOPBACK_PLAYBACK_DEVICE='Loopback,1'
 
 For this, we have to change the audio stream source:
 <pre>
-
 ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
-REPLACEMENT="#$ORIGINAL\nalsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+ORIGINAL=${ORIGINAL////\\/}
+REPLACEMENT=${REPLACEMENT//&/\\&}
+REPLACEMENT=${REPLACEMENT////\\/}
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
@@ -46,6 +50,29 @@ Restart Snapserver:
 <pre>
 sudo service snapserver restart
 </pre>
+
+== Test ==
+
+For a quick test, install [https://play.google.com/store/apps/details?id=de.badaix.snapcast&hl=en&gl=US Snapcast on Android]
+or [https://apps.apple.com/jm/app/snapcast-client/id1552559653 Snapcast on iOS].
+
+Play a file on the <code>Loopback device </code>:
+<pre>
+ALSA_LOOPBACK_CAPTURE_DEVICE='Loopback,0'
+alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='hw:$ALSA_LOOPBACK_CAPTURE_DEVICE,0' ffplay -autoexit -loglevel quiet"
+play2loop ~/Music/someFile.flac
+</pre>
+
+Check the RPi's address:
+<pre>
+ifconfig | grep -A 2 eth0
+</pre>
+
+Setup the snapcast client on the mobile device accordingly and play what is being streamed.
+
+= Mopidy =
+
+<i>In progress...</i>
 
 Change the Mopidy configuration to sink the audio to Snapcast:
  nano /etc/mopidy/mopidy.conf
