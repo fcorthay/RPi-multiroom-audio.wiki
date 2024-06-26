@@ -49,6 +49,7 @@ cat /etc/group | grep ^audio
 Restart Snapserver:
 <pre>
 sudo service snapserver restart
+sudo service snapserver status | cat
 </pre>
 
 == Test ==
@@ -68,7 +69,7 @@ Check the RPi's address:
 ifconfig | grep -A 2 eth0
 </pre>
 
-Setup the snapcast client on the mobile device accordingly and play what is being streamed.
+Dedine the snapcast server on the mobile device accordingly and play what is being streamed.
 
 = Mopidy =
 
