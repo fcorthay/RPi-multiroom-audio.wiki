@@ -18,6 +18,8 @@ speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
 Change the volume:
 <pre>
 alsamixer -D hw:$AMPLIFIER_SOUNDCARD
+amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
+amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset 'Digital' 10+
 </pre>
 
 Install the [https://mopidy.com/ Mopidy] music server:
