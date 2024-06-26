@@ -22,14 +22,12 @@ The basic source for <code>snapserver</code> is a [https://en.wikipedia.org/wiki
 However we will be using the [https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#alsa capture from ALSA]
 using the <code>loopback</code> device.
 
-Define the audio channels:
+Retreive the ALSA loopback audio channels from the configuration:
 <pre>
-SNAPSERVER_LOOPBACK_SUBDEVICE='0'
-ALSA_LOOPBACK_CAPTURE_DEVICE='Loopback,0'
-ALSA_LOOPBACK_PLAYBACK_DEVICE='Loopback,1'
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
 
-For this, we have to change the audio stream source:
+With this, we can change the audio stream source in the snapserver configuration:
 <pre>
 ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
 REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
@@ -59,8 +57,6 @@ or [https://apps.apple.com/jm/app/snapcast-client/id1552559653 Snapcast on iOS].
 
 Play a file on the <code>Loopback device </code>:
 <pre>
-SNAPSERVER_LOOPBACK_SUBDEVICE='0'
-ALSA_LOOPBACK_CAPTURE_DEVICE='Loopback,0'
 alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar 4800 -autoexit -nodisp -loglevel quiet"
 play2loop ~/Music/someFile.flac
 </pre>
