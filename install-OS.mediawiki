@@ -105,7 +105,13 @@ AMPLIFIER_CAPACITIES=`aplay -v -D hw:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/
 echo -e "$AMPLIFIER_CAPACITIES"
 </pre>
 
-These 3&nbsp;parameters will allow you to decide the audio characteristics of the system.
+These parameters will allow to decide the audio characteristics of the system.
+Save them for future use:
+<pre>
+cd ~/Documents/
+git clone https://github.com/fcorthay/RPi-multiroom-audio.git
+nano ~/Documents/configuration.bash
+</pre>
 
 === Locales ===
 
