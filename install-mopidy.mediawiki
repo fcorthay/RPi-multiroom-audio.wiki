@@ -102,3 +102,9 @@ and that the files were found.
 
 From the <code>http://audioAmp.local:6680/iris/</code> browser,
 refresh the music list ans start playing some.
+
+In order to to automatically resume after a reboot,
+install the [https://mopidy.com/ext/autoplay/ Autoplay] extension:
+<pre>
+sudo python3 -m pip install --break-system-packages Mopidy-Autoplay
+</pre>
