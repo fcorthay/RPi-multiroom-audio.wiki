@@ -16,6 +16,32 @@ REPLACEMENT="$ORIGINAL\nbind_to_address = ::"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
+The basic source for <code>snapserver</code> is a [https://en.wikipedia.org/wiki/Named_pipe FIFO].
+However we will be using the [https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#alsa capture from ALSA]
+using the <code>loopback</code> device.
+
+Define the audio channels:
+<pre>
+SNAPSERVER_LOOPBACK_SUBDEVICE='0'
+ALSA_LOOPBACK_CAPTURE_DEVICE='Loopback,0'
+ALSA_LOOPBACK_PLAYBACK_DEVICE='Loopback,1'
+</pre>
+
+For this, we have to change the audio stream source:
+<pre>
+
+ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
+REPLACEMENT="#$ORIGINAL\nalsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
+</pre>
+
+We also have to add the <code>snapserver</code> user to the <code>audio</code> group:
+<pre>
+SNAPSERVER_USER=`cat /lib/systemd/system/snapserver.service | grep ^User | cut -d '=' -f 2`
+sudo usermod -a -G audio $SNAPSERVER_USER
+cat /etc/group | grep ^audio
+</pre>
+
 Restart Snapserver:
 <pre>
 sudo service snapserver restart
