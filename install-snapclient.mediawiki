@@ -1,0 +1,33 @@
+Install the Snap client:
+<pre>
+sudo apt install -y snapclient
+sudo chgrp users /etc/default/snapclient
+sudo chmod 664 /etc/default/snapclient
+</pre>
+
+Configure the client:
+<pre>
+SOUNDCARD='sndrpijustboomd'
+SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $SOUNDCARD"
+echo $SNAPCLIENT_OPTIONS
+</pre>
+
+Find the sound card name and configure the Snap client:
+ snapclient -l | grep ': '
+ 
+
+ nano /etc/default/snapclient
+and change (adapting the names, <code>localhost</code> being <code>127.0.0.1</code>):
+ #SNAPCLIENT_OPTS=""
+ SNAPCLIENT_OPTS="--host <i>machineName</i> --soundcard <i>soundCardName</i>"
+
+If the host name is not provided, the Snap client automatically searches for a possible server.
+
+Restart the snap client:
+ sudo service snapclient restart
+
+Check how it is working:
+ ps aux | grep snap | grep -v store | grep -v grep
+ sudo service snapclient status | cat
+
+Obviously, the machine serving the music can also host a client and play it.
