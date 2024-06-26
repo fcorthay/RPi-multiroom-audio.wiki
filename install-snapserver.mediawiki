@@ -1,6 +1,4 @@
-= Streaming =
-
-== Server ==
+= Server =
 
 Multiroom audio is implemented through [https://mjaggard.github.io/snapcast/ Snapcast].
 
@@ -50,7 +48,7 @@ sudo service snapserver restart
 sudo service snapserver status | cat
 </pre>
 
-== Test ==
+= Test =
 
 For a quick test, install [https://play.google.com/store/apps/details?id=de.badaix.snapcast&hl=en&gl=US Snapcast on Android]
 or [https://apps.apple.com/jm/app/snapcast-client/id1552559653 Snapcast on iOS].
