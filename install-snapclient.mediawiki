@@ -1,8 +1,8 @@
-= Audio outout =
+= Audio output =
 
-The <code>snapclient</code> doesn't share its audio output using the ALSA <code>dmix</code>
-(at least as to my knowledge),
-so we have to disconnect <code>mopidy</code> from the amplifier card.
+The <code>snapclient</code> doesn't share its audio output using the ALSA <code>dmix</code> mechanism
+(at least as to my knowledge).
+So if we have <code>mopidy</code> playing on the machine, we have to disconnect it from the amplifier card.
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
@@ -10,6 +10,9 @@ REPLACEMENT="#$ORIGINAL\noutput = alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DE
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
 sudo service mopidy restart
 </pre>
+
+If <code>snapserver</code> has been installed and the streaming test has been done with a mobile device,
+the <code>mopidy</code> audio should now pay on this device.
 
 = Multiroom receiver =
 
@@ -24,7 +27,6 @@ Configure the client:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $AMPLIFIER_SOUNDCARD"
-echo $SNAPCLIENT_OPTIONS
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/default/snapclient
@@ -40,5 +42,3 @@ Check how it is working:
 ps aux | grep snap | grep -v grep
 sudo service snapclient status | cat
 </pre>
-
-Obviously, the machine serving the music can also host a client and play it.
