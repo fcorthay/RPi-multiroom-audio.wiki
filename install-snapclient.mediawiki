@@ -1,3 +1,18 @@
+= Audio outout =
+
+The <code>snapclient</code> doesn't share its audio output using the ALSA <code>dmix</code>
+(at least as to my knowledge),
+so we have to disconnect <code>mopidy</code> from the amplifier card.
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
+REPLACEMENT="#$ORIGINAL\noutput = alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
+sudo service mopidy restart
+</pre>
+
+= Multiroom receiver =
+
 Install the Snap client:
 <pre>
 sudo apt install -y snapclient
