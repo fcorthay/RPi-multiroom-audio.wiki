@@ -10,6 +10,9 @@ Configure the client:
 SOUNDCARD='sndrpijustboomd'
 SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $SOUNDCARD"
 echo $SNAPCLIENT_OPTIONS
+ORIGINAL='SNAPCLIENT_OPTS=""'
+REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/default/snapclient
 </pre>
 
 Find the sound card name and configure the Snap client:
