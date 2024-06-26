@@ -45,6 +45,11 @@ cat /etc/group | grep ^audio
 Restart Snapserver:
 <pre>
 sudo service snapserver restart
+</pre>
+
+Check how it is working:
+<pre>
+ps aux | grep snap | grep -v grep
 sudo service snapserver status | cat
 </pre>
 
