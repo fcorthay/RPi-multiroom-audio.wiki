@@ -97,8 +97,15 @@ If you don't find the amplifier in the list, install it as described by its manu
 
 Check the amplifier's capacities:
 <pre>
-aplay -l | grep ^card | grep -v Headphones | grep -v vc4hdmi | grep -v Loopback
+AMPLIFIER_DEVICE=`aplay -l | grep ^card | grep -v Headphones | grep -v vc4hdmi | grep -v Loopback`
+AMPLIFIER_SOUNDCARD_ID=`echo $AMPLIFIER_DEVICE | cut -d ' ' -f 2 | tr -d :`
+AMPLIFIER_SOUNDCARD=`echo $AMPLIFIER_DEVICE | cut -d ' ' -f 3`
+echo "amplifier soundcard is card $AMPLIFIER_SOUNDCARD_ID, $AMPLIFIER_SOUNDCARD"
+AMPLIFIER_CAPACITIES=`aplay -v -D hw:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1 | grep -iE '^format|^rate|^channels'`
+echo -e "$AMPLIFIER_CAPACITIES"
 </pre>
+
+These 3&nbsp;parameters will allow you to decide the audio characteristics of the system.
 
 === Locales ===
 
