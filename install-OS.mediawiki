@@ -63,6 +63,19 @@ sudo hostnamectl deployment development
 hostnamectl status
 </pre>
 
+=== Amplifier soundcard ===
+
+In order to declare the amplifier hat as an [https://www.alsa-project.org ALSA] soundcard,
+one usually has to edit <code>/boot/firmware/config.txt</code>.
+Yet some get automatically discovered by the RPi OS.
+
+Check if the amplifier hat has been discovered:
+<pre>
+aplay -l | grep ^card
+</pre>
+
+If you don't find the amplifier in the list, install it as described by its manufacturer.
+
 === Loopback device ===
 
 In order to pipe audio streams from one application to the other,
