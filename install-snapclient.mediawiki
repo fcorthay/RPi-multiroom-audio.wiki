@@ -5,32 +5,32 @@ sudo chgrp users /etc/default/snapclient
 sudo chmod 664 /etc/default/snapclient
 </pre>
 
+Check for the amplifier sound card id:
+<pre>
+aplay -l | grep ^card
+</pre>
+
 Configure the client:
 <pre>
+AMPLIFIER_SOUNDCARD_ID=3  # adapt
+AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
 SOUNDCARD='sndrpijustboomd'
-SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $SOUNDCARD"
+SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $AMPLIFIER_SOUNDCARD"
 echo $SNAPCLIENT_OPTIONS
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/default/snapclient
 </pre>
 
-Find the sound card name and configure the Snap client:
- snapclient -l | grep ': '
- 
-
- nano /etc/default/snapclient
-and change (adapting the names, <code>localhost</code> being <code>127.0.0.1</code>):
- #SNAPCLIENT_OPTS=""
- SNAPCLIENT_OPTS="--host <i>machineName</i> --soundcard <i>soundCardName</i>"
-
-If the host name is not provided, the Snap client automatically searches for a possible server.
-
 Restart the snap client:
- sudo service snapclient restart
+<pre>
+sudo service snapclient restart
+</pre>
 
 Check how it is working:
- ps aux | grep snap | grep -v store | grep -v grep
- sudo service snapclient status | cat
+<pre>
+ps aux | grep snap | grep -v grep
+sudo service snapclient status | cat
+</pre>
 
 Obviously, the machine serving the music can also host a client and play it.
