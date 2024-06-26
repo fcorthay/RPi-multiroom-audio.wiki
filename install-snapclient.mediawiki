@@ -5,16 +5,9 @@ sudo chgrp users /etc/default/snapclient
 sudo chmod 664 /etc/default/snapclient
 </pre>
 
-Check for the amplifier sound card id:
-<pre>
-aplay -l | grep ^card
-</pre>
-
 Configure the client:
 <pre>
-AMPLIFIER_SOUNDCARD_ID=3  # adapt
-AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
-SOUNDCARD='sndrpijustboomd'
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $AMPLIFIER_SOUNDCARD"
 echo $SNAPCLIENT_OPTIONS
 ORIGINAL='SNAPCLIENT_OPTS=""'
