@@ -6,10 +6,9 @@ aplay -l
 aplay -l | grep ^card
 </pre>
 
-Play some sound (adapt the card id):
+Play some sound:
 <pre>
-AMPLIFIER_SOUNDCARD_ID=2  # adapt
-AMPLIFIER_SOUNDCARD=`aplay -l | grep "^card $AMPLIFIER_SOUNDCARD_ID" | cut -d ' ' -f 3`
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
