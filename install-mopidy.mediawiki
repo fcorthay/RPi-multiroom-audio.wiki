@@ -1,3 +1,6 @@
+This documentation bases on the [https://docs.mopidy.com/latest/installation/ Mopidy documentation].
+It consists of a small excerpt targeted to a Raspberry Pi (RPi) with an audio amplifier hat.
+
 = Music server =
 
 Look for the available sound cards:
