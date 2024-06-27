@@ -71,20 +71,72 @@ ifconfig | grep -A 2 eth0
 
 Dedine the snapcast server on the mobile device accordingly and play what is being streamed.
 
-= Mopidy =
+= Remote control =
 
-<i>In progress...</i>
+<code>Snapcast</code> can be controlled per <i>JavaScript Object Notation - Remote Procedure Call</i> ([https://www.jsonrpc.org/ JSON-RPC]).
 
-Change the Mopidy configuration to sink the audio to Snapcast:
- nano /etc/mopidy/mopidy.conf
-and change:
- #output = alsasink device=hw:1,0
- output = audioresample ! audioconvert ! audio/x-raw,rate=48000,channels=2,format=S16LE ! wavenc ! filesink location=/tmp/snapfifo
+For complex objects to be displayed in a terminal, install [https://jqlang.github.io/jq/ jq]:
+<pre>
+sudo apt install -y jq
+</pre>
 
-Restart Mopidy:
- sudo service mopidy restart
+== Command line ==
 
-With this, the sound is no more served to the audio output of the machine and it will mute.
-Commands such as
- aplay /usr/share/sounds/alsa/Front_Center.wav
-work again.
+Making a JSON-RPC request can be done using [https://curl.se/ curl] in a terminal.
+
+The Snapcast Application Programming Interface (API) is documented in the [https://github.com/badaix/snapcast/blob/develop/doc/json_rpc_api/control.md GitHub documentation].
+
+Getting the server status allows, among others, to get the client ids:
+<pre>
+curl -s -d '{"jsonrpc":"2.0", "id":1, "method":"Server.GetStatus"}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc | jq
+</pre>
+
+The client ids seem to be their MAC address.
+The client locally playing has <code>"id": "00:00:00:00:00:00"</code>.
+
+Get a client's volume:
+<pre>
+curl -s -d '{"jsonrpc":"2.0", "id":1, "method":"Client.GetStatus", "params":{"id":"00:00:00:00:00:00"}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc | jq | grep -A 3 volume
+</pre>
+
+Set a client's volume and mute status:
+<pre>
+curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params":{"id":"00:00:00:00:00:00", "volume":{"muted":false, "percent":75}}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
+</pre>
+
+Set a client's volume only:
+<pre>
+curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params":{"id":"00:00:00:00:00:00", "volume":{"percent":50}}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
+</pre>
+
+Mute a client's sound:
+<pre>
+curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params":{"id":"00:00:00:00:00:00", "volume":{"muted":true}}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
+</pre>
+
+== Python ==
+
+Here a [https://www.python.org/ Python] example for a Snapcast request:
+<pre>
+#!/usr/bin/env python3
+import json
+import requests
+
+SNAP_SERVER_NAME='localhost'
+SNAP_SERVER_PORT=1780
+
+url = "http://%s:%d/jsonrpc" % (SNAP_SERVER_NAME, SNAP_SERVER_PORT)
+request_id = 0
+payload = {'jsonrpc': '2.0', 'id': request_id}
+
+payload['method'] = 'Server.GetStatus'
+response = requests.post(url, data=json.dumps(payload)).json()
+request_id = request_id + 1
+
+groups_info = response['result']['server']['groups']
+for group_info in groups_info :
+    for client_info in group_info['clients'] :
+        client_name = client_info['host']['name']
+        client_id = client_info['id']
+        print("%s : %s" % (client_name, client_id))
+</pre>
