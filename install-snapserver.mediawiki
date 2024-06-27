@@ -1,6 +1,8 @@
+This documentation bases on the [https://github.com/badaix/snapcast#Snapcast Snapcast documentation].
+
 = Server =
 
-Multiroom audio is implemented through [https://mjaggard.github.io/snapcast/ Snapcast].
+Multiroom audio is implemented through [https://github.com/badaix/snapcast Snapcast].
 
 In order to stream the music, install the Snap server:
 <pre>
