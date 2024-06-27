@@ -110,14 +110,14 @@ install the [https://mopidy.com/ext/autoplay/ Autoplay] extension:
 sudo python3 -m pip install --break-system-packages Mopidy-Autoplay
 </pre>
 
-= Command line control =
+= Remote control =
 
 <code>Mopidy</code> can be controlled per <i>JavaScript Object Notation - Remote Procedure Call</i> ([https://www.jsonrpc.org/ JSON-RPC]).
 Making a JSON-RPC request can be done using [https://curl.se/ curl] in a terminal.
 
 The mopidy Application Programming Interface (API) is documented in the [https://docs.mopidy.com/latest/api/#basics online documentation].
 
-Here some examples:
+Here some examples sent from a terminal:
 <pre>
 curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.playback.get_state"}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
 </pre>
