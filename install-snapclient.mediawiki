@@ -16,6 +16,8 @@ the <code>mopidy</code> audio should now pay on this device.
 
 = Multiroom receiver =
 
+== Install ==
+
 Install the Snap client:
 <pre>
 sudo apt install -y snapclient
@@ -42,3 +44,19 @@ Check how it is working:
 ps aux | grep snap | grep -v grep
 sudo service snapclient status | cat
 </pre>
+
+== Change audio stream ==
+
+Changing the snapcast stream can be done by modifying the settings and restarting <code>snapclient</code>:
+<pre>
+MULTIROOM_SNAPCAST_SERVER='AnotherRPi.local'
+sudo sed -i "s/--host [^ ]*/--host $MULTIROOM_SNAPCAST_SERVER/" /etc/default/snapclient
+sudo service snapclient restart
+
+sudo sed -i "s/--host [^ ]*/--host localhost/" /etc/default/snapclient
+sudo service snapclient restart
+</pre>
+
+In the repository:
+* <code>configuration.bash</code> allows to specify the multiroom server's name (use with: <code>source ~/Documents/RPi-multiroom-audio/configuration.bash</code>)
+* <code>Snapcast/changeServer.bash</code> executes the afore mentioned commands.
