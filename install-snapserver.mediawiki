@@ -142,3 +142,8 @@ for group_info in groups_info :
         client_id = client_info['id']
         print("%s : %s" % (client_name, client_id))
 </pre>
+
+
+In the repository:
+* <code>Snapcast/getStatus.bash</code> performs the above request with additional bells and whistles
+* <code>Snapcast/setVolume.bash</code> allows to change the volume of one of the snapserver's clients
