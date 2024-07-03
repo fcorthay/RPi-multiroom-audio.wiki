@@ -1,7 +1,7 @@
 This documentation bases on the [https://docs.mopidy.com/latest/installation/ Mopidy documentation].
 It consists of a small excerpt targeted to a Raspberry Pi (RPi) with an audio amplifier hat.
 
-= Music server =
+= Audio system =
 
 Look for the available sound cards:
 <pre>
@@ -23,6 +23,8 @@ alsamixer -D hw:$AMPLIFIER_SOUNDCARD
 amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
 amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset 'Digital' 10+
 </pre>
+
+= Music server =
 
 Install the [https://mopidy.com/ Mopidy] music server:
 <pre>
