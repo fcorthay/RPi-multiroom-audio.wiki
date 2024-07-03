@@ -1,0 +1,60 @@
+The <code>Management/showInstallation.bash</code> script displays which pieces of the system described here have been installed
+and how the audio flows within the Raspberry Pi (RPi).
+
+A reference RPi image can be placed on all RPi's in the system.
+Yet from one room amplifier to another, some changes may have to be done.
+
+= Hostname =
+
+Obviously, every RPi on the same network want a different hostname.
+
+Changing the hostname can be done using the RPi configuration editor:
+<pre>
+sudo raspi-config
+  1 System Options
+    S4 Hostname
+</pre>
+
+Another option is to use the <code>hostname</code> command.
+
+Check the result:
+<pre>
+hostname -f
+cat /etc/hosts
+cat /etc/hostname
+</pre>
+
+= Ethernet settings =
+
+== Disable wi-fi ==
+
+If it isn't automatically mounted, mount the <code>/boot/firmware</code> partition:
+ mount | grep firmware
+ sudo mount /boot/firmware/
+
+Disable wi-fi by editing the configuration file:
+ sudo nano /boot/firmware/config.txt
+and add:
+ # Disable wi-fi
+ dtoverlay=disable-wifi
+
+Reboot to apply the change.
+
+== Static Ethernet address ==
+
+From Raspberry Pi OS Bookworm, networking is controlled by <i>NetworkManager</i>
+and its command-line tool <code>nmcli</code>.
+ nmcli -p connection show | cat
+ nmcli device show eth0
+
+Change IP address (adapt to your needs):
+ sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.50/24 ipv4.method manual
+ sudo nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
+ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
+
+Reboot to apply the settings.
+Alternatley, if working directly on the machine:
+ sudo nmcli c down "Wired connection 1" && sudo nmcli c up "Wired connection 1"
+ sudo nmcli connection show "Wired connection 1" | grep -v '\-\-'
+
+= Soundcard =
