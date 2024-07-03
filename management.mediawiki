@@ -62,6 +62,7 @@ sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.50/24
 sudo nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
 sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 </pre>
+This can be done by <code>Management/setIpAddress.bash</code>. <i>to be terminated and tested</i>
 
 Reboot to apply the settings.
 Alternatley, if working directly on the machine:
