@@ -58,3 +58,23 @@ Alternatley, if working directly on the machine:
  sudo nmcli connection show "Wired connection 1" | grep -v '\-\-'
 
 = Soundcard =
+
+Not all RPi's necessarily have the same amplifier hat.
+
+Being at the end of the audio chain, the soundcard is driven by either <code>mopidy</code>, <code>snapclient</code> or <code>CamillDSP</code>.
+
+Check the soundcard's name:
+<pre>
+aplay -l | grep ^card
+</pre>
+
+Check which application drives the soundcard (adapt the path):
+<pre>
+~/Documents/RPi-multiroom-audio/Management/showInstallation.bash
+</pre>
+
+Change the application's service configuration file and restart the service (adapt):
+<pre>
+service=snapclient
+sudo $service restart
+</pre>
