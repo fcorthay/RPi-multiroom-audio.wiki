@@ -29,6 +29,7 @@ cat /etc/hostname
 </pre>
 
 Bizarrely, both methods don't update <code>127.0.1.1</code> in <code>/etc/hosts</code>.
+Yet this is mandatory for changing to a fixed IP address.
 
 = Ethernet settings =
 
