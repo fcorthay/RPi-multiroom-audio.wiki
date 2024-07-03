@@ -16,6 +16,10 @@ sudo raspi-config
 </pre>
 
 Another option is to use the <code>hostname</code> command.
+<pre>
+newName=amp-lounge
+hostnamectl set-hostname $newName
+</pre>
 
 Check the result:
 <pre>
@@ -23,6 +27,8 @@ hostname -f
 cat /etc/hosts
 cat /etc/hostname
 </pre>
+
+Bizarrely, both methods don't update <code>127.0.1.1</code> in <code>/etc/hosts</code>.
 
 = Ethernet settings =
 
@@ -36,7 +42,7 @@ sudo mount /boot/firmware/
 
 Disable wi-fi by editing the configuration file:
 <pre>
- sudo nano /boot/firmware/config.txt
+sudo nano /boot/firmware/config.txt
 </pre>
 and add:
 <pre>
