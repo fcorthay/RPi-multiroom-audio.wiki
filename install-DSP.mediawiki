@@ -1,0 +1,20 @@
+A Digital Signal Processor (DSP) allows to shape the audio sent to the loudspeakers.
+This includes, amongst others, to:
+* adapt the frequency response of the the loudspeaker boxes
+* split the audio signal into a lower frequency range for the bass driver and a higher frequency range for the tweeter
+
+= Loudspeaker test =
+
+In order to test the audio of a loudspeaker (together with its amplifier), one can inject an audio signal to it
+and record its output with the help of a microphone.
+Possible test signals are:
+* a signal containing all audio frequencies such as
+** a [https://en.wikipedia.org/wiki/White_noise white noise]
+** a [https://en.wikipedia.org/wiki/Sinc_function cardinal sine] or <i>sinc</i> function
+* a signal sweeping trough a given set of frequencies
+
+The following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
+<pre>
+~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py
+</pre>
+
