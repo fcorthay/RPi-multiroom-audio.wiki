@@ -16,11 +16,12 @@ Possible test signals are:
 Building test files and analyzing recorded sound requires the following libraries:
 <pre>
 sudo apt install -y python3-scipy
+sudo apt install -y python3-matplotlib
 </pre>
 
 With that, the following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
 <pre>
-~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py -s 1 -e 8 -w -v
+~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py -s 1 -e 8 -d 0.5 -w -v
 </pre>
 
 If <code>mopidy</code> is playing to the loopback device, the generated audio file can be played over it:
