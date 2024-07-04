@@ -105,7 +105,19 @@ Check which application drives the soundcard (adapt the path):
 ~/Documents/RPi-multiroom-audio/Management/showInstallation.bash
 </pre>
 
-Change the application's service configuration file and restart the service (adapt):
+Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
+and update the environment variable:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+</pre>
+
+Change the application's service configuration file.
+In the case of <code>snapclient</code>:
+<pre>
+sudo sed -i -E "s/^(SNAPCLIENT_OPTS=.*--soundcard\s+)[a-zA-Z]*/\1$AMPLIFIER_SOUNDCARD/" /etc/default/snapclient
+</pre>
+
+Restart the service (adapt):
 <pre>
 service=snapclient
 sudo $service restart
