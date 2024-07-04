@@ -13,7 +13,12 @@ Possible test signals are:
 ** a [https://en.wikipedia.org/wiki/Sinc_function cardinal sine] or <i>sinc</i> function
 * a signal sweeping trough a given set of frequencies
 
-The following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
+Building test files and analyzing recorded sound requires the following libraries:
+<pre>
+sudo apt install -y python3-scipy
+</pre>
+
+With that, the following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
 <pre>
 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py
 </pre>
