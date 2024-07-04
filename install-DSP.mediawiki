@@ -20,6 +20,10 @@ sudo apt install -y python3-scipy
 
 With that, the following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
 <pre>
-~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py
+~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py -s 1 -e 8 -w -v
 </pre>
 
+If <code>mopidy</code> is playing to the loopback device, the generated audio file can be played over it:
+<pre>
+sudo aplay -D dmix:Loopback,0,0 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/octave-1-8.wav
+</pre>
