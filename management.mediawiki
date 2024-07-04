@@ -122,3 +122,35 @@ Restart the service (adapt):
 service=snapclient
 sudo $service restart
 </pre>
+
+= Load =
+
+== CPU ==
+
+The CPU load of the different applications can be seen with the command:
+<pre>
+top
+</pre>
+
+On a RPi 3, the average load is:
+* mopidy : 6-7 %
+* snapserver : 6-7 %
+* snapclient : 2-3 %
+
+== Memory ==
+
+The memory usage is shown by:
+<pre>
+cat /proc/meminfo
+</pre>
+
+On a RPi 3 with 1&nbsp;GB RAM, it is of 32&nbsp;MB.
+
+== Swap ==
+
+The swap usage is shown by:
+<pre>
+swapon -s
+</pre>
+
+On the RPi 3, it is zero.
