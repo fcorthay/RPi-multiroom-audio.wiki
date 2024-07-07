@@ -40,3 +40,6 @@ arecord -D plughw:$microphone --format S16_LE --duration 80 record.wav
 In the repository, the scripts:
 * <code>LoudspeakerTest/analyseOctave.bash</code> creates a sound file with the 12+1 (or 7+1) notes of an octave, plays it on the sound card and records the loudspeaker's output
 * <code>LoudspeakerTest/analyseAll.bash</code> does this for octaves 1&nbsp;to&nbsp;8
+
+The following picture shows the sound file for octave&nbsp;1 with the white notes only:
+<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/octave-1.png?sanitize=true">
