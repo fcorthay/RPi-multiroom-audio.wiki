@@ -43,3 +43,12 @@ In the repository, the scripts:
 
 The following picture shows the sound file for octave&nbsp;1 with the white notes only:
 <img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/octave-1.png?sanitize=true">
+
+The following picture shows the sound file for octave&nbsp;3:
+<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/octave-3.png">
+
+And the next picture shows the recorded wave:
+<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/record-3.png">
+
+Obviously, there is a transient and then a steady-state response for each note change.
+Yet, the most impressive fact is how the amplitudes of the different notes (here in linear scale) can differ one from another.
