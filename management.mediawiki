@@ -34,7 +34,7 @@ Yet this is mandatory for changing to a fixed IP address.
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
 newName='amp-lounge'
-~/Documents/RPi-multiroom-audio/Management/setHostname.bash $newName
+sudo ~/Documents/RPi-multiroom-audio/Management/setHostname.bash $newName
 </pre>
 
 = Ethernet settings =
@@ -79,7 +79,7 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 This can be done by (adapt the address and the path):
 <pre>
 newAddress='192.168.1.50'
-~/Documents/RPi-multiroom-audio/Management/setIpAddress.bash $newAddress
+sudo ~/Documents/RPi-multiroom-audio/Management/setIpAddress.bash $newAddress
 </pre>
 
 Reboot to apply the settings.
