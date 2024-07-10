@@ -135,3 +135,9 @@ curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.playback.play"}' -H
 <pre>
 curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.tracklist.set_repeat", "params": [true]}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
 </pre>
+
+A simple script allows to make the basic <i>play/stop/pause/resume/next/previous</i> commands (adapt the path):
+<pre>
+~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
+~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
+</pre>
