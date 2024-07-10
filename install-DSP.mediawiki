@@ -26,7 +26,9 @@ With that, the following script builds a <code>wav</code> file containing the no
 
 If <code>mopidy</code> is playing to the loopback device, the generated audio file can be played over it:
 <pre>
+~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
 sudo aplay -D dmix:Loopback,0,0 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/octave-1-8.wav
+~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
 </pre>
 
 Before playing the generated audio file, one can start a recording:
@@ -51,4 +53,4 @@ And the next picture shows the recorded wave:
 <img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/record-3.png">
 
 Obviously, there is a transient and then a steady-state response for each note change.
-Yet, the most impressive fact is how the amplitudes of the different notes (here in linear scale) can differ one from another.
+Yet, the most impressive fact is to what extent the amplitudes of the different notes (here in linear scale) can differ one from another.
