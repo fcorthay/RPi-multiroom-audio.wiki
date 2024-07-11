@@ -68,18 +68,19 @@ nmcli -p connection show | cat
 nmcli device show eth0
 </pre>
 
-Change IP address (adapt the addresses):
+Change to a fixed IP address (adapt the addresses):
 <pre>
+fixedAddress='192.168.1.50'
+sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.$fixedAddress/24
 sudo nmcli con mod "Wired connection 1" ipv4.method manual
-sudo nmcli con mod "Wired connection 1" ipv4.addresses 192.168.1.50/24
 sudo nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
 sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 </pre>
 
 This can be done by (adapt the address and the path):
 <pre>
-newAddress='192.168.1.50'
-sudo ~/Documents/RPi-multiroom-audio/Management/setIpAddress.bash $newAddress
+fixedAddress='192.168.1.50'
+sudo ~/Documents/RPi-multiroom-audio/Management/setIpAddress.bash $fixedAddress
 </pre>
 
 Reboot to apply the settings.
@@ -88,6 +89,12 @@ Alternatley, if working directly on the machine:
 sudo nmcli c down "Wired connection 1" && sudo nmcli c up "Wired connection 1"
 sudo nmcli connection show "Wired connection 1" | grep -v '\-\-'
 </pre>
+
+Change back to an automatic IP address:
+<pre>
+sudo nmcli con mod "Wired connection 1" ipv4.addresses "" ipv4.gateway ""
+</pre>
+and reboot.
 
 = Soundcard =
 
