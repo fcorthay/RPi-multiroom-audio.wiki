@@ -157,10 +157,10 @@ The CPU load of the different applications can be seen with the command:
 top -o %CPU -d 0.5 -n 10
 </pre>
 
-On a RPi 3, the average load is:
-* mopidy : 6-7 %
-* snapserver : 6-7 %
-* snapclient : 2-3 %
+On a RPi 3, with 4800&nbsp;sampling rate and 16&nbsp;bit samples (19200&nbsp;sampling rate and 32&nbsp;bit samples), the average load is:
+* mopidy : 6-7 % (18-20 %)
+* snapserver : 6-7 % (15-17 %)
+* snapclient : 2-3 % (5-8 %)
 
 == Memory ==
 
