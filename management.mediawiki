@@ -130,13 +130,25 @@ service=snapclient
 sudo $service restart
 </pre>
 
+= Services =
+
+View service definitions:
+<pre>
+cat /lib/systemd/system/mopidy.service
+cat /lib/systemd/system/snapserver.service
+cat /lib/systemd/system/snapclient.service
+</pre>
+
+This presents the startup dependencies.
+It also shows that the executables are located in <code>/usr/bin</code>.
+
 = Load =
 
 == CPU ==
 
 The CPU load of the different applications can be seen with the command:
 <pre>
-top
+top -o %CPU -d 0.5 -n 10
 </pre>
 
 On a RPi 3, the average load is:
