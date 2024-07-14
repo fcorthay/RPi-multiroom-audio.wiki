@@ -6,7 +6,9 @@ So if we have <code>mopidy</code> playing on the machine, we have to disconnect 
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
-REPLACEMENT="#$ORIGINAL\noutput = alsasink audioresample ! audioconvert ! audio/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE ! device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+REPLACEMENT="#$ORIGINAL\noutput = alsasink audioresample ! audioconvert"
+REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
+REPLACEMENT+=" ! device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
 sudo service mopidy restart
 </pre>
