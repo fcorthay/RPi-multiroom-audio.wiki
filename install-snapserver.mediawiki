@@ -37,6 +37,14 @@ REPLACEMENT=${REPLACEMENT////\\/}
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
+We also have to change the audio sample format in the configuration:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+ORIGINAL='#sampleformat = 48000:16:2'
+REPLACEMENT="$ORIGINAL\nsampleformat = $AUDIO_RATE:$AUDIO_BIT_NB:2"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
+</pre>
+
 We also have to add the <code>snapserver</code> user to the <code>audio</code> group:
 <pre>
 SNAPSERVER_USER=`cat /lib/systemd/system/snapserver.service | grep ^User | cut -d '=' -f 2`
