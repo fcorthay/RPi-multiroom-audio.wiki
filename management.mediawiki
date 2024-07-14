@@ -130,6 +130,12 @@ service=snapclient
 sudo $service restart
 </pre>
 
+= Sampling =
+
+The sampling rate and the sample bit number is defined as follows:
+* for <code>mopidy</code> in <code>/etc/mopidy/mopidy.conf</code>
+* for <code>snapserver</code> in <code>/etcsnapserver.conf</code> (line with <code>sampleformat</code>)
+
 = Services =
 
 View service definitions:
