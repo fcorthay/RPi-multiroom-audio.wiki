@@ -90,8 +90,8 @@ If needed, adapt the path to the <code>CamillaDSP</code> configuration directori
 in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
 <pre>
 export CAMILLA_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
-export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR=/Configuration"
-export CAMILLA_BACKEND_DIR="$CAMILLA_DIR=/Backend"
+export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR/Configuration"
+export CAMILLA_BACKEND_DIR="$CAMILLA_DIR/Backend"
 </pre>
 
 Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
@@ -123,5 +123,6 @@ mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
 Edit a test configuration file:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+cp $CAMILLA_CONFIGURATION_DIR/alsaconfig.yml $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
 nano $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
 </pre>
