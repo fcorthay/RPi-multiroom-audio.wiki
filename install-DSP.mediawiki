@@ -124,5 +124,7 @@ Edit a test configuration file:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 cp $CAMILLA_CONFIGURATION_DIR/alsaconfig.yml $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
+sed -i -r "s/samplerate\s*:\s+[[:digit:]]+/samplerate: $AUDIO_RATE/" $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
+sed -i -r "s/channels\s*:\s+[[:digit:]]+/channels: 2/" $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
 nano $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
 </pre>
