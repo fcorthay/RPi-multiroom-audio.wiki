@@ -86,10 +86,12 @@ Install required libraries :
 
 A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit CamillaDSP's configuration.
 
-If needed, adapt the path to the <code>CamillaDSP</code> configuration directory
+If needed, adapt the path to the <code>CamillaDSP</code> configuration directories
 in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
 <pre>
-export CAMILLA_CONFIGURATION_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
+export CAMILLA_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
+export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR=/Configuration"
+export CAMILLA_BACKEND_DIR="$CAMILLA_DIR=/Backend"
 </pre>
 
 Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
@@ -97,21 +99,29 @@ Look for the [https://github.com/HEnquist/camillagui-backend/releases current ve
 VERSION='v2.1.1'
 BINARY='camillagui.zip'
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-mkdir -p $CAMILLA_CONFIGURATION_DIR/Backend
+mkdir -p $CAMILLA_BACKEND_DIR
 wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
-unzip ~/Downloads/$BINARY -d $CAMILLA_CONFIGURATION_DIR/Backend
+unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 </pre>
 
 == Configuration ==
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
-Download the configuration files to that directory :
+Download the configuration files to the CamillaDSP directory :
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash 
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 mkdir -p $CAMILLA_CONFIGURATION_DIR
 CONFIGURATION='camilladsp-config.zip'
 wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
-unzip ~/Downloads/$CONFIGURATION -d $CAMILLA_CONFIGURATION_DIR
-mv $CAMILLA_CONFIGURATION_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR/Config
+unzip ~/Downloads/$CONFIGURATION -d $CAMILLA_DIR
+mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
+</pre>
+
+=== Test configuration ===
+
+Edit a test configuration file:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+nano $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
 </pre>
