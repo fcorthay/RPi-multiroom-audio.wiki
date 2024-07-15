@@ -61,6 +61,8 @@ Yet, the most impressive fact is to what extent the amplitudes of the different 
 
 == Installation ==
 
+=== Processor ===
+
 The CamillaDSP web page explains how to [https://henquist.github.io/0.4.2/#installing install] the software.
 Here a specific guide for installing it on a RPi.
 
@@ -80,22 +82,36 @@ Install required libraries :
  sudo apt install -y libasound2-dev libpulse-dev libssl-dev
 -->
 
-== Configuration ==
+=== User interface ===
 
-Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
-[https://github.com/HEnquist/camilladsp/ CamillaDSP].
+A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit CamillaDSP's configuration.
+
 If needed, adapt the path to the <code>CamillaDSP</code> configuration directory
 in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
 <pre>
 export CAMILLA_CONFIGURATION_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
 </pre>
 
+Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+mkdir -p $CAMILLA_CONFIGURATION_DIR/Backend
+VERSION='v2.1.1'
+BINARY='camillagui.zip'
+wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
+unzip ~/Downloads/$BINARY -d $CAMILLA_CONFIGURATION_DIR/Backend
+</pre>
+
+== Configuration ==
+
+Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
+[https://github.com/HEnquist/camilladsp/ CamillaDSP].
 Download the configuration files to that directory :
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash 
 mkdir -p $CAMILLA_CONFIGURATION_DIR
-wget -O ~/Downloads/camilladsp-config.zip https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
-unzip ~/Downloads/camilladsp-config.zip -d $CAMILLA_CONFIGURATION_DIR
-mv $CAMILLA_CONFIGURATION_DIR/camilladsp-config-master/* $CAMILLA_CONFIGURATION_DIR
-rmdir $CAMILLA_CONFIGURATION_DIR/camilladsp-config-master
+CONFIGURATION='camilladsp-config.zip'
+wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
+unzip ~/Downloads/$CONFIGURATION -d $CAMILLA_CONFIGURATION_DIR
+mv $CAMILLA_CONFIGURATION_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR/Config
 </pre>
