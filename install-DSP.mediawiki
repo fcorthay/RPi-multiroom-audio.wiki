@@ -94,10 +94,10 @@ export CAMILLA_CONFIGURATION_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/Ca
 
 Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-mkdir -p $CAMILLA_CONFIGURATION_DIR/Backend
 VERSION='v2.1.1'
 BINARY='camillagui.zip'
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+mkdir -p $CAMILLA_CONFIGURATION_DIR/Backend
 wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
 unzip ~/Downloads/$BINARY -d $CAMILLA_CONFIGURATION_DIR/Backend
 </pre>
