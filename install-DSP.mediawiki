@@ -43,19 +43,18 @@ In the repository, the scripts:
 * <code>LoudspeakerTest/analyseOctave.bash</code> creates a sound file with the 12+1 (or 7+1) notes of an octave, plays it on the sound card and records the loudspeaker's output
 * <code>LoudspeakerTest/analyseAll.bash</code> does this for octaves 1&nbsp;to&nbsp;8
 
-<!--
+
 The following picture shows the sound file for octave&nbsp;1 with the white notes only:
-<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/octave-1.png?sanitize=true">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/Octaves/octave-1.png" />
 
 The following picture shows the sound file for octave&nbsp;3:
-<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/octave-3.png">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/Octaves/octave-3.png" />
 
 And the next picture shows the recorded wave:
-<img src="https://cdn.jsdelivr.net/gh/fcorthay/RPi-multiroom-audio/LoudspeakerTest/record-3.png">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/Octaves/record-3.png" />
 
 Obviously, there is a transient and then a steady-state response for each note change.
 Yet, the most impressive fact is to what extent the amplitudes of the different notes (here in linear scale) can differ one from another.
--->
 
 = Digital Signal Processing =
 
