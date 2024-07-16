@@ -103,7 +103,7 @@ wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$
 unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 </pre>
 
-== Configuration ==
+== Processor configuration ==
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
@@ -226,7 +226,7 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 It has to be adapted to the present configuration:
 <pre>
 ORIGINAL='ExecStart=.*\s'
-REPLACEMENT="ExecStart=$(which camilladsp) "
+REPLACEMENT="ExecStart=$(which camilladsp) -p $CAMILLA_GUI_PORT "
 REPLACEMENT=${REPLACEMENT////\\/}
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
 ORIGINAL='/path/to/configfile.yml'
@@ -247,4 +247,15 @@ sudo service camilladsp status
 Once it works, enable the service:
 <pre>
 sudo systemctl enable camilladsp
+</pre>
+
+== User interface configuration ==
+
+The [https://github.com/HEnquist/camillagui-backend Backend server for CamillaGUI] allows to control it using a web interface.
+
+Adapt the configuration file:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
+sed "s/\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
 </pre>
