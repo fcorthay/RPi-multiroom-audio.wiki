@@ -220,7 +220,7 @@ This requires to change the sampling rates both in </i>
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /etc/systemd/system
+sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
 It has to be adapted to the present configuration:
@@ -228,12 +228,13 @@ It has to be adapted to the present configuration:
 ORIGINAL='ExecStart=.*\s'
 REPLACEMENT="ExecStart=$(which camilladsp) "
 REPLACEMENT=${REPLACEMENT////\\/}
-sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/systemd/system/camilladsp.service
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
 ORIGINAL='/path/to/configfile.yml'
 ORIGINAL=${ORIGINAL////\\/}
 REPLACEMENT="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
 REPLACEMENT=${REPLACEMENT////\\/}
-sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/systemd/system/camilladsp.service
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
+sudo sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" /lib/systemd/system/camilladsp.service
 </pre>
 
 Test the service:
