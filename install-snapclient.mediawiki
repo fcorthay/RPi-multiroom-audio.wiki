@@ -1,8 +1,13 @@
 = Audio output =
 
-The <code>snapclient</code> doesn't share its audio output using the ALSA <code>dmix</code> mechanism
+The <i>snapclient</i> service doesn't share its audio output using the ALSA <code>dmix</code> mechanism
 (at least as to my knowledge).
-So if we have <code>mopidy</code> playing on the machine, we have to disconnect it from the amplifier card.
+So if we have <i>mopidy</i> playing on the machine, we have to disconnect it from the amplifier card.
+We will connect it to the ALSA <code>Loopback</code> device, subdevice <code>SNAPSERVER_LOOPBACK_SUBDEVICE</code>.
+If we consider to later also redirect the <i>snapclient</i> output via the <code>Loopback</code>,
+the subdevice <code>SNAPSERVER_LOOPBACK_SUBDEVICE</code>, defined in <code>configuration.bash</code>, should not be&nbsp;0 as <i>snapclient</i> only uses subdevice&nbsp;0.
+
+Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
@@ -13,8 +18,8 @@ sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
 sudo service mopidy restart
 </pre>
 
-If <code>snapserver</code> has been installed and the streaming test has been done with a mobile device,
-the <code>mopidy</code> audio should now pay on this device.
+If <i>snapserver</i> has been installed and the streaming test has been done with a mobile device,
+the <i>mopidy</i> audio should now pay on this device.
 
 = Multiroom receiver =
 
