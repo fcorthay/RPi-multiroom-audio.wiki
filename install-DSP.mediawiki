@@ -203,7 +203,14 @@ Temporarily get it back:
 alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD &
 </pre>
 
-Free the path again for <i>CamillaDSP</i>:
+Free the path again for <i>CamillaDSP</i> and test it:
 <pre>
 pkill alsaloop
+camilladsp $CAMILLA_CONFIGURATION_FILE
 </pre>
+
+With this, you should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
+
+<i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz.
+This requires to change the sampling rates both in </i>
+<code>/etc/default/snapclient</code><i> and </i><code>/home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/stereo2mono.yaml</code>
