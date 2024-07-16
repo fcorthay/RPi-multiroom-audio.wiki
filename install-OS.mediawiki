@@ -110,7 +110,7 @@ Save them for future use:
 <pre>
 cd ~/Documents/
 git clone https://github.com/fcorthay/RPi-multiroom-audio.git
-nano ~/Documents/configuration.bash
+nano ~/Documents/RPi-multiroom-audio/configuration.bash
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
 
