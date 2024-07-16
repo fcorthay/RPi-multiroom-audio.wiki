@@ -83,9 +83,9 @@ Install required libraries :
 
 === User interface ===
 
-A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit CamillaDSP's configuration.
+A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit <i>CamillaDSP</i>'s configuration.
 
-If needed, adapt the path to the <code>CamillaDSP</code> configuration directories
+If needed, adapt the path to the <i>CamillaDSP</i> configuration directories
 in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
 <pre>
 export CAMILLA_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
@@ -107,7 +107,7 @@ unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
-Download the configuration files to the CamillaDSP directory :
+Download the configuration files to the <i>CamillaDSP</i> directory :
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 mkdir -p $CAMILLA_CONFIGURATION_DIR
@@ -119,9 +119,9 @@ mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
 
 === Test configuration ===
 
-We will need some re-routing to use CamillaDSP.
+We will need some re-routing to use <i>CamillaDSP</i>.
 The device presently sending audio to the amplifier soundcard has to send it to the ALSA loopback device
-and CamillaDSP will read from the loopback and write to the amplifier.
+and <i>CamillaDSP</i> will read from the loopback and write to the amplifier.
 
 Edit <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> and add/change:
 <pre>
@@ -181,7 +181,7 @@ pipeline:
 
 Check the validity of the configuration file:
 <pre>
-/usr/bin/camilladsp -c $CAMILLA_CONFIGURATION_FILE
+camilladsp -c $CAMILLA_CONFIGURATION_FILE
 </pre>
 
 Check which service is driving the soundcard:
@@ -190,9 +190,20 @@ Check which service is driving the soundcard:
 </pre>
 
 Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
-In the case of snapclient:
-</pre>
+In the case of <i>snapclient</i>:
+<pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback,0,$CAMILLADSP_LOOPBACK_SUBDEVICE/" /etc/default/snapclient
+sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
+sudo service snapclient restart
+</pre>
 
+At this point, you should have no more sound.
+Temporarily get it back:
+<pre>
+alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD &
+</pre>
+
+Free the path again for <i>CamillaDSP</i>:
+<pre>
+pkill alsaloop
 </pre>
