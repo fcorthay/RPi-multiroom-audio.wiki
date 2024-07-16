@@ -123,10 +123,13 @@ mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
 We will need some re-routing to use CamillaDSP.
 The device presently sending audio to the amplifier soundcard has to send it to the ALSA loopback device
 and CamillaDSP will read from the loopback and write to the amplifier.
+
 Edit <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> and add/change:
 <pre>
 export CAMILLADSP_LOOPBACK_SUBDEVICE='1'
 </pre>
+
+Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a config file step by step].
 
 Edit a test configuration file:
 <pre>
@@ -139,6 +142,45 @@ sed -i -r "s/samplerate\s*:\s+[[:digit:]]+/samplerate: $AUDIO_RATE/" $CAMILLA_CO
 sed -i -r "s/channels\s*:\s+[[:digit:]]+/channels: 2/" $CAMILLA_CONFIGURATION_FILE
 sed -i -r "s/device: \"$PREVIOUS_CAPTURE_DEVICE\"/device: \"hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE\"/" $CAMILLA_CONFIGURATION_FILE
 sed -i -r "s/device: \"$PREVIOUS_PLAYBACK_DEVICE\"/device: \"dmix:$AMPLIFIER_SOUNDCARD\"/" $CAMILLA_CONFIGURATION_FILE
+sed -i '/^filters:/,/^$/d' $CAMILLA_CONFIGURATION_FILE
 echo "Test configuration file is \"$CAMILLA_CONFIGURATION_FILE\""
 nano $CAMILLA_CONFIGURATION_FILE
+</pre>
+
+Change the <code>mixers</code> section to:
+<pre>
+mixers:
+  monoToStereo:
+    channels:
+      in: 2
+      out: 2
+    mapping:
+      - dest: 0
+        sources:
+          - channel: 0
+            gain: -6
+            inverted: false
+          - channel: 1
+            gain: -6
+            inverted: false
+      - dest: 1
+        sources:
+          - channel: 0
+            gain: -40
+            inverted: false
+          - channel: 1
+            gain: -40
+            inverted: false
+</pre>
+
+Change the <code>pipeline</code> section to:
+<pre>
+pipeline:
+  - type: Mixer
+    name: monoToStereo
+</pre>
+
+Check the validity of the configuration file:
+<pre>
+/usr/bin/camilladsp -c $CAMILLA_CONFIGURATION_FILE
 </pre>
