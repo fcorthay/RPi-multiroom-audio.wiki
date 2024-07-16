@@ -120,11 +120,25 @@ mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
 
 === Test configuration ===
 
+We will need some re-routing to use CamillaDSP.
+The device presently sending audio to the amplifier soundcard has to send it to the ALSA loopback device
+and CamillaDSP will read from the loopback and write to the amplifier.
+Edit <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> and add/change:
+<pre>
+export CAMILLADSP_LOOPBACK_SUBDEVICE='1'
+</pre>
+
 Edit a test configuration file:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-cp $CAMILLA_CONFIGURATION_DIR/alsaconfig.yml $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
-sed -i -r "s/samplerate\s*:\s+[[:digit:]]+/samplerate: $AUDIO_RATE/" $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
-sed -i -r "s/channels\s*:\s+[[:digit:]]+/channels: 2/" $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
-nano $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml
+CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
+PREVIOUS_CAPTURE_DEVICE='hw:Loopback,1'
+PREVIOUS_PLAYBACK_DEVICE='hw:D20,0'
+cp $CAMILLA_CONFIGURATION_DIR/alsaconfig.yml $CAMILLA_CONFIGURATION_FILE
+sed -i -r "s/samplerate\s*:\s+[[:digit:]]+/samplerate: $AUDIO_RATE/" $CAMILLA_CONFIGURATION_FILE
+sed -i -r "s/channels\s*:\s+[[:digit:]]+/channels: 2/" $CAMILLA_CONFIGURATION_FILE
+sed -i -r "s/device: \"$PREVIOUS_CAPTURE_DEVICE\"/device: \"hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE\"/" $CAMILLA_CONFIGURATION_FILE
+sed -i -r "s/device: \"$PREVIOUS_PLAYBACK_DEVICE\"/device: \"dmix:$AMPLIFIER_SOUNDCARD\"/" $CAMILLA_CONFIGURATION_FILE
+echo "Test configuration file is \"$CAMILLA_CONFIGURATION_FILE\""
+nano $CAMILLA_CONFIGURATION_FILE
 </pre>
