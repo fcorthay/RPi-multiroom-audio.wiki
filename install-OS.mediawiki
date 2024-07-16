@@ -130,3 +130,8 @@ sudo usermod -G users amp
 cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
+
+=== Environment variables ===
+
+The script <code>.bash_aliases</code>
+The script <code>.bash_aliases</code>
