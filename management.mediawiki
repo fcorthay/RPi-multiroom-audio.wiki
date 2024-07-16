@@ -58,7 +58,7 @@ dtoverlay=disable-wifi
 </pre>
 
 Reboot to apply the change.
-20
+
 == Static Ethernet address ==
 
 From Raspberry Pi OS Bookworm, networking is controlled by <i>NetworkManager</i>
@@ -95,6 +95,14 @@ Change back to an automatic IP address:
 sudo nmcli con mod "Wired connection 1" ipv4.addresses "" ipv4.gateway ""
 </pre>
 and reboot.
+
+= Audio devices =
+
+Check who is using what audio device:
+<pre>
+grep -RH owner_pid /proc/asound/ | sed '/^\/proc\/asound\/card/d'
+sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
+</pre>
 
 = Soundcard =
 
