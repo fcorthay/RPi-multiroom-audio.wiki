@@ -184,3 +184,16 @@ Check the validity of the configuration file:
 <pre>
 /usr/bin/camilladsp -c $CAMILLA_CONFIGURATION_FILE
 </pre>
+
+Check which service is driving the soundcard:
+<pre>
+~/Documents/RPi-multiroom-audio/Management/showInstallation.bash
+</pre>
+
+Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
+In the case of snapclient:
+</pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback,0,$CAMILLADSP_LOOPBACK_SUBDEVICE/" /etc/default/snapclient
+
+</pre>
