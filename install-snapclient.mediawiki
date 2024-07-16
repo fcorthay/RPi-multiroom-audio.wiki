@@ -35,7 +35,7 @@ sudo chmod 664 /etc/default/snapclient
 Configure the client:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-SNAPCLIENT_OPTIONS="--host $(hostname) --soundcard $AMPLIFIER_SOUNDCARD"
+SNAPCLIENT_OPTIONS="--host localhost --soundcard $AMPLIFIER_SOUNDCARD --sampleformat $AUDIO_RATE:$AUDIO_BIT_NB:*"
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/default/snapclient
