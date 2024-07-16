@@ -111,6 +111,13 @@ Save them for future use:
 cd ~/Documents/
 git clone https://github.com/fcorthay/RPi-multiroom-audio.git
 nano ~/Documents/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+</pre>
+
+The script <code>~/.bash_aliases</code>, if existing,  is called by <code>~/.bashrc</code> and thus run at login on the RPi.
+Add to it (adapt the path):
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
 
 === Locales ===
@@ -130,8 +137,3 @@ sudo usermod -G users amp
 cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
-
-=== Environment variables ===
-
-The script <code>.bash_aliases</code>
-The script <code>.bash_aliases</code>
