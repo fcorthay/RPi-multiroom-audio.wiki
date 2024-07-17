@@ -251,11 +251,32 @@ sudo systemctl enable camilladsp
 
 == User interface configuration ==
 
-The [https://github.com/HEnquist/camillagui-backend Backend server for CamillaGUI] allows to control it using a web interface.
+The [https://github.com/HEnquist/camillagui-backend backend server for CamillaGUI] allows to control it using a web interface.
 
-Adapt the configuration file:
+Check/update the values of <code>CAMILLA_CONFIGURATION_FILE</code>, <code>CAMILLA_CONFIGURATIONS_DIR</code> and <code>CAMILLA_COEFFICIENTS_DIR</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>.
+
+Make a backup of the backend configuration file and adapt the originial:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+mkdir -p $CAMILLA_COEFFICIENTS_DIR
+mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
-sed "s/\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
+cp $CAMILLA_GUI_CONFIGURATION_FILE $CAMILLA_GUI_CONFIGURATION_FILE.bak
+CAMILLA_BACKEND_DIR_ESCAPED=${CAMILLA_BACKEND_DIR////\\/}
+sed -i "s/~\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
+sed -i "s/camilla_port:\s.*/camilla_port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
+CAMILLA_CONFIGURATIONS_DIR_ESCAPED=${CAMILLA_CONFIGURATIONS_DIR////\\/}
+sed -i "s/config_dir:\s.*/config_dir: $CAMILLA_CONFIGURATIONS_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
+CAMILLA_COEFFICIENTS_DIR_ESCAPED=${CAMILLA_COEFFICIENTS_DIR////\\/}
+sed -i "s/coeff_dir:\s.*/coeff_dir: $CAMILLA_COEFFICIENTS_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
+cat $CAMILLA_GUI_CONFIGURATION_FILE
 </pre>
+
+Create the default configuration file based on the previously tested <code>stereo2mono.yaml</code>:
+<pre>
+cp $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
+ln -s $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_FILE
+nano -w $CAMILLA_CONFIGURATION_FILE
+</pre>
+Modify the file in order to pass channel&nbsp;0 to dest&nbsp;0 with a gain of&nbsp;0 (dB)
+and channel&nbsp;1 to dest&nbsp;1 with the same gain of&nbsp;0.
