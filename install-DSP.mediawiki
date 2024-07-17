@@ -280,3 +280,13 @@ nano -w $CAMILLA_CONFIGURATION_FILE
 </pre>
 Modify the file in order to pass channel&nbsp;0 to dest&nbsp;0 with a gain of&nbsp;0 (dB)
 and channel&nbsp;1 to dest&nbsp;1 with the same gain of&nbsp;0.
+
+Update the default configuration file in the CamillaDSP service:
+<pre>
+CAMILLA_CONFIGURATION_FILE_ESCAPED=${CAMILLA_CONFIGURATION_FILE////\\/}
+sudo sed -i "s/ \/.*/ $CAMILLA_CONFIGURATION_FILE_ESCAPED/" /lib/systemd/system/camilladsp.service
+sudo systemctl daemon-reload
+sudo service camilladsp restart
+</pre>
+The audio should adapt to the new configuration.
+
