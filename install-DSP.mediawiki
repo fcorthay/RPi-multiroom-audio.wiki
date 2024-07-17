@@ -60,7 +60,7 @@ Yet, the most impressive fact is to what extent the amplitudes of the different 
 
 == Installation ==
 
-=== Processor ===
+=== Signal processing ===
 
 The CamillaDSP web page explains how to [https://henquist.github.io/0.4.2/#installing install] the software.
 Here a specific guide for installing it on a RPi.
@@ -111,7 +111,7 @@ sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamil
 sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
 </pre>
 
-== Processor configuration ==
+== Processing configuration ==
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
@@ -223,7 +223,7 @@ With this, you should hear the mono sound on the right-side loudspeaker and only
 This requires to change the sampling rates both in </i>
 <code>/etc/default/snapclient</code><i> and </i><code>/home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/stereo2mono.yaml</code>
 
-== System service ==
+== Processing system service ==
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
 <pre>
@@ -246,6 +246,7 @@ sudo sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" /lib/syste
 
 Test the service:
 <pre>
+chown -R $(whoami):users $CAMILLA_DIR/*
 sudo systemctl daemon-reload
 sudo service camilladsp start
 sudo service camilladsp status
@@ -313,3 +314,31 @@ python3 $CAMILLA_BACKEND_DIR/main.py
 </pre>
 
 Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt the hostname).
+
+== User interface system service ==
+
+Here too, one can base on the provided service configuration file:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+sudo cp $CAMILLA_CONFIGURATION_DIR/camillagui.service /lib/systemd/system
+</pre>
+
+It has to be adapted to the present configuration:
+<pre>
+EXEC="ExecStart=$(which python3) $CAMILLA_BACKEND_DIR/main.py"
+EXEC=${EXEC////\\/}
+sudo sed -i "s/ExecStart=.*/$EXEC/" /lib/systemd/system/camillagui.service
+</pre>
+
+Test the service:
+<pre>
+chown -R $(whoami):users $CAMILLA_DIR/*
+sudo systemctl daemon-reload
+sudo service camillagui start
+sudo service camillagui status
+</pre>
+
+Once it works, enable the service:
+<pre>
+sudo systemctl enable camillagui
+</pre>
