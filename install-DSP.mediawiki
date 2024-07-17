@@ -307,3 +307,9 @@ sudo service camilladsp restart
 </pre>
 The audio should adapt to the new configuration.
 
+Start the graphical user interface:
+<pre>
+python3 $CAMILLA_BACKEND_DIR/main.py
+</pre>
+
+Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt the hostname).
