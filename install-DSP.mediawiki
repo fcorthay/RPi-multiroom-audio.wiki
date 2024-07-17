@@ -233,10 +233,9 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 
 It has to be adapted to the present configuration:
 <pre>
-ORIGINAL='ExecStart=.*\s'
-REPLACEMENT="ExecStart=$(which camilladsp) -p $CAMILLA_GUI_PORT "
-REPLACEMENT=${REPLACEMENT////\\/}
-sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
+EXEC="ExecStart=$(which camilladsp) -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
+EXEC=${EXEC////\\/}
+sudo sed -i "s/ExecStart=.*/$EXEC/" /lib/systemd/system/camilladsp.service
 ORIGINAL='/path/to/configfile.yml'
 ORIGINAL=${ORIGINAL////\\/}
 REPLACEMENT="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
@@ -270,14 +269,22 @@ mkdir -p $CAMILLA_COEFFICIENTS_DIR
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
 cp $CAMILLA_GUI_CONFIGURATION_FILE $CAMILLA_GUI_CONFIGURATION_FILE.bak
+# generic path
 CAMILLA_BACKEND_DIR_ESCAPED=${CAMILLA_BACKEND_DIR////\\/}
 sed -i "s/~\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
-sed -i "s/camilla_port:\s.*/camilla_port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
+# bind_address
+sed -i "s/bind_address:\s.*/bind_address: \"$(hostname).local\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# port
+sed -i "s/port:\s.*/port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
+# config_dir
 CAMILLA_CONFIGURATIONS_DIR_ESCAPED=${CAMILLA_CONFIGURATIONS_DIR////\\/}
 sed -i "s/config_dir:\s.*/config_dir: \"$CAMILLA_CONFIGURATIONS_DIR_ESCAPED\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# coeff_dir
 CAMILLA_COEFFICIENTS_DIR_ESCAPED=${CAMILLA_COEFFICIENTS_DIR////\\/}
 sed -i "s/coeff_dir:\s.*/coeff_dir: \"$CAMILLA_COEFFICIENTS_DIR_ESCAPED\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# default_config
 sed -i "s/default_config:\s.*/default_config: \"$CAMILLA_COEFFICIENTS_DIR_ESCAPED\/default.yaml\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# result
 cat $CAMILLA_GUI_CONFIGURATION_FILE
 </pre>
 
