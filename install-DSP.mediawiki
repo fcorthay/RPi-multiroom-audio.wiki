@@ -233,6 +233,7 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 
 It has to be adapted to the present configuration:
 <pre>
+# ExecStart
 EXEC="ExecStart=$(which camilladsp) -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
 EXEC=${EXEC////\\/}
 sudo sed -i "s/ExecStart=.*/$EXEC/" /lib/systemd/system/camilladsp.service
@@ -241,12 +242,18 @@ ORIGINAL=${ORIGINAL////\\/}
 REPLACEMENT="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
 REPLACEMENT=${REPLACEMENT////\\/}
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
+# User
+sudo sed -i "s/User=.*/User=_camilla/" /lib/systemd/system/camilladsp.service
+# Group
+sudo sed -i "s/Group=.*/Group=users/" /lib/systemd/system/camilladsp.service
+# WantedBy
 sudo sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" /lib/systemd/system/camilladsp.service
 </pre>
 
 Test the service:
 <pre>
 chown -R $(whoami):users $CAMILLA_DIR/*
+sudo useradd -G users,audio -s /bin/false _camilla
 sudo systemctl daemon-reload
 sudo service camilladsp start
 sudo service camilladsp status
@@ -325,14 +332,18 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camillagui.service /lib/systemd/system
 
 It has to be adapted to the present configuration:
 <pre>
+# ExecStart
 EXEC="ExecStart=$(which python3) $CAMILLA_BACKEND_DIR/main.py"
 EXEC=${EXEC////\\/}
 sudo sed -i "s/ExecStart=.*/$EXEC/" /lib/systemd/system/camillagui.service
+# User
+sudo sed -i "s/User=.*/User=_camilla/" /lib/systemd/system/camilladsp.service
 </pre>
 
 Test the service:
 <pre>
 chown -R $(whoami):users $CAMILLA_DIR/*
+chmod 664 $CAMILLA_BACKEND_DIR/*.yml
 sudo systemctl daemon-reload
 sudo service camillagui start
 sudo service camillagui status
