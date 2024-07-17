@@ -103,6 +103,14 @@ wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$
 unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 </pre>
 
+Install the python libraries as fond in the <code>requirements.txt</code> :
+<pre>
+sudo pip install --break-system-packages aiohttp
+sudo pip install --break-system-packages jsonschema
+sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamilladsp.git@v2.0.2
+sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
+</pre>
+
 == Processor configuration ==
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
