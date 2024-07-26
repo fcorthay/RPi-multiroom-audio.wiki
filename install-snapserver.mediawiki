@@ -70,7 +70,7 @@ or [https://apps.apple.com/jm/app/snapcast-client/id1552559653 Snapcast on iOS].
 
 Play a file on the <code>Loopback device </code>:
 <pre>
-alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar 4800 -autoexit -nodisp -loglevel quiet"
+alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
 play2loop ~/Music/someFile.flac
 </pre>
 
