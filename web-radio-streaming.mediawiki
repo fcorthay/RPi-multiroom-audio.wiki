@@ -16,6 +16,8 @@ Pause <i>mopidy</i>:
 Mopidy/control.bash pause
 </pre>
 
+Find radio audio streams such as for example in [http://fluxradios.blogspot.com/].
+
 Play some radio station's stream:
 <pre>
 alias play2loop="sudo SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
