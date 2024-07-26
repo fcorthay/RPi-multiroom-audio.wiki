@@ -27,7 +27,7 @@ With that, the following script builds a <code>wav</code> file containing the no
 If <code>mopidy</code> is playing to the loopback device, the generated audio file can be played over it:
 <pre>
 ~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
-sudo aplay -D dmix:Loopback,0,0 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/octave-1-8.wav
+aplay -D dmix:Loopback,0,0 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/octave-1-8.wav
 ~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
 </pre>
 
