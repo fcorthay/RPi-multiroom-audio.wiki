@@ -1,2 +1,28 @@
 Web radio streaming can be operated in parrallel to [[install-mopidy|mopidy]]
 as it drives a multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ ALSA] sink.
+
+= Test =
+
+Check where <i>mopidy</i> is playing to (adapt the path):
+<pre>
+cd ~/Documents/RPi-multiroom-audio/
+source configuration.bash
+Management/showInstallation.bash
+echo "Audio capture device is $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+</pre>
+
+Pause <i>mopidy</i>:
+<pre>
+Mopidy/control.bash pause
+</pre>
+
+Play some radio station's stream:
+<pre>
+alias play2loop="sudo SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
+play2loop http://stream.srg-ssr.ch/m/option-musique/mp3_128 > /dev/null 2>&1
+</pre>
+
+Stop with a <code>ctl-C</code> and start playing <i>mopidy</i> again:
+<pre>
+Mopidy/control.bash play
+</pre>
