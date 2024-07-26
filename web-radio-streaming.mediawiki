@@ -1,0 +1,2 @@
+Web radio streaming can be operated in parrallel to [[install-mopidy|mopidy]]
+as it drives a multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ ALSA] sink.
