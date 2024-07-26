@@ -46,9 +46,10 @@ The setup described here limits itself to ALSA and doesn't make use of higher le
 
 The installation is done in the following steps:
 * the [[install OS|operating system]]
-* the [[install mopidy|sound source]], both on the server and on the clients
+* the [[install mopidy|sound source]], on the server but also locally on the clients
 * the [[install snapserver|audio streamer]], typically on the server only
 * the [[install snapclient|multiroom audio receiver]] on the clients
+* the [[web radio streaming]], both on the server and on the clients
 * optionally, the [[install DSP|audio signal processing]] on the room amplifiers
 
 Finally some [[management]] could be needed before the deployment of the system to the different room amplifiers.
