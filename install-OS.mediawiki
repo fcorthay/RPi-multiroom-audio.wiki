@@ -1,9 +1,7 @@
-= Install the OS =
-
 The very first step is to install [https://www.raspberrypi.com/software/ Raspberry Pi OS].
 In the present case, it is a <i>Debian GNU/Linux 12 (bookworm)</i>.
 
-== On a PC ==
+= On a Linux PC =
 
 On a PC, this can be done with the help of the [https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
 
@@ -21,14 +19,14 @@ Next, <code>edit settings</code> and:
 
 Save the settings and write the SD.
 
-== On the RPi ==
+= On the RPi =
 
 When done, insert the SD into the Raspberry Pi (RPi) board and power it on.
 Once the RPi powered-up, one can continue either on the RPi itself, with a keyboard and a screen, or headless via SSH.
 In the latter case, open a terminal window on your PC and connect (adapting the names):
  ssh amp@audioAmp.local
 
-=== Update ===
+== Update ==
 
 Update the operating system:
 <pre>
@@ -38,7 +36,7 @@ sudo apt upgrade -y
 sudo apt autoremove -y
 </pre>
 
-=== Configuration ===
+== Configuration ==
 
 Configure the operating system:
 <pre>
@@ -63,7 +61,7 @@ sudo hostnamectl deployment development
 hostnamectl status
 </pre>
 
-=== Loopback device ===
+== Loopback device ==
 
 In order to pipe audio streams from one application to the other,
 we might want to use [https://www.alsa-project.org ALSA] loopback.
@@ -82,7 +80,7 @@ sudo modprobe snd-aloop
 
 This will, reveal a new sound card called <code>Loopback</code>.
 
-=== Amplifier soundcard ===
+== Amplifier soundcard ==
 
 In order to declare the amplifier hat as an [https://www.alsa-project.org ALSA] soundcard,
 one usually has to edit <code>/boot/firmware/config.txt</code>.
@@ -120,7 +118,7 @@ Add to it (adapt the path):
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
 
-=== Locales ===
+== Locales ==
 
 Edit the <code>locales</code> to avoid later <code>Perl</code> warnings:
 <pre>
@@ -129,7 +127,7 @@ sudo sh -c 'echo "LC_ALL=C" >> /etc/default/locale'
 locale
 </pre>
 
-=== Group ===
+== Group ==
 
 Add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
 <pre>
@@ -138,9 +136,9 @@ cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
 
-=== Unnecessary components ===
+== Unnecessary components ==
 
-==== Printer server ====
+=== Printer server ===
 
 Uninstall CUPS:
 <pre>
@@ -150,3 +148,19 @@ sudo apt purge -y cups-common
 sudo apt autoremove -y
 </pre>
 
+= Backup =
+
+Halt the RPi, remove the SD card and plug it into a card reader.
+
+Find the disk name and adapt:
+<pre>
+lsblk -o name,fstype,size,label,mountpoint | grep -v ^loop
+RPI_DISK=sdc
+</pre>
+
+Make a compressed copy of the SD card (adapt the path and name):
+<pre>
+BACKUP_DIRECTORY='/mnt/backup'
+MACHINE_NAME='audioAmp'
+dd status=progress if=/dev/$RPI_DISK | xz -9 > $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz
+</pre>
