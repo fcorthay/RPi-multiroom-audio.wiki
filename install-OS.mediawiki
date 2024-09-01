@@ -170,9 +170,14 @@ lsblk -o name,fstype,size,label,mountpoint | grep -v ^loop
 RPI_DISK=sdc
 </pre>
 
-Make a compressed copy of the SD card (adapt the path and name):
+Make a compressed copy of the SD card (adapt the path and name) :
 <pre>
 BACKUP_DIRECTORY='/mnt/backup'
 MACHINE_NAME='audioAmp'
 dd status=progress if=/dev/$RPI_DISK | xz -9 > $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz
+</pre>
+
+Decompress the copy to an SD card :
+<pre>
+xzcat $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz | dd status=progress of=/dev/$RPI_DISK
 </pre>
