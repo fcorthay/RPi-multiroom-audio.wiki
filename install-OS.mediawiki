@@ -3,21 +3,33 @@ In the present case, it is a <i>Debian GNU/Linux 12 (bookworm)</i>.
 
 = On a Linux PC =
 
-On a PC, this can be done with the help of the [https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
+== Raspberry Pi Operating System ==
+
+On a PC, the Raspberry Pi Operating System (RPi OS) can be written on an SD card with the help of the
+[https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
 
 <del>Choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> as the operating system</del>
 (<code>aplay -l</code> reported <code>no soundcards found</code>).
 For a Raspberry&nbsp;Pi&nbsp;3, choose <code>Raspberry Pi OS (64-bit)</code> as the operating system.
 
 Next, <code>edit settings</code> and:
-* in the tab <code>general</code>
+* in the <code>general</code> tab :
 ** set a hostname (e.g. <code>audioAmp</code>) which will change from one machine to the other
 ** set a user name (I suggest <code>amp</code>) and password
 ** don't configure the wireless LAN if you plan to go wired
-* in the tab <code>services</code>
+* in the <code>services</code> tab :
 ** enable SSH
 
 Save the settings and write the SD.
+
+== Partitioning ==
+
+The system comes with a boot and a system partition.
+For backup purposes, it can be of interest to add a data partition which will contain the music files.
+
+Also, in order to ease copying one SD card to another, one can add a swap partition at the end of the disc.
+With this, if the second SD card's storage is a little bit smaller as the first one, e.g. due to bad sectors,
+The swap partition might not be complete, but it is easy to create it again from scratch.
 
 = On the RPi =
 
