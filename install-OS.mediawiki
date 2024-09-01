@@ -137,3 +137,16 @@ sudo usermod -G users,audio amp
 cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
+
+=== Unnecessary components ===
+
+==== Printer server ====
+
+Uninstall CUPS:
+<pre>
+sudo service cups stop
+sudo apt purge -y cups
+sudo apt purge -y cups-common
+sudo apt autoremove -y
+</pre>
+
