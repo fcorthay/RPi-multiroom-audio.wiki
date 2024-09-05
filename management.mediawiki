@@ -146,6 +146,11 @@ The sampling rate and the sample bit number is defined as follows:
 
 = Services =
 
+View runnning services:
+<pre>
+systemctl list-units --type=service --state=running | cat
+</pre>
+
 View service definitions:
 <pre>
 cat /lib/systemd/system/mopidy.service
