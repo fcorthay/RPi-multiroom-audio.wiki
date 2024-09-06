@@ -145,12 +145,6 @@ The sampling rate and the sample bit number is defined as follows:
 * for <code>snapserver</code> in <code>/etcsnapserver.conf</code> (line with <code>sampleformat</code>)
 
 = Services =
-
-View runnning services:
-<pre>
-systemctl list-units --type=service --state=running | cat
-</pre>
-
 View service definitions:
 <pre>
 cat /lib/systemd/system/mopidy.service
@@ -161,6 +155,17 @@ cat /lib/systemd/system/camilladsp.service
 
 This presents the startup dependencies.
 It also shows that the executables are located in <code>/usr/bin</code>.
+
+View runnning services:
+<pre>
+systemctl list-units --type=service --state=running | cat
+systemctl list-units --type=service --state=failed
+</pre>
+
+Try to restart failed services:
+<pre>
+sudo systemctl reset-failed
+</pre>
 
 = Load =
 
