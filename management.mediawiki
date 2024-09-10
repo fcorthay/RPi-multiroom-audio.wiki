@@ -167,6 +167,13 @@ Try to restart failed services:
 sudo systemctl reset-failed
 </pre>
 
+Disable a service:
+<pre>
+SERVICE='snapclient'
+sudo systemctl stop $SERVICE
+sudo systemctl disable $SERVICE
+</pre>
+
 = Load =
 
 == CPU ==
