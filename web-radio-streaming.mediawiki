@@ -5,23 +5,30 @@ as it drives a multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ AL
 
 Check where <i>mopidy</i> is playing to (adapt the path):
 <pre>
-cd ~/Documents/RPi-multiroom-audio/
-source configuration.bash
-Management/showInstallation.bash
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source $AUDIO_BASE_DIR/configuration.bash
+$AUDIO_BASE_DIR/Management/showInstallation.bash
 echo "Audio capture device is $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 </pre>
 
 Pause <i>mopidy</i>:
 <pre>
-Mopidy/control.bash pause
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
-Find radio audio streams such as for example in [http://fluxradios.blogspot.com/].
+Find radio audio streams, as for example in [http://fluxradios.blogspot.com/].
+Add them in <code>configuration.bash</code>, such as:
+<pre>
+export RADIO_OPTION_MUSIQUE='http://stream.srg-ssr.ch/m/option-musique/mp3_128'
+export RADIO_ROCK_BALLADS='http://spoonradiorockballads.ice.infomaniak.ch/spoon-rockballads-hd.aac'
+</pre>
 
 Play some radio station's stream:
 <pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source $AUDIO_BASE_DIR/configuration.bash
 alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
-play2loop http://stream.srg-ssr.ch/m/option-musique/mp3_128 > /dev/null 2>&1
+play2loop $RADIO_OPTION_MUSIQUE > /dev/null 2>&1
 
 cvlc -A alsa --alsa-audio-device dmix:Loopback,0,0 ALSA_LOOPBACK_CAPTURE_DEVICE= http://spoonradiorockballads.ice.infomaniak.ch/spoon-rockballads-hd.aac
 </pre>
