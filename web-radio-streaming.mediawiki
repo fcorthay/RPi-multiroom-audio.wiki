@@ -13,6 +13,7 @@ echo "Audio capture device is $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK
 
 Pause <i>mopidy</i>:
 <pre>
+$AUDIO_BASE_DIR/Snapcast/changeServer.bash -v localhost
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
@@ -30,10 +31,17 @@ source $AUDIO_BASE_DIR/configuration.bash
 alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
 play2loop $RADIO_OPTION_MUSIQUE > /dev/null 2>&1
 
-cvlc -A alsa --alsa-audio-device dmix:Loopback,0,0 ALSA_LOOPBACK_CAPTURE_DEVICE= http://spoonradiorockballads.ice.infomaniak.ch/spoon-rockballads-hd.aac
+cvlc -A alsa --alsa-audio-device dmix:Loopback,0,0 ALSA_LOOPBACK_CAPTURE_DEVICE= $RADIO_ROCK_BALLADS
 </pre>
 
-Stop with a <code>ctl-C</code> and start playing <i>mopidy</i> again:
+Stop with a <code>ctl-C</code>.
+
+Start playing the local <i>mopidy</i>:
 <pre>
-Mopidy/control.bash play
+$AUDIO_BASE_DIR/Mopidy/control.bash play
+</pre>
+
+Or switch to multiroom audio:
+<pre>
+$AUDIO_BASE_DIR/Snapcast/changeServer.bash -v $MULTIROOM_SNAPCAST_SERVER
 </pre>
