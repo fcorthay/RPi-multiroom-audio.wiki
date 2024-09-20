@@ -7,9 +7,30 @@ allows to mute the other audio sources and simply play the radio stream.
 Whilst [[install-mopidy|mopidy]] and [[install-dsp|CamillaDSP]] allow to do so,
 [[install-snapclient|snapclient]] doesn't.
 
+= Radio stations =
+
+The radio station list can be provided in the system <code>configuration.bash</code> script:
+<pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source $AUDIO_BASE_DIR/configuration.bash
+env  | grep 'RADIO_'
+</pre>
+
+Edit the list and add station in the form:
+<pre>
+# radio stations
+export RADIO_OPTION_MUSIQUE='http://stream.srg-ssr.ch/m/option-musique/mp3_128'
+export RADIO_ROCK_BALLADS='http://spoonradiorockballads.ice.infomaniak.ch/spoon-rockballads-hd.aac'
+</pre>
+
+Reload the list:
+<pre>
+source $AUDIO_BASE_DIR/configuration.bash
+</pre>
+
 = Test =
 
-= On a local room amp =
+== On a local room amp ==
 
 Check where <i>mopidy</i> is playing to (adapt the path):
 <pre>
@@ -23,13 +44,6 @@ Switch to local audio and pause <i>mopidy</i>:
 <pre>
 $AUDIO_BASE_DIR/Snapcast/changeServer.bash -v localhost
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
-</pre>
-
-Find radio audio streams, as for example in [http://fluxradios.blogspot.com/].
-Add them in <code>configuration.bash</code>, such as:
-<pre>
-export RADIO_OPTION_MUSIQUE='http://stream.srg-ssr.ch/m/option-musique/mp3_128'
-export RADIO_ROCK_BALLADS='http://spoonradiorockballads.ice.infomaniak.ch/spoon-rockballads-hd.aac'
 </pre>
 
 Play some radio station's stream:
@@ -54,7 +68,10 @@ Or switch to multiroom audio:
 $AUDIO_BASE_DIR/Snapcast/changeServer.bash -v $MULTIROOM_SNAPCAST_SERVER
 </pre>
 
-= On the multi-room server =
+== On the multi-room server ==
+
+On the multi-room server, we want to multiplex [[install-mopidy|mopidy]]
+and a command-line audio player in front of [[install-snapserver|snapserver]].
 
 Pause <i>mopidy</i>:
 <pre>
@@ -64,7 +81,7 @@ $AUDIO_BASE_DIR/Mopidy/control.bash pause
 
 Check the configured radio stations list:
 <pre>
-cat $AUDIO_BASE_DIR/configuration.bash | grep '^export RADIO_'
+env  | grep 'RADIO_'
 </pre>
 
 Play some radio station's stream:
