@@ -21,14 +21,15 @@ sudo apt install -y python3-matplotlib
 
 With that, the following script builds a <code>wav</code> file containing the notes within a selection of [https://en.wikipedia.org/wiki/Octave octaves].
 <pre>
-~/Documents/RPi-multiroom-audio/LoudspeakerTest/buildNoteSet.py -s 1 -e 8 -d 0.5 -i 0.1 -w -v
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+$AUDIO_BASE_DIR/LoudspeakerTest/buildNoteSet.py -s 1 -e 8 -d 0.5 -i 0.1 -w -v
 </pre>
 
 If <code>mopidy</code> is playing to the loopback device, the generated audio file can be played over it:
 <pre>
-~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
 aplay -D dmix:Loopback,0,0 ~/Documents/RPi-multiroom-audio/LoudspeakerTest/octave-1-8.wav
-~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
+$AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
 
 Before playing the generated audio file, one can start a recording:
@@ -55,6 +56,8 @@ And the next picture shows the recorded wave:
 
 Obviously, there is a transient and then a steady-state response for each note change.
 Yet, the most impressive fact is to what extent the amplitudes of the different notes (here in linear scale) can differ one from another.
+
+This is where the signal processing comes in to adapt the audio response.
 
 = Digital Signal Processing =
 
@@ -117,7 +120,8 @@ Sample configuration files are found in the [https://github.com/HEnquist/camilla
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
 Download the configuration files to the <i>CamillaDSP</i> directory :
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source $AUDIO_BASE_DIR/configuration.bash
 mkdir -p $CAMILLA_CONFIGURATION_DIR
 CONFIGURATION='camilladsp-config.zip'
 wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
@@ -140,7 +144,7 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 
 Edit a test configuration file:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
 PREVIOUS_CAPTURE_DEVICE='hw:Loopback,1'
 PREVIOUS_PLAYBACK_DEVICE='hw:D20,0'
@@ -194,13 +198,13 @@ camilladsp -c $CAMILLA_CONFIGURATION_FILE
 
 Check which service is driving the soundcard:
 <pre>
-~/Documents/RPi-multiroom-audio/Management/showInstallation.bash
+$AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
 In the case of <i>snapclient</i>:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
 sudo service snapclient restart
 </pre>
@@ -227,7 +231,7 @@ This requires to change the sampling rates both in </i>
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
@@ -272,7 +276,7 @@ Check/update the values of <code>CAMILLA_CONFIGURATION_FILE</code>, <code>CAMILL
 
 Make a backup of the backend configuration file and adapt the originial:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 mkdir -p $CAMILLA_COEFFICIENTS_DIR
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
@@ -326,7 +330,7 @@ Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt th
 
 Here too, one can base on the provided service configuration file:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 sudo cp $CAMILLA_CONFIGURATION_DIR/camillagui.service /lib/systemd/system
 </pre>
 
