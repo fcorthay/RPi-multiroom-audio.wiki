@@ -1,5 +1,10 @@
-Web radio streaming can be operated in parrallel to [[install-mopidy|mopidy]]
-as it drives a multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ ALSA] sink.
+Web radio streaming can be done by simply paying an audio stream provided by the radio station
+in the form of an audio file (typically an MP3 or an AAC).
+Internet sites such as [http://fluxradios.blogspot.com/] provide lists of such stream files.
+
+The usage of multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ ALSA] sinks
+allows to mute the other audio sources and simply play the radio stream.
+Whilst [[install-mopidy|mopidy]] allows to do so, [[install-snapclient|snapclient]] doesn't.
 
 = Test =
 
