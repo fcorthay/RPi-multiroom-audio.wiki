@@ -46,10 +46,14 @@ $AUDIO_BASE_DIR/Snapcast/changeServer.bash -v localhost
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
+Check the configured radio stations list:
+<pre>
+source $AUDIO_BASE_DIR/configuration.bash
+env  | grep 'RADIO_'
+</pre>
+
 Play some radio station's stream:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
 alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
 play2loop $RADIO_OPTION_MUSIQUE > /dev/null 2>&1
 
@@ -58,7 +62,7 @@ cvlc -A alsa --alsa-audio-device dmix:Loopback,0,0 ALSA_LOOPBACK_CAPTURE_DEVICE=
 
 Stop with a <code>ctl-C</code>.
 
-Start playing the local <i>mopidy</i>:
+Start playing the local <i>mopidy</i> again:
 <pre>
 $AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
