@@ -96,14 +96,6 @@ sudo nmcli con mod "Wired connection 1" ipv4.addresses "" ipv4.gateway ""
 </pre>
 and reboot.
 
-= Audio devices =
-
-Check who is using what audio device:
-<pre>
-grep -RH owner_pid /proc/asound/ | sed '/^\/proc\/asound\/card/d'
-sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
-</pre>
-
 = Soundcard =
 
 Not all RPi's necessarily have the same amplifier hat.
@@ -136,6 +128,40 @@ Restart the service (adapt):
 <pre>
 service=snapclient
 sudo service $service restart
+</pre>
+
+= Audio path =
+
+== Devices ==
+
+Check who is using what audio device:
+<pre>
+grep -RH owner_pid /proc/asound/ | sed '/^\/proc\/asound\/card/d'
+sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
+</pre>
+
+== Mopidy output ==
+
+View Mopidy's output:
+<pre>
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Mopidy/mopidySink.bash
+</pre>
+
+Change Mopidy's output (select which and adapt):
+<pre>
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v /tmp/snapfifo
+$AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
+cat /etc/mopidy/mopidy.conf
+</pre>
+
+== Full path ==
+
+View the services and their place in the audio path:
+<pre>
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 = Sampling =
