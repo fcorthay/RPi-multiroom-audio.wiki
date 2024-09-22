@@ -34,7 +34,8 @@ Yet this is mandatory for changing to a fixed IP address.
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
 newName='amp-lounge'
-sudo ~/Documents/RPi-multiroom-audio/Management/setHostname.bash $newName
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+sudo $AUDIO_BASE_DIR//Management/setHostname.bash $newName
 </pre>
 
 = Ethernet settings =
@@ -80,7 +81,8 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 This can be done by (adapt the address and the path):
 <pre>
 fixedAddress='192.168.1.50'
-sudo ~/Documents/RPi-multiroom-audio/Management/setIpAddress.bash $fixedAddress
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $fixedAddress
 </pre>
 
 Reboot to apply the settings.
@@ -109,13 +111,15 @@ aplay -l | grep ^card
 
 Check which application drives the soundcard (adapt the path):
 <pre>
-~/Documents/RPi-multiroom-audio/Management/showInstallation.bash
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
 and update the environment variable:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/configuration.bash
 </pre>
 
 Change the application's service configuration file.
@@ -154,6 +158,26 @@ AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v /tmp/snapfifo
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 cat /etc/mopidy/mopidy.conf
+</pre>
+
+== Snapserver output ==
+
+View Snapserver's output:
+<pre>
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Snapcast/clientSink.bash
+</pre>
+
+List Snapserver's possible outputs:
+<pre>
+snapclient -l | grep CARD=
+</pre>
+
+Change Snapserver's output (adapt soundcard name):
+<pre>
+AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Snapcast/clientSink.bash -v sndrpijustboomd
+cat /etc/default/snapclient
 </pre>
 
 == Full path ==
