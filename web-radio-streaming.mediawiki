@@ -93,10 +93,13 @@ Play some radio station's stream:
 <pre>
 RADIO_STATION=$RADIO_ROCK_BALLADS
 AUDIO_SOURCE_LOOPBACK="$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
-cvlc -A alsa --alsa-audio-device dmix:$AUDIO_SOURCE_LOOPBACK $RADIO_STATION > /dev/null 2>&1
+cvlc -A alsa --alsa-audio-device dmix:$AUDIO_SOURCE_LOOPBACK $RADIO_STATION > /dev/null 2>&1 &
 </pre>
 
-Stop with a <code>ctl-C</code>.
+Stop with:
+<pre>
+pkill -f $RADIO_STATION
+</pre>
 
 Resume <i>mopidy</i>:
 <pre>
