@@ -5,7 +5,7 @@ Internet sites such as [http://fluxradios.blogspot.com/] provide lists of such s
 The usage of multiplexed (<code>dmix</code>) [https://www.alsa-project.org/ ALSA] sinks
 allows to mute the other audio sources and simply play the radio stream.
 Whilst [[install-mopidy|mopidy]] and [[install-dsp|CamillaDSP]] allow to do so,
-[[install-snapclient|snapclient]] doesn't.
+[[install-snapclient|snapclient]] seems not to.
 
 = Radio stations =
 
