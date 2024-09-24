@@ -123,3 +123,22 @@ $AUDIO_BASE_DIR/Management/streamRadio.bash stop
 The radio stations can be given lower case.
 Underscore characters can be replaced by spaces, yet requiring string delimiters.
 The name doesn't have to be complete&nbsp;:&nbsp; a starting match suffices.
+
+= Controlling the radio streaming =
+
+The [https://github.com/altdesktop/playerctl playerctl] command-line utility allows to control media players.
+
+Install it:
+<pre>
+sudo apt install playerctl
+</pre>
+
+[https://github.com/altdesktop/playerctl?tab=readme-ov-file#using-the-cli Play with it]:
+<pre>
+playerctl --list-all
+playerctl --player vlc pause
+playerctl --player vlc play
+playerctl volume 0.75
+playerctl volume 1
+playerctl metadata
+</pre>
