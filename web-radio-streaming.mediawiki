@@ -105,3 +105,21 @@ Resume <i>mopidy</i>:
 <pre>
 $AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
+
+= Switching to a radio station on a server =
+
+Switching to a radio station known in the <code>configuration.bash</code> list can be done with the help of a script:
+<pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source $AUDIO_BASE_DIR/configuration.bash
+$AUDIO_BASE_DIR/Management/streamRadio.bash
+# have a look at the known radio station list
+$AUDIO_BASE_DIR/Management/streamRadio.bash 'option musique'
+# take a little time to listen
+$AUDIO_BASE_DIR/Management/streamRadio.bash rock
+# take a little time to listen
+$AUDIO_BASE_DIR/Management/streamRadio.bash stop
+</pre>
+The radio stations can be given lower case.
+Underscore characters can be replaced by spaces, yet requiring string delimiters.
+The name doesn't have to be complete&nbsp;:&nbsp; a starting match suffices.
