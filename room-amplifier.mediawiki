@@ -1,0 +1,43 @@
+= Hardware =
+
+The necessary hardware can be to a great extent purchased from [https://eu.mouser.com/ Mouser] (prices vary):
+{|class="wikitable" style="margin: 20pt; text-align:center"
+! description || product id || quantity || unit price || total
+|-
+| Raspberry Pi 3 - Model B+ || SC0073 || 1 || 32 || | 32
+|-
+| amplifier hat || &nbsp; || 1 || 90 || 90
+|-
+| 24 V power supply || TXM 075-124 || 1 || 50 || 50
+|-
+| right-angle HDMI connector || P142-000-UP || 0 || 8 || 8
+|-
+| spacers M3x5 || 971050321 || 4 || 0.5 || 2
+|-
+| spacers M3x40 || 971400361 || 2 || 1 || 2
+|-
+| spacers M2.5x10 || 971100151 || 4 || 0.5 || 2
+|-
+| spacers M2.5x11 || 971110154 || 4 || 1 || 4
+|-
+| spacers M2.5x20 || 971200151 || 4 || 1 || 4
+|-
+| power entry module || 4304.6063 || 1 || 10 || 10
+|-
+| 0.5 A fuse || 0617.500MXP || 2 || 0.2 || 0.2
+|-
+| banana jack - black || BU-P72930-0 || 2 || 3 || 6
+|-
+| banana jack - red || BU-P72930-0 || 2 || 3 || 6
+|-
+| rubber feet || SJ-5003 (BLACK) || 4 || 0.1 || 0.4
+|-
+| colspan="4" | &nbsp; || style="text-align:right" | 217
+|}
+
+= Housing =
+
+I have made my room amplifiers using 0.6&nbsp;mm [https://www.resopal.de/ resopal] plates.
+One could imagine building them out of a nice wood such as larch.
+
+= Mounting =
