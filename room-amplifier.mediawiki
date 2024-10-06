@@ -41,7 +41,7 @@ I have made my room amplifiers using 0.6&nbsp;mm [https://www.resopal.de/ resopa
 One could imagine building them out of a nice wood such as larch.
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomAmps.svg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomAmp.svg" />
 </div>
 
 = Mounting =
@@ -49,4 +49,14 @@ One could imagine building them out of a nice wood such as larch.
 Prepare base plate, electronics, screws and spacers:
 <div align="center">
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateAndComponents.jpg" />
+</div>
+
+Solder power entry connections:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerEntry.jpg" />
+</div>
+
+Connect power supply cables:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerSupply.jpg" />
 </div>
