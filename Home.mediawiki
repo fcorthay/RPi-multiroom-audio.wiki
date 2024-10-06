@@ -4,7 +4,8 @@ The hardware setup basically consists of one [https://www.raspberrypi.com/ Raspb
 and several RPi's used as local room receivers.
 The server and  room receivers are typically stored in a cupboard and run [https://www.raspberrypi.com/documentation/computers/configuration.html#set-up-a-headless-raspberry-pi headless].
 
-Adding a power supply capable of driving loudspeakers and a RPi [https://github.com/raspberrypi/hats hat] allows to build a basic room amplifier.
+Adding a power supply capable of driving loudspeakers and a RPi [https://github.com/raspberrypi/hats hat]
+allows to build a basic [[room amplifier]].
 The advantage of a hat over an external amplifier is that the audio path can remain digital to a larger extent.
 
 Distributing continuous audio over Ethernet advocates for the use of a cabled system rather than streaming over wi-fi.
