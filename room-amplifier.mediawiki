@@ -40,4 +40,13 @@ The necessary hardware can be to a great extent purchased from [https://eu.mouse
 I have made my room amplifiers using 0.6&nbsp;mm [https://www.resopal.de/ resopal] plates.
 One could imagine building them out of a nice wood such as larch.
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomAmps.svg" />
+</div>
+
 = Mounting =
+
+Prepare base plate, electronics, screws and spacers:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateAndComponents.jpg" />
+</div>
