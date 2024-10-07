@@ -24,6 +24,8 @@ The necessary hardware can be to a great extent purchased from [https://eu.mouse
 |-
 | spacers M2.5x20 || 971200151 || 4 || 1 || 4
 |-
+| hex nuts M2.5 || 9603  || 4 || 0.1 || 0.4
+|-
 | power entry module || 4304.6063 || 1 || 10 || 10
 |-
 | 0.5 A fuse || 0617.500MXP || 2 || 0.2 || 0.2
