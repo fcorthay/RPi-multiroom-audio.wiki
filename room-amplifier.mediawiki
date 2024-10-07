@@ -39,6 +39,8 @@ The necessary hardware can be to a great extent purchased from [https://eu.mouse
 
 = Housing =
 
+The housing is of A5 (148&nbsp;x&nbsp;210&nbsp;cm<sup>2</sup>) bottom shape and 8&nbsp;cm high.
+
 I have made my room amplifiers using 0.6&nbsp;mm [https://www.resopal.de/ resopal] plates.
 One could imagine building them out of a nice wood such as larch.
 
@@ -53,7 +55,7 @@ Prepare base plate, electronics, screws and spacers:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateAndComponents.jpg" />
 </div>
 
-Solder power entry connections:
+Solder power entry connections and add a pair of fuses in the holder:
 <div align="center">
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerEntry.jpg" />
 </div>
@@ -62,3 +64,22 @@ Connect power supply cables:
 <div align="center">
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerSupply.jpg" />
 </div>
+
+Mount the electronic parts on the base plate and confection the wires for the banana jacks:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateMounted.jpg" />
+</div>
+
+Time for a first test.
+
+Detach the power entry block and the banana jacks, mount them on the back board:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/backPlate.jpg" />
+</div>
+
+Fix the side and back boards, reconnect the power entry block and the banana jacks:
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/sidePlates.jpg" />
+</div>
+
+Fix the top and front plates. Done.
