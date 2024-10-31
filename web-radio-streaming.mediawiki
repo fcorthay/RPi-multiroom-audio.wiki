@@ -112,13 +112,14 @@ Switching to a radio station known in the <code>configuration.bash</code> list c
 <pre>
 AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 source $AUDIO_BASE_DIR/configuration.bash
-$AUDIO_BASE_DIR/Management/streamRadio.bash
 # have a look at the known radio station list
-$AUDIO_BASE_DIR/Management/streamRadio.bash 'option musique'
-# take a little time to listen
-$AUDIO_BASE_DIR/Management/streamRadio.bash rock
-# take a little time to listen
-$AUDIO_BASE_DIR/Management/streamRadio.bash stop
+$AUDIO_BASE_DIR/Management/streamRadio.bash -l
+# tune to one of them
+$AUDIO_BASE_DIR/Management/streamRadio.bash -s 'option musique'
+# take a little time to listen, then tune to another one
+$AUDIO_BASE_DIR/Management/streamRadio.bash -s rock
+# take a little time to listen, then stop radio streaming
+$AUDIO_BASE_DIR/Management/streamRadio.bash -e
 </pre>
 The radio stations can be given lower case.
 Underscore characters can be replaced by spaces, yet requiring string delimiters.
