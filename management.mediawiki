@@ -160,9 +160,9 @@ $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSER
 cat /etc/mopidy/mopidy.conf
 </pre>
 
-== Snapserver output ==
+== Snapclient output ==
 
-View Snapserver's output:
+View Snapclient's output:
 <pre>
 AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash
