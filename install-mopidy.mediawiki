@@ -98,6 +98,14 @@ chmod 750 ~/
 chgrp -R users ~/Music
 </pre>
 
+If you have your music anywhere else in the system, update <code>media_dir</code> in <code>/etc/mopidy/mopidy.conf</code>
+and restart mopidy.
+If moving the library, start with
+<pre>
+sudo mopidyctl local clear
+sudo mopidyctl local scan --force
+</pre>
+
 Scan the music library:
 <pre>
 sudo mopidyctl local scan
