@@ -119,7 +119,7 @@ Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio
 and update the environment variable:
 <pre>
 AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
-$AUDIO_BASE_DIR/configuration.bash
+source $AUDIO_BASE_DIR/configuration.bash
 </pre>
 
 Change the application's service configuration file.
@@ -130,8 +130,8 @@ sudo sed -i -E "s/^(SNAPCLIENT_OPTS=.*--soundcard\s+)[a-zA-Z]*/\1$AMPLIFIER_SOUN
 
 Restart the service (adapt):
 <pre>
-service=snapclient
-sudo service $service restart
+SERVICE=snapclient
+sudo service $SERVICE restart
 </pre>
 
 = Audio path =
