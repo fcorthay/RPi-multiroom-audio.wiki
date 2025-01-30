@@ -34,7 +34,7 @@ Yet this is mandatory for changing to a fixed IP address.
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
 newName='amp-lounge'
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 sudo $AUDIO_BASE_DIR//Management/setHostname.bash $newName
 </pre>
 
@@ -81,7 +81,7 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 This can be done by (adapt the address and the path):
 <pre>
 fixedAddress='192.168.1.50'
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $fixedAddress
 </pre>
 
@@ -111,14 +111,14 @@ aplay -l | grep ^card
 
 Check which application drives the soundcard (adapt the path):
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
 and update the environment variable:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 source $AUDIO_BASE_DIR/configuration.bash
 </pre>
 
@@ -148,13 +148,13 @@ sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
 
 View Mopidy's output:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash
 </pre>
 
 Change Mopidy's output (select which and adapt):
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v /tmp/snapfifo
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 cat /etc/mopidy/mopidy.conf
@@ -164,7 +164,7 @@ cat /etc/mopidy/mopidy.conf
 
 View Snapclient's output:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash
 </pre>
 
@@ -175,7 +175,7 @@ snapclient -l | grep CARD=
 
 Change Snapserver's output (adapt soundcard name):
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash -v sndrpijustboomd
 cat /etc/default/snapclient
 </pre>
@@ -184,7 +184,7 @@ cat /etc/default/snapclient
 
 View the services and their place in the audio path:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
