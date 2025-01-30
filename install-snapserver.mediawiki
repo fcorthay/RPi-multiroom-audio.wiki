@@ -160,3 +160,23 @@ To easily use them, one can add the following lines in <code>~/.bash_aliases</co
 alias volume="~/Documents/RPi-multiroom-audio/Snapcast/setVolume.py -s localhost AudioAmp"
 alias snapstatus="~/Documents/RPi-multiroom-audio/Snapcast/getStatus.py"
 </pre>
+
+== Scripts ==
+
+Check the audio path:
+<pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
+See the devices served:
+<pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Snapcast/getStatus.py
+</pre>
+
+Change the volume on one of the devices:
+<pre>
+AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+$AUDIO_BASE_DIR/Snapcast/setVolume.py AudioAmp 50
+</pre>
