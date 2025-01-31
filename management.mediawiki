@@ -33,9 +33,9 @@ Yet this is mandatory for changing to a fixed IP address.
 
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
-newName='amp-lounge'
+NEW_NAME='amp-lounge'
 AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-sudo $AUDIO_BASE_DIR//Management/setHostname.bash $newName
+sudo $AUDIO_BASE_DIR//Management/setHostname.bash $NEW_NAME
 </pre>
 
 = Ethernet settings =
@@ -71,8 +71,8 @@ nmcli device show eth0
 
 Change to a fixed IP address (adapt the addresses):
 <pre>
-fixedAddress='192.168.1.50'
-sudo nmcli con mod "Wired connection 1" ipv4.addresses $fixedAddress/24
+FIXED_IP_ADDRESS='192.168.1.50'
+sudo nmcli con mod "Wired connection 1" ipv4.addresses $FIXED_IP_ADDRESS/24
 sudo nmcli con mod "Wired connection 1" ipv4.method manual
 sudo nmcli con mod "Wired connection 1" ipv4.gateway 192.168.1.1
 sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
@@ -80,9 +80,9 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 
 This can be done by (adapt the address and the path):
 <pre>
-fixedAddress='192.168.1.50'
+FIXED_IP_ADDRESS='192.168.1.50'
 AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $fixedAddress
+sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $FIXED_IP_ADDRESS
 </pre>
 
 Reboot to apply the settings.
