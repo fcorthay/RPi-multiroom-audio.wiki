@@ -157,8 +157,10 @@ In the repository:
 
 To easily use them, one can add the following lines in <code>~/.bash_aliases</code> (adapt the hostname):
 <pre>
-alias volume="~/Documents/RPi-multiroom-audio/Snapcast/setVolume.py -s localhost AudioAmp"
-alias snapstatus="~/Documents/RPi-multiroom-audio/Snapcast/getStatus.py"
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+
+alias volume="$AUDIO_BASE_DIR/Snapcast/setVolume.py -s localhost AudioAmp"
+alias snapstatus="$AUDIO_BASE_DIR/Snapcast/getStatus.py"
 </pre>
 
 == Scripts ==
