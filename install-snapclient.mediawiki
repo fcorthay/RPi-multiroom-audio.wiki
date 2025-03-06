@@ -9,8 +9,7 @@ the subdevice <code>SNAPSERVER_LOOPBACK_SUBDEVICE</code>, defined in <code>confi
 
 Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
 REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
 REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
@@ -35,8 +34,7 @@ sudo chmod 664 /etc/default/snapclient
 
 Configure the client:
 <pre>
-AUDIO_BASE_DIR=~/Controls/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 SNAPCLIENT_OPTIONS="--host localhost --soundcard $AMPLIFIER_SOUNDCARD --sampleformat $AUDIO_RATE:$AUDIO_BIT_NB:*"
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
