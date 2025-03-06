@@ -11,8 +11,7 @@ Whilst [[install-mopidy|mopidy]] and [[install-dsp|CamillaDSP]] allow to do so,
 
 The radio station list can be provided in the system <code>configuration.bash</code> script:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 env  | grep 'RADIO_'
 </pre>
 
@@ -34,8 +33,7 @@ source $AUDIO_BASE_DIR/configuration.bash
 
 Check where <i>mopidy</i> is playing to (adapt the path):
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 echo "Audio capture device is $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 </pre>
@@ -79,7 +77,7 @@ and a command-line audio player in front of [[install-snapserver|snapserver]].
 
 Pause <i>mopidy</i>:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
@@ -110,8 +108,7 @@ $AUDIO_BASE_DIR/Mopidy/control.bash play
 
 Switching to a radio station known in the <code>configuration.bash</code> list can be done with the help of a script:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 # have a look at the known radio station list
 $AUDIO_BASE_DIR/Management/streamRadio.bash -l
 # tune to one of them
