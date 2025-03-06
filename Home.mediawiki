@@ -19,7 +19,7 @@ Distributing continuous audio over Ethernet advocates for the use of a cabled sy
 
 Several systems allow to manage multiroom audio.
 The choice here is basing on [https://mopidy.com/ Mopidy] for the audio sources
-and on [https://mjaggard.github.io/snapcast/ Snapcast] for the distribution.
+and on [https://mjaggard.github.io/snapcast/ Snapcast] for the music distribution.
 
 == Server ==
 
