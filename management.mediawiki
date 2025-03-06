@@ -4,6 +4,17 @@ and how the audio flows within the Raspberry Pi (RPi).
 A reference RPi image can be placed on all RPi's in the system.
 Yet from one room amplifier to another, some changes may have to be done.
 
+= Scripts path =
+
+Calling the scripts bases on the environment variable <code>AUDIO_BASE_DIR</code>.
+This variable is set when sourcing <code>RPi-multiroom-audio/configuration.bash</code>.
+
+Test it (adapt path):
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+echo $AUDIO_BASE_DIR
+</pre>
+
 = Hostname =
 
 Obviously, every RPi on the same network want a different hostname.
@@ -34,7 +45,7 @@ Yet this is mandatory for changing to a fixed IP address.
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
 NEW_NAME='amp-lounge'
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 sudo $AUDIO_BASE_DIR//Management/setHostname.bash $NEW_NAME
 </pre>
 
@@ -81,7 +92,7 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 This can be done by (adapt the address and the path):
 <pre>
 FIXED_IP_ADDRESS='192.168.1.50'
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $FIXED_IP_ADDRESS
 </pre>
 
@@ -111,14 +122,14 @@ aplay -l | grep ^card
 
 Check which application drives the soundcard (adapt the path):
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
 and update the environment variable:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 source $AUDIO_BASE_DIR/configuration.bash
 </pre>
 
@@ -148,13 +159,13 @@ sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
 
 View Mopidy's output:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash
 </pre>
 
 Change Mopidy's output (select which and adapt):
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v /tmp/snapfifo
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 cat /etc/mopidy/mopidy.conf
@@ -164,7 +175,7 @@ cat /etc/mopidy/mopidy.conf
 
 View Snapclient's output:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash
 </pre>
 
@@ -175,7 +186,7 @@ snapclient -l | grep CARD=
 
 Change Snapserver's output (adapt soundcard name):
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash -v sndrpijustboomd
 cat /etc/default/snapclient
 </pre>
@@ -184,7 +195,7 @@ cat /etc/default/snapclient
 
 View the services and their place in the audio path:
 <pre>
-AUDIO_BASE_DIR=~/Documents/RPi-multiroom-audio
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
