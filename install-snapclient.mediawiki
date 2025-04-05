@@ -57,10 +57,10 @@ sudo service snapclient status | cat
 Changing the snapcast stream can be done by modifying the settings and restarting <code>snapclient</code>:
 <pre>
 MULTIROOM_SNAPCAST_SERVER='AnotherRPi.local'
-sudo sed -i "s/--host [^ ]*/--host $MULTIROOM_SNAPCAST_SERVER/" /etc/default/snapclient
+sudo sed -i "s/(^[^#].*)--host [^ ]*/\1--host $MULTIROOM_SNAPCAST_SERVER/" /etc/default/snapclient
 sudo service snapclient restart
 
-sudo sed -i "s/--host [^ ]*/--host localhost/" /etc/default/snapclient
+sudo sed -i "s/(^[^#].*)--host [^ ]*/\1--host localhost/" /etc/default/snapclient
 sudo service snapclient restart
 </pre>
 
