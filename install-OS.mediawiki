@@ -38,7 +38,9 @@ Once the RPi powered-up, one can continue either on the RPi itself, with a keybo
 In the latter case, open a terminal window on your PC and connect (adapting the names):
  ssh amp@audioAmp.local
 
-== Update ==
+== Operating system ==
+
+=== Update ===
 
 Update the operating system:
 <pre>
@@ -48,7 +50,7 @@ sudo apt upgrade -y
 sudo apt autoremove -y
 </pre>
 
-== Configuration ==
+=== Configuration ===
 
 Configure the operating system:
 <pre>
@@ -73,7 +75,43 @@ sudo hostnamectl deployment development
 hostnamectl status
 </pre>
 
-== Loopback device ==
+=== Locales ===
+
+Check if you have <code>Perl</code> warnings to avoid:
+<pre>
+perl -e exit
+</pre>
+
+If you have the warnings, edit the <code>locales</code>:
+<pre>
+sudo sh -c 'echo "LC_ALL=C" >> /etc/default/locale'
+. /etc/default/locale
+locale
+</pre>
+The changes will come to effect after a new login.
+
+=== Group ===
+
+Add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
+<pre>
+sudo usermod -G users,audio amp
+cat /etc/group | grep users
+sudo chown amp:users /home/amp
+</pre>
+
+=== Unnecessary components ===
+
+Uninstall the CUPS printer server:
+<pre>
+sudo service cups stop
+sudo apt purge -y cups
+sudo apt purge -y cups-common
+sudo apt autoremove -y
+</pre>
+
+== Audio system ==
+
+=== Loopback device ===
 
 In order to pipe audio streams from one application to the other,
 we might want to use [https://www.alsa-project.org ALSA] loopback.
@@ -92,7 +130,7 @@ sudo modprobe snd-aloop
 
 This will, reveal a new sound card called <code>Loopback</code>.
 
-== Amplifier soundcard ==
+=== Amplifier soundcard ===
 
 In order to declare the amplifier hat as an [https://www.alsa-project.org ALSA] soundcard,
 one usually has to edit <code>/boot/firmware/config.txt</code>.
@@ -115,11 +153,16 @@ AMPLIFIER_CAPACITIES=`aplay -v -D hw:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/
 echo -e "$AMPLIFIER_CAPACITIES"
 </pre>
 
-These parameters will allow to decide the audio characteristics of the system.
-Save them for future use:
+=== Control environment ===
+
+Install the multiroom environment from the repository:
 <pre>
 cd ~/Documents/
 git clone https://github.com/fcorthay/RPi-multiroom-audio.git
+</pre>
+
+Update the configuration script based on the the parameters found above:
+<pre>
 nano ~/Documents/RPi-multiroom-audio/configuration.bash
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
@@ -128,36 +171,6 @@ The script <code>~/.bash_aliases</code>, if existing,  is called by <code>~/.bas
 Add to it (adapt the path):
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-</pre>
-
-== Locales ==
-
-Edit the <code>locales</code> to avoid later <code>Perl</code> warnings:
-<pre>
-sudo sh -c 'echo "LC_ALL=C" >> /etc/default/locale'
-. /etc/default/locale
-locale
-</pre>
-
-== Group ==
-
-Add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
-<pre>
-sudo usermod -G users,audio amp
-cat /etc/group | grep users
-sudo chown amp:users /home/amp
-</pre>
-
-== Unnecessary components ==
-
-=== Printer server ===
-
-Uninstall CUPS:
-<pre>
-sudo service cups stop
-sudo apt purge -y cups
-sudo apt purge -y cups-common
-sudo apt autoremove -y
 </pre>
 
 = Backup =
@@ -182,6 +195,6 @@ Decompress the copy to an SD card :
 xzcat $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz | dd status=progress of=/dev/$RPI_DISK
 </pre>
 
-= Audio system =
+= Multiroom components =
 
 Continue the [[Home#installation|installation]] process.
