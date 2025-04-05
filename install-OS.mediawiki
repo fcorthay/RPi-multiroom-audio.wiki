@@ -181,3 +181,7 @@ Decompress the copy to an SD card :
 <pre>
 xzcat $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz | dd status=progress of=/dev/$RPI_DISK
 </pre>
+
+= Audio system =
+
+Continue the [[Home#installation|installation]] process.
