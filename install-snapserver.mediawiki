@@ -155,11 +155,12 @@ In the repository:
 * <code>Snapcast/getStatus.bash</code> performs the above request with additional bells and whistles
 * <code>Snapcast/setVolume.bash</code> allows to change the volume of one of the snapserver's clients
 
-To easily use them, one can add the following lines in <code>~/.bash_aliases</code> (adapt the hostname):
+To easily use them, one can add the following lines in <code>~/.bash_aliases</code>:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 
-alias volume="$AUDIO_BASE_DIR/Snapcast/setVolume.py -s localhost AudioAmp"
+alias getsnapserver='SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`'
+alias volume='getsnapserver && $AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname)'
 alias snapstatus="$AUDIO_BASE_DIR/Snapcast/getStatus.py"
 </pre>
 
