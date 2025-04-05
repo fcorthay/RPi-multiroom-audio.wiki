@@ -161,3 +161,5 @@ A simple script allows to make the basic <i>play/stop/pause/resume/next/previous
 ~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
 ~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
 </pre>
+
+Continue the [[Home#installation|installation]] process.
