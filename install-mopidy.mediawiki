@@ -105,6 +105,7 @@ Add music files in <code>~/Music</code>.
 
 Provide access to the music library:
 <pre>
+chgrp users ~/
 chmod 750 ~/
 chgrp -R users ~/Music
 </pre>
