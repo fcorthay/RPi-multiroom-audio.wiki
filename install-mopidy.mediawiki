@@ -80,7 +80,7 @@ Further information is provided in [https://docs.mopidy.com/ the docs].
 
 Install [https://mopidy.com/ext/iris/ Iris] user interface:
 <pre>
-sudo apt install -y mopidy-mpris
+#sudo apt install -y mopidy-mpris # is not Mopidy-Iris
 sudo apt install -y mopidy-local
 </pre>
 
@@ -90,8 +90,9 @@ sudo pip3 install --break-system-packages Mopidy-Iris
 sudo pip3 install --break-system-packages Mopidy-Local
 </pre>
 
-Allow mopidy to run the interface:
+Allow mopidy to run the interface (to be updated):
 <pre>
+find /usr/local/lib -iname mopidy_iris
 sudo sh -c 'echo "mopidy ALL=NOPASSWD: /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers'
 sudo service mopidy restart
 </pre>
