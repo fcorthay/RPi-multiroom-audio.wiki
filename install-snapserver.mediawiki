@@ -161,7 +161,7 @@ source ~/Documents/RPi-multiroom-audio/configuration.bash
 
 alias getsnapserver='SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`'
 alias volume='getsnapserver && $AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname)'
-alias snapstatus="$AUDIO_BASE_DIR/Snapcast/getStatus.py"
+alias snapstatus='getsnapserver && $AUDIO_BASE_DIR/Snapcast/getStatus.py -s $SNAPCAST_SERVER'
 </pre>
 
 == Scripts ==
