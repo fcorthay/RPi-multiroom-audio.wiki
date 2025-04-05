@@ -182,3 +182,5 @@ Change the volume on one of the devices:
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/setVolume.py AudioAmp 50
 </pre>
+
+Continue the [[Home#installation|installation]] process.
