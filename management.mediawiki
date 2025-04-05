@@ -4,6 +4,21 @@ and how the audio flows within the Raspberry Pi (RPi).
 A reference RPi image can be placed on all RPi's in the system.
 Yet from one room amplifier to another, some changes may have to be done.
 
+= Local settings =
+
+As different amps may have different configurations, such as the amplifiers,
+the files in <code>RPi-multiroom-audio/LocalSettings</code> are ignored on a master <code>git push</code>.
+
+Backup the files before a new <code>git pull</code> and restore them afterwards:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+$AUDIO_BASE_DIR/Management/localSettings.bash backup
+git pull -v
+$AUDIO_BASE_DIR/Management/localSettings.bash restore
+</pre>
+
+The local files list is coded inside <code>localSettings.bash</code> and changes will also remain on a <code>git pull</code>.
+
 = Scripts path =
 
 Calling the scripts bases on the environment variable <code>AUDIO_BASE_DIR</code>.
