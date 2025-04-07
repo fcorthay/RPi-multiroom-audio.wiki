@@ -160,6 +160,30 @@ SERVICE=snapclient
 sudo service $SERVICE restart
 </pre>
 
+== Overlays ==
+
+Some cards, such as the [https://www.hifiberry.com/ HiFiBerry] DACs and amps require
+an [https://github.com/Hexxeh/rpi-firmware/blob/master/overlays/README overlay] to be recognized.
+
+Check the kernel version:
+<pre>
+uname -srm
+</pre>
+
+For HiFiBerry] DACs and amps, check their [https://www.hifiberry.com/docs/software/configuring-linux-3-18-x/ documentation]
+and update <code>config.txt</code>.
+If one doesn't automatically mount the firmware boot partition:
+<pre>
+mount | grep firmware
+sudo mount /boot/firmware/
+</pre>
+
+etdit the configuration file:
+<pre>
+sudo nano /boot/firmware/config.txt
+sudo reboot
+</pre>
+
 = Audio path =
 
 == Devices ==
