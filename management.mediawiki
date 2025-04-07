@@ -238,6 +238,13 @@ source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
+Note that the configuration file for <code>CamillaDSP</code> doesn't allow to refer to environment variables.
+If changing the soundcard, edit it accordingly:
+<pre>
+aplay -l | grep ^card
+nano $CAMILLA_CONFIGURATION_FILE
+</pre>
+
 = Sampling =
 
 The sampling rate and the sample bit number is defined as follows:
