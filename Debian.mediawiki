@@ -61,6 +61,15 @@ echo 'adev dmix:CARD=Loopback,DEV=0' | nc -NU /tmp/vlc.sock
 echo 'adev default' | nc -NU /tmp/vlc.sock
 </pre>
 
+The streaming to a multiroom receiver will add delay due to the buffering.
+The [https://wiki.videolan.org/VLC_HowTo/Adjust_audio_delay/ delay adjustment]
+can be operated with the help of the <code>j</code> and <code>k</code> keyboard keys.
+A delay of -1&nbsp;second is a good starting point.
+The delay can also be given interactively:
+* <code>Tools > Track synchronization<code> (<code>Alt-S Alt-T</code>)
+* <code>Audio track synchronization > -1 s</code>
+* <code>Close<code> (<code>Alt-C</code>)
+
 = Audio sink =
 
 It is yet unclear to me how to allow a snapclient to play on the PC's default audio output.
