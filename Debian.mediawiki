@@ -32,8 +32,9 @@ Allow remote control:
 * launch VLC
 * <code>Tools > Preferences > Interface</code>
 ** radio button <code>All</code>
-** select <code>Remote control interface</code>
-** <code>> RC > Unix socket command input > /tmp/vlc.sock</code>
+** <code>Interface > Main interfaces > Remote control interface</code>
+** <code>Interface > Main interfaces > RC > Fake TTY</code>
+** <code>Interface > Main interfaces > RC > Unix socket command input > /tmp/vlc.sock</code>
 ** <code>Save</code>
 * restart VLC
 
