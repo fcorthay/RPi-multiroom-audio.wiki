@@ -210,6 +210,21 @@ $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSER
 cat /etc/mopidy/mopidy.conf
 </pre>
 
+== Snapclient input ==
+
+View Snapclient's input host:
+<pre>
+cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS=
+cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS= | sed s/.*--host/host/ | cut -d ' ' -f 1-2
+host Maia.local
+</pre>
+
+Change Snapclient's input (adapt hostname):
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+$AUDIO_BASE_DIR/Snapcast/changeServer.bash -v audioamp.local
+</pre>
+
 == Snapclient output ==
 
 View Snapclient's output:
