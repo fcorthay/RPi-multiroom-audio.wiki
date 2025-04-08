@@ -59,3 +59,5 @@ The installation is done in the following steps:
 * optionally, the [[install DSP|audio signal processing]] on the room amplifiers
 
 Finally some [[management]] could be needed before the deployment of the system to the different room amplifiers.
+
+It is possible to include [[Debian]] PCs in the system.
