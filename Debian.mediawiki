@@ -1,0 +1,66 @@
+A Debian Linux PC can integrate in the multiroom system.
+
+= Audio source =
+
+== Basic installation ==
+
+The installation process of
+* the [[install mopidy|mopidy sound source]]
+* the [[install snapserver|snapserver streamer]]
+is done in a similar way to the one on the Rapspberries.
+
+== Audio output ==
+
+It is yet unclear to me how to redirect the default audio output
+to an ALSA loopback subdevice.
+
+== VLC ==
+
+[https://www.videolan.org/ VLC] can be used to play audio or video files.
+Furthermore, it can be [https://wiki.videolan.org/Control_VLC_instance/ remotely controlled].
+
+=== Installation ===
+
+Install [https://www.videolan.org/vlc/ VideoLAN] VLC media player:
+<pre>
+sudo apt install -y vlc
+</pre>
+
+=== Remote control ===
+
+Allow remote control:
+* launch VLC
+* <code>Tools > Preferences > Interface</code>
+** radio button <code>All</code>
+** select <code>Remote control interface</code>
+** <code>> RC > Unix socket command input > /tmp/vlc.sock</code>
+** <code>Save</code>
+* restart VLC
+
+Test it:
+<pre>
+sudo apt install netcat-openbsd
+echo 'help' | nc -NU /tmp/vlc.sock
+</pre>
+
+=== Audio output ===
+
+Use ALSA audio output:
+* launch VLC
+* <code>Tools > Preferences > Audio</code>
+** <code>Output module: > ALSA audio output</code>
+** <code>Device: > Default ALSA Output</code>
+** <code>Save</code>
+* restart VLC
+
+Test it:
+<pre>
+echo 'help' | nc -NU /tmp/vlc.sock
+echo 'adev' | nc -NU /tmp/vlc.sock
+echo 'adev dmix:CARD=Loopback,DEV=0' | nc -NU /tmp/vlc.sock
+echo 'adev default' | nc -NU /tmp/vlc.sock
+</pre>
+
+= Audio sink =
+
+It is yet unclear to me how to allow a snapclient to play on the PC's default audio output.
