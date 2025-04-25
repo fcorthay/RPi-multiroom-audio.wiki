@@ -75,6 +75,20 @@ sudo hostnamectl deployment development
 hostnamectl status
 </pre>
 
+=== Swap ===
+
+If there is a swap partition, one can disable the swap file:
+<pre>
+lsblk -o name,fstype,size,label,mountpoint
+swapon -s
+free -k
+
+sudo swapoff /var/swap
+sudo systemctl status dphys-swapfile | cat
+sudo systemctl disable dphys-swapfile
+sudo rm /var/swap
+</pre>
+
 === Locales ===
 
 Check if you have <code>Perl</code> warnings to avoid:
