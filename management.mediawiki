@@ -66,6 +66,9 @@ sudo $AUDIO_BASE_DIR//Management/setHostname.bash $NEW_NAME
 
 = Ethernet settings =
 
+The  text-based user interface [https://en.wikipedia.org/wiki/NetworkManager#Graphical_front-ends_and_command_line_interfaces nmtui]
+allows to edit the machine's connections.
+
 == Disable wi-fi ==
 
 If it isn't automatically mounted, mount the <code>/boot/firmware</code> partition:
