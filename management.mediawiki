@@ -330,3 +330,7 @@ swapon -s
 </pre>
 
 On the RPi 3, it is zero.
+
+= Readonly filesystem =
+
+A read-only file system resists much better to power drop without a proper shutdown.
