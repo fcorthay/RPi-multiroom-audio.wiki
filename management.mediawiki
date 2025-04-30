@@ -331,6 +331,21 @@ swapon -s
 
 On the RPi 3, it is zero.
 
-= Readonly filesystem =
+= Read-only file system =
 
-A read-only file system resists much better to power drop without a proper shutdown.
+A read-only root file system resists much better to power drop without a proper shutdown.
+For this, [https://www.raspberrypi.com/software/ Raspberry Pi OS] provides the option of having an overlay file system.
+
+Enable (or disable) it:
+<pre>
+sudo apt update
+sudo apt upgrade -y
+sudo mount /boot/firmware
+sudo raspi-config
+</pre>
+and navigate to
+* <code>4 Performance Options</code>
+** <code>P2 Overlay File System Enable/disable read-only file system</code>
+
+Instead of also having the <code>/boot/firmware</code> mounted read-only, on can define it as not automatically mounted in <code>/etc/fstab</code> with the attribute <code>noauto</code>.
+Yet with this, one has to remember to mount the boot partition before upgrading the system.
