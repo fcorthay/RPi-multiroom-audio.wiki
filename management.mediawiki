@@ -129,40 +129,6 @@ and reboot.
 
 = Soundcard =
 
-Not all RPi's necessarily have the same amplifier hat.
-
-Being at the end of the audio chain, the soundcard is driven by either <code>mopidy</code>, <code>snapclient</code> or <code>CamillDSP</code>.
-
-Check the soundcard's name:
-<pre>
-aplay -l | grep ^card
-</pre>
-
-Check which application drives the soundcard (adapt the path):
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-$AUDIO_BASE_DIR/Management/showInstallation.bash
-</pre>
-
-Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
-and update the environment variable:
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-source $AUDIO_BASE_DIR/configuration.bash
-</pre>
-
-Change the application's service configuration file.
-In the case of <code>snapclient</code>:
-<pre>
-sudo sed -i -E "s/^(SNAPCLIENT_OPTS=.*--soundcard\s+)[a-zA-Z]*/\1$AMPLIFIER_SOUNDCARD/" /etc/default/snapclient
-</pre>
-
-Restart the service (adapt):
-<pre>
-SERVICE=snapclient
-sudo service $SERVICE restart
-</pre>
-
 == Overlays ==
 
 Some cards, such as the [https://www.hifiberry.com/ HiFiBerry] DACs and amps require
@@ -181,10 +147,45 @@ mount | grep firmware
 sudo mount /boot/firmware/
 </pre>
 
-etdit the configuration file:
+Edit the configuration file:
 <pre>
 sudo nano /boot/firmware/config.txt
 sudo reboot
+</pre>
+
+== Configuration ==
+
+Not all RPi's necessarily have the same amplifier hat.
+
+Being at the end of the audio chain, the soundcard is driven by either <code>mopidy</code>, <code>snapclient</code> or <code>CamillDSP</code>.
+
+Check the soundcard's name:
+<pre>
+aplay -l | grep ^card
+</pre>
+
+Check which application drives the soundcard (adapt the path):
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
+Update <code>AMPLIFIER_SOUNDCARD</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>
+and update the environment variable:
+<pre>
+source $AUDIO_BASE_DIR/configuration.bash
+</pre>
+
+Change the application's service configuration file.
+In the case of <code>snapclient</code>:
+<pre>
+sudo sed -i -E "s/^(SNAPCLIENT_OPTS=.*--soundcard\s+)[a-zA-Z]*/\1$AMPLIFIER_SOUNDCARD/" /etc/default/snapclient
+</pre>
+
+Restart the service (adapt):
+<pre>
+SERVICE=snapclient
+sudo service $SERVICE restart
 </pre>
 
 = Audio path =
@@ -219,7 +220,6 @@ View Snapclient's input host:
 <pre>
 cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS=
 cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS= | sed s/.*--host/host/ | cut -d ' ' -f 1-2
-host Maia.local
 </pre>
 
 Change Snapclient's input (adapt hostname):
