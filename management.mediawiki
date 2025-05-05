@@ -12,9 +12,10 @@ the files in <code>RPi-multiroom-audio/LocalSettings</code> are ignored on a mas
 Backup the files before a new <code>git pull</code> and restore them afterwards:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-$AUDIO_BASE_DIR/Management/localSettings.bash backup
+cd $AUDIO_BASE_DIR
+Management/localSettings.bash backup
 git pull -v
-$AUDIO_BASE_DIR/Management/localSettings.bash restore
+Management/localSettings.bash restore
 </pre>
 
 The local files list is coded inside <code>localSettings.bash</code> and changes will also remain on a <code>git pull</code>.
