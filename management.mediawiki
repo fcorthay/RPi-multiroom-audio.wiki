@@ -341,9 +341,12 @@ dd if=/dev/zero of=~/test.tmp bs=500K count=1024
 
 After having written the file, test read speed:
 <pre>
+sync; echo 3 | sudo tee /proc/sys/vm/drop_caches
 dd if=~/test.tmp of=/dev/null bs=500K count=1024
 rm ~/test.tmp
 </pre>
+
+Order of magnitudes for the speeds are found in the [https://elinux.org/RPi_SD_cards#SD_card_performance SD card performance table].
 
 = Read-only file system =
 
