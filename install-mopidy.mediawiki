@@ -65,6 +65,7 @@ file /usr/share/sounds/alsa/Front_Center.wav
 Start the service:
 <pre>
 sudo systemctl enable mopidy
+sudo service mopidy start
 </pre>
 
 Check what is going on:
