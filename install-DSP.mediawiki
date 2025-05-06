@@ -121,7 +121,6 @@ Sample configuration files are found in the [https://github.com/HEnquist/camilla
 Download the configuration files to the <i>CamillaDSP</i> directory :
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-source $AUDIO_BASE_DIR/configuration.bash
 mkdir -p $CAMILLA_CONFIGURATION_DIR
 CONFIGURATION='camilladsp-config.zip'
 wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
@@ -145,7 +144,7 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 
 Edit a test configuration file:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
 PREVIOUS_CAPTURE_DEVICE='hw:Loopback,1'
 PREVIOUS_PLAYBACK_DEVICE='hw:D20,0'
@@ -205,7 +204,7 @@ $AUDIO_BASE_DIR/Management/showInstallation.bash
 Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
 In the case of <i>snapclient</i>:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
 sudo service snapclient restart
 </pre>
@@ -232,7 +231,7 @@ This requires to change the sampling rates both in </i>
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
@@ -277,7 +276,7 @@ Check/update the values of <code>CAMILLA_CONFIGURATION_FILE</code>, <code>CAMILL
 
 Make a backup of the backend configuration file and adapt the originial:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 mkdir -p $CAMILLA_COEFFICIENTS_DIR
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
@@ -331,7 +330,7 @@ Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt th
 
 Here too, one can base on the provided service configuration file:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 sudo cp $CAMILLA_CONFIGURATION_DIR/camillagui.service /lib/systemd/system
 </pre>
 
