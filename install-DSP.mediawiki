@@ -3,7 +3,11 @@ This includes, amongst others, to:
 * adapt the frequency response of the the loudspeaker boxes
 * split the audio signal into a lower frequency range for the bass driver and a higher frequency range for the tweeter
 
-= Loudspeaker test =
+= Incentives for signal processing =
+
+Different reasons argue for appliying digital signal processing right before the amplifier soundcard.
+
+== Loudspeaker equalization ==
 
 In order to test the audio of a loudspeaker (together with its amplifier), one can inject an audio signal to it
 and record its output with the help of a microphone.
@@ -57,7 +61,11 @@ And the next picture shows the recorded wave:
 Obviously, there is a transient and then a steady-state response for each note change.
 Yet, the most impressive fact is to what extent the amplitudes of the different notes (here in linear scale) can differ one from another.
 
-This is where the signal processing comes in to adapt the audio response.
+This is where the signal processing comes in to equalize the audio response of loudspeakers in the room where they sit.
+
+== Active channel splitting ==
+
+<i>TBD</i>
 
 = Digital Signal Processing =
 
