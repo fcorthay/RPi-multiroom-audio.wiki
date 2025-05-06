@@ -191,6 +191,6 @@ The present installation is presented hereafter:
 
 Mopidy reads music from the disk and sends it to the the loopback device.
 Snapserver reads music from the loopback device and sends it to the Ethernet port.
-And yes : there is no more sound from the RPi.
+And indeed : there is no more sound from the RPi, yet one can listen to the music on another device.
 
 Continue the [[Home#installation|installation]] process.
