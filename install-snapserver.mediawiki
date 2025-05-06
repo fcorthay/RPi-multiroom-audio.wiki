@@ -2,6 +2,8 @@ This documentation bases on the [https://github.com/badaix/snapcast#Snapcast Sna
 
 = Server =
 
+== Installation ==
+
 Multiroom audio is implemented through [https://github.com/badaix/snapcast Snapcast].
 
 In order to stream the music, install the Snap server:
@@ -18,8 +20,10 @@ REPLACEMENT="$ORIGINAL\nbind_to_address = ::"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
+== Audio path redirection ==
+
 The basic source for <code>snapserver</code> is a [https://en.wikipedia.org/wiki/Named_pipe FIFO].
-However we will be using the [https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#alsa capture from ALSA]
+However we will be using the [https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#alsa capture from ALSA],
 using the <code>loopback</code> device.
 
 Retreive the ALSA loopback audio channels from the configuration:
@@ -37,7 +41,9 @@ REPLACEMENT=${REPLACEMENT////\\/}
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
-We also have to change the audio sample format in the configuration:
+== Final setup ==
+
+Change the audio sample format to math the one in the configuration:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL='#sampleformat = 48000:16:2'
@@ -45,7 +51,7 @@ REPLACEMENT="$ORIGINAL\nsampleformat = $AUDIO_RATE:$AUDIO_BIT_NB:2"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 </pre>
 
-We also have to add the <code>snapserver</code> user to the <code>audio</code> group:
+Add the <code>snapserver</code> user to the <code>audio</code> group:
 <pre>
 SNAPSERVER_USER=`cat /lib/systemd/system/snapserver.service | grep ^User | cut -d '=' -f 2`
 sudo usermod -a -G audio $SNAPSERVER_USER
@@ -79,7 +85,7 @@ Check the RPi's address:
 ifconfig | grep -A 2 eth0
 </pre>
 
-Define the snapcast server on the mobile device accordingly and play what is being streamed.
+Specify the snapcast server on the mobile device accordingly and play what is being streamed.
 
 = Remote control =
 
