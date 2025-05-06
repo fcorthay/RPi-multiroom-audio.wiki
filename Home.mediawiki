@@ -5,13 +5,14 @@ and several RPi's used as local room receivers.
 The server and  room receivers are typically stored in a cupboard and run [https://www.raspberrypi.com/documentation/computers/configuration.html#set-up-a-headless-raspberry-pi headless].
 
 Adding a power supply capable of driving loudspeakers and a RPi [https://github.com/raspberrypi/hats hat]
-allows to build a basic [[room amplifier]].
-The advantage of a hat over an external amplifier is that the audio path can remain digital to a larger extent.
+allows to easily build a basic [[room amplifier]].
+The advantage of a hat over an external amplifier is that the audio path can remain digital to a very large extent.
 
 Possible hats are:
 * 12-24&nbsp;V, 2&nbsp;x&nbsp;35&nbsp;W [https://datasheets.raspberrypi.com/audio/digiamp-plus-hat-product-brief.pdf DigiAMP+]
 * 12-24&nbsp;V, 2&nbsp;x&nbsp;30&nbsp;W [https://www.hifiberry.com/docs/data-sheets/datasheet-amp2/ HiFiBerry Amp2]
-* 15-24&nbsp;V, 2&nbsp;x&nbsp;55&nbsp;W [https://shop.justboom.co/collections/raspberry-pi-audio-boards/products/justboom-amp-hat JustBoom Amp]
+* 12-24&nbsp;V, 2&nbsp;x&nbsp;55&nbsp;W [https://shop.justboom.co/collections/raspberry-pi-audio-boards/products/justboom-amp-hat JustBoom Amp]
+* 12-30&nbsp;V, 2&nbsp;x&nbsp;100&nbsp;W [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp2]
 
 Distributing continuous audio over Ethernet advocates for the use of a cabled system rather than streaming over wi-fi.
 
