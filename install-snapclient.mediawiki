@@ -55,5 +55,6 @@ Snapserver reads music from the loopback device and sends it to the Ethernet por
 Snapclient reads music from the the Ethernet port and sends it to the soundcard.
 
 Other snapclients on other RPis can receive the same music and play it locally.
+The local RPi can also play music streamed by another server.
 
 Continue the [[Home#installation|installation]] process.
