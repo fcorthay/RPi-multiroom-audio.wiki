@@ -60,8 +60,8 @@ Yet this is mandatory for changing to a fixed IP address.
 
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
-NEW_NAME='amp-lounge'
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+NEW_NAME='amp-lounge'
 sudo $AUDIO_BASE_DIR//Management/setHostname.bash $NEW_NAME
 </pre>
 
@@ -110,8 +110,8 @@ sudo nmcli con mod "Wired connection 1" ipv4.dns 192.168.1.1
 
 This can be done by (adapt the address and the path):
 <pre>
-FIXED_IP_ADDRESS='192.168.1.50'
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+FIXED_IP_ADDRESS='192.168.1.50'
 sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $FIXED_IP_ADDRESS
 </pre>
 
@@ -262,6 +262,17 @@ If changing the soundcard, edit it accordingly:
 <pre>
 aplay -l | grep ^card
 nano $CAMILLA_CONFIGURATION_FILE
+</pre>
+
+== Output volume ==
+
+At the end of the audio chain, the output volume is finally controlled by [https://www.alsa-project.org/wiki/Main_Page ALSA].
+
+Change the volume:
+<pre>
+alsamixer -D hw:$AMPLIFIER_SOUNDCARD
+amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
+amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset 'Digital' 60%
 </pre>
 
 = Sampling =
