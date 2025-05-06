@@ -79,7 +79,7 @@ Check the RPi's address:
 ifconfig | grep -A 2 eth0
 </pre>
 
-Dedine the snapcast server on the mobile device accordingly and play what is being streamed.
+Define the snapcast server on the mobile device accordingly and play what is being streamed.
 
 = Remote control =
 
