@@ -90,10 +90,12 @@ sudo pip3 install --break-system-packages Mopidy-Iris
 sudo pip3 install --break-system-packages Mopidy-Local
 </pre>
 
-Allow mopidy to run the interface (to be updated):
+Allow mopidy to run the interface:
 <pre>
-find /usr/local/lib -iname mopidy_iris
-sudo sh -c 'echo "mopidy ALL=NOPASSWD: /usr/local/lib/python3.7/dist-packages/mopidy_iris/system.sh" >> /etc/sudoers'
+IRIS_DIRECTORY=`find /usr/local/lib -iname mopidy_iris`
+ll $IRIS_DIRECTORY 
+
+sudo sh -c "echo \"mopidy ALL=NOPASSWD: $IRIS_DIRECTORY/system.sh\" >> /etc/sudoers"
 sudo service mopidy restart
 </pre>
 
