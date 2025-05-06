@@ -332,6 +332,19 @@ swapon -s
 
 On the RPi 3, it is zero.
 
+== SD card speed ==
+
+Test write speed:
+<pre>
+dd if=/dev/zero of=~/test.tmp bs=500K count=1024
+</pre>
+
+After having written the file, test read speed:
+<pre>
+dd if=~/test.tmp of=/dev/null bs=500K count=1024
+rm ~/test.tmp
+</pre>
+
 = Read-only file system =
 
 A read-only root file system resists much better to power drop without a proper shutdown.
