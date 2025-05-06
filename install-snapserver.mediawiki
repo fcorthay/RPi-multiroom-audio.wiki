@@ -184,4 +184,13 @@ source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/setVolume.py AudioAmp 50
 </pre>
 
+= Installation =
+
+The present installation is presented hereafter:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-snapserver.png" />
+
+Mopidy reads music from the disk and sends it to the the loopback device.
+Snapserver reads music from the loopback device and sends it to the internet.
+And yes : there is no more sound from the RPi.
+
 Continue the [[Home#installation|installation]] process.
