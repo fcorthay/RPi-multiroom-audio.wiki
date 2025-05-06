@@ -227,6 +227,19 @@ With this, you should hear the mono sound on the right-side loudspeaker and only
 This requires to change the sampling rates both in </i>
 <code>/etc/default/snapclient</code><i> and </i><code>/home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/stereo2mono.yaml</code>
 
+The audio path is now the following:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-camilladsp.png" />
+
+Mopidy reads music from the disk and sends it to the loopback device. 
+Snapserver reads music from the loopback device and sends it to the Ethernet port.
+Snapclient reads music from the the Ethernet port and sends it to another subdevice of the loopback device.
+CamillaDSP reads music from the loopback device, processes it and sends it to the soundcard. 
+
+Here again, snapclient can receive music from another server.
+CamillaDSP is the last link in the chain and provides signal processing specific to the local amplifier/loudspeaker(s) matching.
+A possible configuration would be to have 2&nbsp;RPi receivers, one for the left and one for the right channel,
+each splitting the audio for the bass and the treble of 2&nbsp;loudspeakers.
+
 == Processing system service ==
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
