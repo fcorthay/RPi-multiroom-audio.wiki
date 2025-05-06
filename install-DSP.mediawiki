@@ -72,11 +72,11 @@ Look for the [https://github.com/HEnquist/camilladsp/releases current version] o
 <pre>
 uname -m
 
-VERSION='v2.0.3'
+VERSION='v3.0.1'
 BINARY='camilladsp-linux-aarch64.tar.gz'
 wget https://github.com/HEnquist/camilladsp/releases/download/$VERSION/$BINARY -P ~/Downloads/
-sudo tar -xvf ~/Downloads/$BINARY -C /usr/bin
-/usr/bin/camilladsp --help
+sudo tar -xvf ~/Downloads/$BINARY -C /opt/
+/opt/camilladsp --help
 </pre>
 
 <!--
@@ -91,16 +91,16 @@ A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to g
 If needed, adapt the path to the <i>CamillaDSP</i> configuration directories
 in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
 <pre>
-export CAMILLA_DIR=`realpath -s ~/Documents/RPi-multiroom-audio/CamillaDSP/`
+export CAMILLA_DIR=`realpath -s $AUDIO_BASE_DIR/CamillaDSP/`
 export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR/Configuration"
 export CAMILLA_BACKEND_DIR="$CAMILLA_DIR/Backend"
 </pre>
 
 Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
 <pre>
-VERSION='v2.1.1'
-BINARY='camillagui.zip'
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+VERSION='v3.0.3'
+BINARY='camillagui.zip'
 mkdir -p $CAMILLA_BACKEND_DIR
 wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
 unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
@@ -126,7 +126,8 @@ mkdir -p $CAMILLA_CONFIGURATION_DIR
 CONFIGURATION='camilladsp-config.zip'
 wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
 unzip ~/Downloads/$CONFIGURATION -d $CAMILLA_DIR
-mv $CAMILLA_DIR/camilladsp-config-master $CAMILLA_CONFIGURATION_DIR
+mv $CAMILLA_DIR/camilladsp-config-master/* $CAMILLA_CONFIGURATION_DIR
+rmdir $CAMILLA_DIR/camilladsp-config-master
 </pre>
 
 === Test configuration ===
