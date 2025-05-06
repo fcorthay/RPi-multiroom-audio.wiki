@@ -50,7 +50,7 @@ In the repository:
 The present installation is presented hereafter:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-snapclient.png" />
 
-Mopidy reads music from the disk and sends it to the the loopback device.
+Mopidy reads music from the disk and sends it to the loopback device.
 Snapserver reads music from the loopback device and sends it to the Ethernet port.
 Snapclient reads music from the the Ethernet port and sends it to the soundcard.
 
