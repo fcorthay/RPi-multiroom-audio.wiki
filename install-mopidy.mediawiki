@@ -81,14 +81,14 @@ Further information is provided in [https://docs.mopidy.com/ the docs].
 
 Install [https://mopidy.com/ext/iris/ Iris] user interface:
 <pre>
-#sudo apt install -y mopidy-mpris # is not Mopidy-Iris
 sudo apt install -y mopidy-local
+#sudo apt install -y mopidy-mpris # is not Mopidy-Iris
 </pre>
 
 Install [https://mopidy.com/ext/iris/ Iris] user interface with pip:
 <pre>
-sudo pip3 install --break-system-packages Mopidy-Iris
 sudo pip3 install --break-system-packages Mopidy-Local
+sudo pip3 install --break-system-packages Mopidy-Iris
 </pre>
 
 Allow mopidy to run the interface:
