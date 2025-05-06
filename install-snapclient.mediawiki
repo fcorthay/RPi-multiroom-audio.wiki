@@ -67,3 +67,16 @@ sudo service snapclient restart
 In the repository:
 * <code>configuration.bash</code> allows to specify the multiroom server's name (use with: <code>source ~/Documents/RPi-multiroom-audio/configuration.bash</code>)
 * <code>Snapcast/changeServer.bash</code> executes the afore mentioned commands.
+
+= Installation =
+
+The present installation is presented hereafter:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-snapclient.png" />
+
+Mopidy reads music from the disk and sends it to the the loopback device.
+Snapserver reads music from the loopback device and sends it to the internet.
+Snapclient reads music from the the internet and sends it to the soundcard.
+
+Other snapclients on other RPis can receive the same music and play it locally.
+
+Continue the [[Home#installation|installation]] process.
