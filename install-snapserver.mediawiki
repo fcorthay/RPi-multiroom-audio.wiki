@@ -26,13 +26,22 @@ The basic source for <code>snapserver</code> is a [https://en.wikipedia.org/wiki
 However we will be using the [https://github.com/badaix/snapcast/blob/develop/doc/configuration.md#alsa capture from ALSA],
 using the <code>loopback</code> device.
 
-Retreive the ALSA loopback audio channels from the configuration:
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-</pre>
+The reason for this is that one cannot mix <i>mopidy</i> together with the snapcast receiver, [[install snapclient|snapclient]],
+onto the same soundcard, using the ALSA <code>dmix</code> mechanism (at least not to my knowledge).
+The solution to this is to disconnect <i>mopidy</i> from the soundcard,
+connect it to the ALSA <code>Loopback</code> device, subdevice <code>SNAPSERVER_LOOPBACK_SUBDEVICE</code>,
+have <i>snapserver</i> stream this audio to the Ethernet port, and have <i>snapclient</i> receive it and send it to the soundcard.
+This audio path also allows other devices on the same Ethernet network to receive and play the same music as the RPi.
+
+If we consider to later also redirect the <i>snapclient</i> output via the <code>Loopback</code>,
+in order to have some [[install DSP|signal processing]] right before the loudspeakers,
+the subdevice <code>SNAPSERVER_LOOPBACK_SUBDEVICE</code>, defined in <code>configuration.bash</code>,
+should not be&nbsp;0 as <i>snapclient</i> only uses subdevice&nbsp;0 (at least as to my knowledge).
+Hence the choice of the subdevice&nbsp;1.
 
 With this, we can change the audio stream source in the snapserver configuration:
 <pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
 REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 ORIGINAL=${ORIGINAL////\\/}
@@ -58,7 +67,7 @@ sudo usermod -a -G audio $SNAPSERVER_USER
 cat /etc/group | grep ^audio
 </pre>
 
-Restart Snapserver:
+Restart the service:
 <pre>
 sudo service snapserver restart
 </pre>
@@ -70,6 +79,8 @@ sudo service snapserver status | cat
 </pre>
 
 = Test =
+
+== Audio file streaming ==
 
 For a quick test, install [https://play.google.com/store/apps/details?id=de.badaix.snapcast&hl=en&gl=US Snapcast on Android]
 or [https://apps.apple.com/jm/app/snapcast-client/id1552559653 Snapcast on iOS].
@@ -86,6 +97,21 @@ ifconfig | grep -A 2 eth0
 </pre>
 
 Specify the snapcast server on the mobile device accordingly and play what is being streamed.
+
+== Mopidy output redirection ==
+
+Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
+REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
+REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
+REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
+sudo service mopidy restart
+</pre>
+
+With this, the <i>mopidy</i> audio should now pay on the audio receiver device.
 
 = Remote control =
 
