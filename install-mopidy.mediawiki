@@ -150,10 +150,13 @@ Here some examples sent from a terminal:
 curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.playback.get_state"}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
 </pre>
 <pre>
-curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.playback.pause"}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
-</pre>
-<pre>
-curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.playback.play"}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
+MOPIDY_SERVER='localhost'
+ACTION='core.playback.get_state'
+curl -w "\n" -d "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"$ACTION\"}" -H 'Content-Type: application/json' http://$MOPIDY_SERVER:6680/mopidy/rpc
+ACTION='core.playback.pause'
+curl -w "\n" -d "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"$ACTION\"}" -H 'Content-Type: application/json' http://$MOPIDY_SERVER:6680/mopidy/rpc
+ACTION='core.playback.play'
+curl -w "\n" -d "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"$ACTION\"}" -H 'Content-Type: application/json' http://$MOPIDY_SERVER:6680/mopidy/rpc
 </pre>
 <pre>
 curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.tracklist.set_repeat", "params": [true]}' -H 'Content-Type: application/json' http://localhost:6680/mopidy/rpc
@@ -161,8 +164,9 @@ curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.tracklist.set_repea
 
 A simple script allows to make the basic <i>play/stop/pause/resume/next/previous</i> commands (adapt the path):
 <pre>
-~/Documents/RPi-multiroom-audio/Mopidy/control.bash play
-~/Documents/RPi-multiroom-audio/Mopidy/control.bash pause
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
+$AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
 
 Continue the [[Home#installation|installation]] process.
