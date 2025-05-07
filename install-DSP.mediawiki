@@ -187,7 +187,12 @@ Define the devices:
 cat << EOF > $CAMILLA_CONFIGURATION_FILE
 ---
 devices:
-  samplerate: $AUDIO_RATE
+  samplerate: 48000
+  enable_rate_adjust: true
+  resampler:
+    type: AsyncPoly
+    interpolation: Cubic
+  capture_samplerate: $AUDIO_RATE
   chunksize: 2048
   silence_threshold: -60
   silence_timeout: 3.0
@@ -259,11 +264,9 @@ pkill alsaloop
 /opt/camilladsp $CAMILLA_CONFIGURATION_FILE
 </pre>
 
-With this, you should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
+With this, one should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
 
-<i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz.
-This requires to change the sampling rates both in </i>
-<code>/etc/default/snapclient</code><i> and </i><code>/home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/stereo2mono.yaml</code>
+<i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz, hence the resampler.</i>
 
 == Processing system service ==
 
