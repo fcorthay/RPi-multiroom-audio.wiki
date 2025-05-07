@@ -12,7 +12,7 @@ Possible hats are:
 * 12-24&nbsp;V, 2&nbsp;x&nbsp;35&nbsp;W [https://datasheets.raspberrypi.com/audio/digiamp-plus-hat-product-brief.pdf DigiAMP+]
 * 12-24&nbsp;V, 2&nbsp;x&nbsp;30&nbsp;W [https://www.hifiberry.com/docs/data-sheets/datasheet-amp2/ HiFiBerry Amp2]
 * 12-24&nbsp;V, 2&nbsp;x&nbsp;55&nbsp;W [https://shop.justboom.co/collections/raspberry-pi-audio-boards/products/justboom-amp-hat JustBoom Amp]
-* 12-30&nbsp;V, 2&nbsp;x&nbsp;100&nbsp;W [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp2]
+* 12-30&nbsp;V, 2&nbsp;x&nbsp;100&nbsp;W [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp100]
 
 Distributing continuous audio over Ethernet advocates for the use of a cabled system rather than streaming over wi-fi.
 
