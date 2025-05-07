@@ -176,24 +176,38 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 
 === Mono to stereo ===
 
-Edit a mono to stereo configuration file:
+Edit a mono to stereo configuration file.
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
-PREVIOUS_CAPTURE_DEVICE='hw:Loopback,1'
-PREVIOUS_PLAYBACK_DEVICE='hw:D20,0'
-cp $CAMILLA_CONFIGURATION_DIR/alsaconfig.yml $CAMILLA_CONFIGURATION_FILE
-sed -i -r "s/samplerate\s*:\s+[[:digit:]]+/samplerate: $AUDIO_RATE/" $CAMILLA_CONFIGURATION_FILE
-sed -i -r "s/channels\s*:\s+[[:digit:]]+/channels: 2/" $CAMILLA_CONFIGURATION_FILE
-sed -i -r "s/device: \"$PREVIOUS_CAPTURE_DEVICE\"/device: \"hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE\"/" $CAMILLA_CONFIGURATION_FILE
-sed -i -r "s/device: \"$PREVIOUS_PLAYBACK_DEVICE\"/device: \"dmix:$AMPLIFIER_SOUNDCARD\"/" $CAMILLA_CONFIGURATION_FILE
-sed -i '/^filters:/,/^$/d' $CAMILLA_CONFIGURATION_FILE
-echo "Test configuration file is \"$CAMILLA_CONFIGURATION_FILE\""
-nano $CAMILLA_CONFIGURATION_FILE
 </pre>
 
-Change the <code>mixers</code> section to:
+Define the devices:
 <pre>
+cat << EOF > $CAMILLA_CONFIGURATION_FILE
+---
+devices:
+  samplerate: $AUDIO_RATE
+  chunksize: 2048
+  silence_threshold: -60
+  silence_timeout: 3.0
+  capture:
+    type: Alsa
+    channels: 2
+    device: "hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE"
+    format: S32LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: "dmix:$AMPLIFIER_SOUNDCARD"
+    format: S32LE
+
+EOF
+</pre>
+
+Define the signal processing elements:
+<pre>
+cat << EOF >> $CAMILLA_CONFIGURATION_FILE
 mixers:
   monoToStereo:
     channels:
@@ -216,18 +230,22 @@ mixers:
           - channel: 1
             gain: -40
             inverted: false
+
+EOF
 </pre>
 
-Change the <code>pipeline</code> section to:
+Define the signal processing path:
 <pre>
+cat << EOF >> $CAMILLA_CONFIGURATION_FILE
 pipeline:
   - type: Mixer
     name: monoToStereo
+EOF
 </pre>
 
 Check the validity of the configuration file:
 <pre>
-camilladsp -c $CAMILLA_CONFIGURATION_FILE
+/opt/camilladsp -c $CAMILLA_CONFIGURATION_FILE
 </pre>
 
 Check which service is driving the soundcard:
@@ -238,7 +256,7 @@ $AUDIO_BASE_DIR/Management/showInstallation.bash
 Free the path again for <i>CamillaDSP</i> and test it:
 <pre>
 pkill alsaloop
-camilladsp $CAMILLA_CONFIGURATION_FILE
+/opt/camilladsp $CAMILLA_CONFIGURATION_FILE
 </pre>
 
 With this, you should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
