@@ -67,6 +67,39 @@ This is where the signal processing comes in to equalize the audio response of l
 
 <i>TBD</i>
 
+= Audio path =
+
+With the signal processing at the end of the chain, the audio path will be the following:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-camilladsp.png" />
+
+Mopidy reads music from the disk and sends it to the loopback device. 
+Snapserver reads music from the loopback device and sends it to the Ethernet port.
+Snapclient reads music from the the Ethernet port and sends it to another subdevice of the loopback device.
+CamillaDSP reads music from the loopback device, processes it and sends it to the soundcard. 
+
+Here again, snapclient can receive music from another server.
+CamillaDSP is the last link in the chain and provides signal processing specific to the local amplifier/loudspeaker(s) matching.
+A possible configuration would be to have 2&nbsp;RPi receivers, one for the left and one for the right channel,
+each splitting the audio for the bass and the treble of 2&nbsp;loudspeakers.
+
+In a first step, we will replace the DSP by a simple forwarding by <code>alsaloop</code>.
+This is done in 2&nbsp;steps:
+
+1. Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
+In the case of <i>snapclient</i>:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
+sudo service snapclient restart
+</pre>
+
+: At this point, you should have no more sound.
+
+2. Bridge the <code>loopback</code> audio to the soundcard:
+<pre>
+alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD &
+</pre>
+
 = Digital Signal Processing =
 
 == Installation ==
@@ -122,7 +155,9 @@ sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamil
 sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
 </pre>
 
-== Processing configuration ==
+== Processing ==
+
+The digital signal processing is executed on the base of a configuration file.
 
 Sample configuration files are found in the [https://github.com/HEnquist/camilladsp-config/ config] page of
 [https://github.com/HEnquist/camilladsp/ CamillaDSP].
@@ -137,20 +172,11 @@ mv $CAMILLA_DIR/camilladsp-config-master/* $CAMILLA_CONFIGURATION_DIR
 rmdir $CAMILLA_DIR/camilladsp-config-master
 </pre>
 
-=== Test configuration ===
-
-We will need some re-routing to use <i>CamillaDSP</i>.
-The device presently sending audio to the amplifier soundcard has to send it to the ALSA loopback device
-and <i>CamillaDSP</i> will read from the loopback and write to the amplifier.
-
-Edit <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> and add/change:
-<pre>
-export CAMILLADSP_LOOPBACK_SUBDEVICE='1'
-</pre>
-
 Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a config file step by step].
 
-Edit a test configuration file:
+=== Mono to stereo ===
+
+Edit a mono to stereo configuration file:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
@@ -209,20 +235,6 @@ Check which service is driving the soundcard:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
-Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
-In the case of <i>snapclient</i>:
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
-sudo service snapclient restart
-</pre>
-
-At this point, you should have no more sound.
-Temporarily get it back:
-<pre>
-alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD &
-</pre>
-
 Free the path again for <i>CamillaDSP</i> and test it:
 <pre>
 pkill alsaloop
@@ -234,19 +246,6 @@ With this, you should hear the mono sound on the right-side loudspeaker and only
 <i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz.
 This requires to change the sampling rates both in </i>
 <code>/etc/default/snapclient</code><i> and </i><code>/home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/stereo2mono.yaml</code>
-
-The audio path is now the following:
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-camilladsp.png" />
-
-Mopidy reads music from the disk and sends it to the loopback device. 
-Snapserver reads music from the loopback device and sends it to the Ethernet port.
-Snapclient reads music from the the Ethernet port and sends it to another subdevice of the loopback device.
-CamillaDSP reads music from the loopback device, processes it and sends it to the soundcard. 
-
-Here again, snapclient can receive music from another server.
-CamillaDSP is the last link in the chain and provides signal processing specific to the local amplifier/loudspeaker(s) matching.
-A possible configuration would be to have 2&nbsp;RPi receivers, one for the left and one for the right channel,
-each splitting the audio for the bass and the treble of 2&nbsp;loudspeakers.
 
 == Processing system service ==
 
