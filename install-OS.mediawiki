@@ -8,9 +8,11 @@ In the present case, it is a <i>Debian GNU/Linux 12 (bookworm)</i>.
 On a PC, the Raspberry Pi Operating System (RPi OS) can be written on an SD card with the help of the
 [https://www.raspberrypi.com/documentation/computers/getting-started.html#install-using-imager Raspberry Pi Imager].
 
-<del>Choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> as the operating system</del>
-(<code>aplay -l</code> reported <code>no soundcards found</code>).
-For a Raspberry&nbsp;Pi&nbsp;3, choose <code>Raspberry Pi OS (64-bit)</code> as the operating system.
+Choose <code>Raspberry Pi OS (other) > Raspberry Pi OS Lite (64-bit)</code> as the operating system.
+<ref name="OS Lite">
+To my first attempts, <code>aplay -l</code> reported <code>no soundcards found</code>.
+I solved it by choosing the full <code>Raspberry Pi OS (64-bit)</code> as the operating system.
+</ref>
 
 Next, <code>edit settings</code> and:
 * in the <code>general</code> tab :
@@ -212,3 +214,6 @@ xzcat $BACKUP_DIRECTORY/$MACHINE_NAME.img.xz | dd status=progress of=/dev/$RPI_D
 = Multiroom components =
 
 Continue the [[Home#installation|installation]] process.
+
+=Notes=
+<references />
