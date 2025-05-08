@@ -183,7 +183,7 @@ Define the signal processing elements:
 <pre>
 cat << EOF >> $CAMILLA_CONFIGURATION_FILE
 mixers:
-  monoToStereo:
+  stereoToMono:
     channels:
       in: 2
       out: 2
@@ -213,7 +213,7 @@ Define the signal processing path:
 cat << EOF >> $CAMILLA_CONFIGURATION_FILE
 pipeline:
   - type: Mixer
-    name: monoToStereo
+    name: stereoToMono
 EOF
 </pre>
 
@@ -227,7 +227,7 @@ Check which service is driving the soundcard:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
-Free the path again for <i>CamillaDSP</i> and test it:
+Free the path for <i>CamillaDSP</i> and test it:
 <pre>
 pkill alsaloop
 /opt/camilladsp $CAMILLA_CONFIGURATION_FILE
@@ -237,45 +237,63 @@ With this, one should hear the mono sound on the right-side loudspeaker and only
 
 <i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz, hence the resampler.</i>
 
+=== Passtrough ===
+
+Make a copy of <code>stereo2mono.yaml</code> and edit it to create a passtrough:
+<pre>
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
+sed -i 's/stereoToMono/passtrough/g' $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
+</pre>
+Change <code>dest: 0</code> to have only <code>channel: 0</code> with a gain of <code>0</code>
+and <code>dest: 1</code> to have only <code>channel: 1</code> with a gain of <code>0</code>.
+
 == System service ==
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file.
 
-It has to be adapted to the present configuration:
+The directory <code>$CAMILLA_CONFIGURATION_DIR</code> contains a link, <code>camillaconfig.yaml</code>,
+which points to one of the configuration files in the subdirectory <code>$CAMILLA_CONFIGURATIONS_DIR</code>
+where we already have the newly created <code>stereo2mono.yaml</code> and <code>passtrough.yaml</code>.
+
+Link the configuration to the passtrough:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+</pre>
+
+The provided service file has to be adapted to the present configuration:
+<pre>
 # backup
 cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service $CAMILLA_CONFIGURATION_DIR/camilladsp.service.original
 # ExecStart
 EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
 EXEC=${EXEC////\\/}
 sed -i "s/ExecStart=.*/$EXEC/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
-ORIGINAL='/path/to/configfile.yml'
-ORIGINAL=${ORIGINAL////\\/}
-REPLACEMENT="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
-REPLACEMENT=${REPLACEMENT////\\/}
-sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /lib/systemd/system/camilladsp.service
 # User
-sudo sed -i "s/User=.*/User=_camilla/" /lib/systemd/system/camilladsp.service
+sed -i "s/User=.*/User=$(whoami)/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # Group
-sudo sed -i "s/Group=.*/Group=users/" /lib/systemd/system/camilladsp.service
+sed -i "s/Group=.*/Group=users/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # WantedBy
-sudo sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" /lib/systemd/system/camilladsp.service
+sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
+# copy to system
 sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
 Test the service:
 <pre>
-chown -R $(whoami):users $CAMILLA_DIR/*
-sudo useradd -G users,audio -s /bin/false _camilla
 sudo systemctl daemon-reload
 sudo service camilladsp start
-sudo service camilladsp status
+sudo service camilladsp status | cat
 </pre>
 
 Once it works, enable the service:
 <pre>
 sudo systemctl enable camilladsp
+</pre>
+
+Show the audio path:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 = User interface =
@@ -310,7 +328,7 @@ source ~/Documents/RPi-multiroom-audio/configuration.bash
 mkdir -p $CAMILLA_COEFFICIENTS_DIR
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
-cp $CAMILLA_GUI_CONFIGURATION_FILE $CAMILLA_GUI_CONFIGURATION_FILE.bak
+cp $CAMILLA_GUI_CONFIGURATION_FILE $CAMILLA_GUI_CONFIGURATION_FILE.original
 # generic path
 CAMILLA_BACKEND_DIR_ESCAPED=${CAMILLA_BACKEND_DIR////\\/}
 sed -i "s/~\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
@@ -325,29 +343,11 @@ sed -i "s/config_dir:\s.*/config_dir: \"$CAMILLA_CONFIGURATIONS_DIR_ESCAPED\"/" 
 CAMILLA_COEFFICIENTS_DIR_ESCAPED=${CAMILLA_COEFFICIENTS_DIR////\\/}
 sed -i "s/coeff_dir:\s.*/coeff_dir: \"$CAMILLA_COEFFICIENTS_DIR_ESCAPED\"/" $CAMILLA_GUI_CONFIGURATION_FILE
 # default_config
-sed -i "s/default_config:\s.*/default_config: \"$CAMILLA_COEFFICIENTS_DIR_ESCAPED\/default.yaml\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+CAMILLA_CONFIGURATION_DIR_ESCAPED=${CAMILLA_CONFIGURATION_DIR////\\/}
+sed -i "s/default_config:\s.*/default_config: \"$CAMILLA_CONFIGURATION_DIR_ESCAPED\/camillaconfig.yaml\"/" $CAMILLA_GUI_CONFIGURATION_FILE
 # result
 cat $CAMILLA_GUI_CONFIGURATION_FILE
 </pre>
-
-Create the default configuration file based on the previously tested <code>stereo2mono.yaml</code>:
-<pre>
-cp $CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
-nano -w $CAMILLA_CONFIGURATION_FILE
-</pre>
-Modify the file in order to pass channel&nbsp;0 to dest&nbsp;0 with a gain of&nbsp;0 (dB)
-and channel&nbsp;1 to dest&nbsp;1 with the same gain of&nbsp;0.
-
-Update the default configuration file in the CamillaDSP service:
-<pre>
-cp $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATIONS_DIR/default.yaml
-ln -s $CAMILLA_CONFIGURATIONS_DIR/default.yaml $CAMILLA_CONFIGURATION_FILE
-CAMILLA_CONFIGURATION_FILE_ESCAPED=${CAMILLA_CONFIGURATION_FILE////\\/}
-sudo sed -i "s/ \/.*/ $CAMILLA_CONFIGURATION_FILE_ESCAPED/" /lib/systemd/system/camilladsp.service
-sudo systemctl daemon-reload
-sudo service camilladsp restart
-</pre>
-The audio should adapt to the new configuration.
 
 Start the graphical user interface:
 <pre>
@@ -355,8 +355,10 @@ python3 $CAMILLA_BACKEND_DIR/main.py
 </pre>
 
 Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt the hostname).
+With this, the configurations can be graphically edited.
 
-== User interface system service ==
+<!--
+!== System service ==
 
 Here too, one can base on the provided service configuration file:
 <pre>
@@ -387,3 +389,4 @@ Once it works, enable the service:
 <pre>
 sudo systemctl enable camillagui
 </pre>
+-->
