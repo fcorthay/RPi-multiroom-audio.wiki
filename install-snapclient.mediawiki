@@ -57,4 +57,8 @@ Snapclient reads music from the the Ethernet port and sends it to the soundcard.
 Other snapclients on other RPis can receive the same music and play it locally.
 The local RPi can also play music streamed by another server.
 
-Continue the [[Home#installation|installation]] process.
+With this, one has a functional multiroom device.
+A basic usage is to use it as a [[room amplifier]], receiving music from a central server
+and yet capable to fall back to local music.
+
+Further options are available in the [[Home#installation|installation]] process.
