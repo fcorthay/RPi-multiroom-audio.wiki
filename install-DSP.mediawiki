@@ -48,7 +48,6 @@ In the repository, the scripts:
 * <code>LoudspeakerTest/analyseOctave.bash</code> creates a sound file with the 12+1 (or 7+1) notes of an octave, plays it on the sound card and records the loudspeaker's output
 * <code>LoudspeakerTest/analyseAll.bash</code> does this for octaves 1&nbsp;to&nbsp;8
 
-
 The following picture shows the sound file for octave&nbsp;1 with the white notes only:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/Octaves/octave-1.png" />
 
@@ -104,8 +103,6 @@ alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P 
 
 == Installation ==
 
-=== Signal processing ===
-
 The CamillaDSP web page explains how to [https://henquist.github.io/0.4.2/#installing install] the software.
 Here a specific guide for installing it on a RPi.
 
@@ -124,36 +121,6 @@ sudo tar -xvf ~/Downloads/$BINARY -C /opt/
 Install required libraries :
  sudo apt install -y libasound2-dev libpulse-dev libssl-dev
 -->
-
-=== User interface ===
-
-A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit <i>CamillaDSP</i>'s configuration.
-
-If needed, adapt the path to the <i>CamillaDSP</i> configuration directories
-in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code> :
-<pre>
-export CAMILLA_DIR=`realpath -s $AUDIO_BASE_DIR/CamillaDSP/`
-export CAMILLA_CONFIGURATION_DIR="$CAMILLA_DIR/Configuration"
-export CAMILLA_BACKEND_DIR="$CAMILLA_DIR/Backend"
-</pre>
-
-Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-VERSION='v3.0.3'
-BINARY='camillagui.zip'
-mkdir -p $CAMILLA_BACKEND_DIR
-wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
-unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
-</pre>
-
-Install the python libraries as fond in the <code>requirements.txt</code> :
-<pre>
-sudo pip install --break-system-packages aiohttp
-sudo pip install --break-system-packages jsonschema
-sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamilladsp.git@v2.0.2
-sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
-</pre>
 
 == Processing ==
 
@@ -179,7 +146,7 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 Edit a mono to stereo configuration file.
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
-CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
+CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml"
 </pre>
 
 Define the devices:
@@ -268,7 +235,7 @@ With this, one should hear the mono sound on the right-side loudspeaker and only
 
 <i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz, hence the resampler.</i>
 
-== Processing system service ==
+== System service ==
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
 <pre>
@@ -309,7 +276,31 @@ Once it works, enable the service:
 sudo systemctl enable camilladsp
 </pre>
 
-== User interface configuration ==
+= User interface =
+
+A Web-based [https://github.com/HEnquist/camillagui-backend backend] allows to graphically edit <i>CamillaDSP</i>'s configuration.
+
+== Installation ==
+
+The <i>CamillaDSP</i> configuration directories are specified in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>.
+
+Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+VERSION='v3.0.3'
+BINARY='camillagui.zip'
+mkdir -p $CAMILLA_BACKEND_DIR
+wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
+unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
+</pre>
+
+Install the python libraries as fond in the <code>requirements.txt</code> :
+<pre>
+sudo pip install --break-system-packages aiohttp
+sudo pip install --break-system-packages jsonschema
+sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamilladsp.git@v2.0.2
+sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
+</pre>
 
 The [https://github.com/HEnquist/camillagui-backend backend server for CamillaGUI] allows to control it using a web interface.
 
