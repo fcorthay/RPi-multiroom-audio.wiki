@@ -106,6 +106,8 @@ alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P 
 The CamillaDSP web page explains how to [https://henquist.github.io/0.4.2/#installing install] the software.
 Here a specific guide for installing it on a RPi.
 
+The <i>CamillaDSP</i> configuration directories are specified in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>.
+
 Look for the [https://github.com/HEnquist/camilladsp/releases current version] of the binary and adapt :
 <pre>
 uname -m
@@ -237,18 +239,17 @@ With this, one should hear the mono sound on the right-side loudspeaker and only
 
 == System service ==
 
-In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file:
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
-</pre>
+In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file.
 
 It has to be adapted to the present configuration:
 <pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+# backup
+cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service $CAMILLA_CONFIGURATION_DIR/camilladsp.service.original
 # ExecStart
-EXEC="ExecStart=$(which camilladsp) -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
+EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
 EXEC=${EXEC////\\/}
-sudo sed -i "s/ExecStart=.*/$EXEC/" /lib/systemd/system/camilladsp.service
+sed -i "s/ExecStart=.*/$EXEC/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 ORIGINAL='/path/to/configfile.yml'
 ORIGINAL=${ORIGINAL////\\/}
 REPLACEMENT="$CAMILLA_CONFIGURATION_DIR/stereo2mono.yaml"
@@ -260,6 +261,7 @@ sudo sed -i "s/User=.*/User=_camilla/" /lib/systemd/system/camilladsp.service
 sudo sed -i "s/Group=.*/Group=users/" /lib/systemd/system/camilladsp.service
 # WantedBy
 sudo sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" /lib/systemd/system/camilladsp.service
+sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
 Test the service:
@@ -296,15 +298,11 @@ unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 
 Install the python libraries as fond in the <code>requirements.txt</code> :
 <pre>
-sudo pip install --break-system-packages aiohttp
-sudo pip install --break-system-packages jsonschema
+sudo apt install -y python3-aiohttp
+sudo apt install -y python3-jsonschema
 sudo pip install --break-system-packages git+https://github.com/HEnquist/pycamilladsp.git@v2.0.2
 sudo pip install --break-system-packages camilladsp-plot[plot]@git+https://github.com/HEnquist/pycamilladsp-plot.git@v2.0.0
 </pre>
-
-The [https://github.com/HEnquist/camillagui-backend backend server for CamillaGUI] allows to control it using a web interface.
-
-Check/update the values of <code>CAMILLA_CONFIGURATION_FILE</code>, <code>CAMILLA_CONFIGURATIONS_DIR</code> and <code>CAMILLA_COEFFICIENTS_DIR</code> in <code>~/Documents/RPi-multiroom-audio/configuration.bash</code>.
 
 Make a backup of the backend configuration file and adapt the originial:
 <pre>
