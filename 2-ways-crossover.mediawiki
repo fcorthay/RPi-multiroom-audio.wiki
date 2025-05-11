@@ -1,0 +1,30 @@
+In the context of multiroom audio, one can have a room with good loudspeakers which are to be driven actively
+and with an audio path remaining digital to the maximal extent.
+Indeed, the loudspeaker itself remains an analog device.
+
+= Build =
+
+The room uses 2&nbsp;RPi receivers, each with a stereo amplifier hat.
+Each loudspeaker is driven by one of the RPi boxes.
+Its bass driver is connected to the RPi receiver's left channel output and the treble by the right channel.
+
+= Crossover parameters =
+
+== Frequencies ==
+
+The lowpass and highpass cutoff frequencies have to be determined.
+This can be done by measuring the responses of an analog crossover, if available,
+or by measuring the audio response of the two drivers.
+
+== Amplitudes ==
+
+Also, the twitter might have to be driven with a smaller amplitude as the bass.
+
+== Filter types ==
+
+The crossover can be implemented by [https://en.wikipedia.org/wiki/Digital_biquad_filters (IIR) biquad] filters
+or by [https://en.wikipedia.org/wiki/Finite_impulse_response finite impulse response] (FIR) filters.
+
+----
+
+<i>Under development</i>
