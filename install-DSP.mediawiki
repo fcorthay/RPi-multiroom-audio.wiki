@@ -5,7 +5,7 @@ This includes, amongst others, to:
 
 = Incentives for signal processing =
 
-Different reasons argue for appliying digital signal processing right before the amplifier soundcard.
+Different reasons argue for applying digital signal processing right before the amplifier soundcard.
 
 == Loudspeaker equalization ==
 
@@ -64,7 +64,22 @@ This is where the signal processing comes in to equalize the audio response of l
 
 == Active channel splitting ==
 
-<i>TBD</i>
+A 2-way loudspeaker is a cabinet enclosing 2&nbsp;drivers:
+* the bass driver reproduces the lower frequency sounds
+* the treble driver (tweeter) reproduces the higher frequencies
+
+The drivers are basically linear motors who drive a membrane to produce a pressure wave.
+
+In a passive system, the audio signal from the amplifier is split into its low and high frequency parts
+with the help of an [https://en.wikipedia.org/wiki/Audio_crossover audio crossover] to separately feed the bass and the treble drivers.
+The audio crossover is typically a passive circuit built out of resistors, capacitors and inductors.
+This type of circuit inserts a phase distortion and has to be adapted to the impedances of the amplifier and of the loudspeaker drivers.
+
+An active system has filters which separate low and high frequency parts of the audio at signal level.
+Both filter outputs are separately amplified and fed to the loudspeaker drivers.
+Here the filters can be analog or digital,
+yet only digital filters allow to keep a [https://en.wikipedia.org/wiki/Linear_phase linear phase] in the signal path.
+An active 2-way loudspeaker system requires 2&nbsp;amplifiers and a stereo system 4&nbsp;(2&nbsp;stereo) amplifiers.
 
 = Audio path =
 
