@@ -81,6 +81,24 @@ Here the filters can be analog or digital,
 yet only digital filters allow to keep a [https://en.wikipedia.org/wiki/Linear_phase linear phase] in the signal path.
 An active 2-way loudspeaker system requires 2&nbsp;amplifiers and a stereo system 4&nbsp;(2&nbsp;stereo) amplifiers.
 
+The peaks in the following pictures follow the transfer functions of a passive crossover for an example loudspeaker:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/driver-bass.png" />
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/driver-treble.png" />
+
+The lowpass transfer function has a cutoff frequency of about 3&nbsp;kHz.
+The highpass transfer function has a cutoff frequency of about 4&nbsp;kHz.
+Between these two frequencies, both the bass and the treble drivers participate to generate the sound.
+
+For 2-ways loudspeakers, a fully digital audio path can be achieved using 2&nbsp;RPi's, each with a digital stereo amplifier hat or board.
+For example, the RPi's could receive the same audio stream from a single [[install snapserver|audio streamer]]
+with their [[install snapclient|multiroom audio receiver]].
+One of them would select the left audio track and split it into the low and high frequency parts with the help of DSP,
+and the other one would do the same on the right track.
+The audio system would use one enclosure per loudspeaker, each with an Ethernet input and a 4&nbsp;wire loudspeaker output.
+A [[2-ways crossover]] design example is provided in the wiki.
+
 = Audio path =
 
 With the signal processing at the end of the chain, the audio path will be the following:
