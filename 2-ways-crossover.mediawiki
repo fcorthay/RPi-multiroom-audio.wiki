@@ -18,6 +18,7 @@ Make sure to have installed [[install-DSP#user-content-Digital_Signal_Processing
 If not already done with <code>.bash_aliases</code>, load the environment variables:
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+env | grep ^CAMILLA | sort
 </pre>
 
 Check the soundcard's controls
@@ -25,6 +26,11 @@ Check the soundcard's controls
 amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
 
 amixer -D hw:$AMPLIFIER_SOUNDCARD get 'Digital'
+</pre>
+
+Install libraries for the signal processing:
+<pre>
+sudo apt install -y python3-scipy python3-matplotlib
 </pre>
 
 = Crossover parameters =
@@ -78,8 +84,59 @@ Also, the twitter might have to be driven with a smaller amplitude as the bass.
 
 == Filter types ==
 
-The crossover can be implemented by [https://en.wikipedia.org/wiki/Digital_biquad_filters (IIR) biquad] filters
+The crossover can be implemented by [https://en.wikipedia.org/wiki/Digital_biquad_filter (IIR) biquad] filters
 or by [https://en.wikipedia.org/wiki/Finite_impulse_response finite impulse response] (FIR) filters.
+
+= Signal processing =
+
+== Channel selection ==
+
+As a first step, we will retrieve the left audio channel of the currently playing audio and output it to both the left and right channels.
+The newly produced left channel will be lowpass filtered to drive the bass and the right channel highpass filtered for the treble.
+
+Make a copy of the <code>stereo2mono.yaml</code> configuration and edit it:
+<pre>
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml
+</pre>
+
+Change the mixing to:
+<pre>
+mixers:
+  stereoToLeft:
+    channels:
+      in: 2
+      out: 2
+    mapping:
+      - dest: 0
+        sources:
+          - channel: 0
+            gain: 0
+            inverted: false
+      - dest: 1
+        sources:
+          - channel: 0
+            gain: 0
+            inverted: false
+pipeline:
+  - type: Mixer
+    name: stereoToLeft
+</pre>
+
+Update the DSP processing:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
+
+== IIR crossover ==
+
+The [https://henquist.github.io/0.3.2/stepbystep.html step by step configuration] tutorial shows how to define a crossover,
+yet with a 4&nbsp;channel output.
+
+=== Filter design ===
+
+We want to design a lowpass and a highpass IIR filter implemented by the series connection of 
 
 ----
 
