@@ -4,17 +4,73 @@ Indeed, the loudspeaker itself remains an analog device.
 
 = Build =
 
+== Hardware ==
+
 The room uses 2&nbsp;RPi receivers, each with a stereo amplifier hat.
 Each loudspeaker is driven by one of the RPi boxes.
 Its bass driver is connected to the RPi receiver's left channel output and the treble by the right channel.
+
+== Software ==
+
+We will use the configuration presented in the [[install-DSP#user-content-Audio_path|DSP installation]] page.
+Make sure to have installed [[install-DSP#user-content-Digital_Signal_Processing|CamillaDSP]].
+
+If not already done with <code>.bash_aliases</code>, load the environment variables:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+</pre>
+
+Check the soundcard's controls
+<pre>
+amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
+
+amixer -D hw:$AMPLIFIER_SOUNDCARD get 'Digital'
+</pre>
 
 = Crossover parameters =
 
 == Frequencies ==
 
 The lowpass and highpass cutoff frequencies have to be determined.
-This can be done by measuring the responses of an analog crossover, if available,
+This can be done by measuring the responses of an analog crossover built for the specific loudspeaker, if available,
 or by measuring the audio response of the two drivers.
+
+The bass lowpass filter frequency response below has been made by injecting sinewaves to the passive crossover input
+and measuring the driver input:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/LoudspeakerTest/driver-bass.png" />
+
+The oscilloscope used here has the features of calculating an FFT and to keep the peak of the result over time.
+
+Before generating the stimuli to the loudspeaker driver, one should set a proper volume.
+This is done with:
+<pre>
+alsamixer -D hw:$AMPLIFIER_SOUNDCARD
+# or
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 70%
+</pre>
+
+In order to generate the sinewaves, one can use <code>ffplay</code>:
+<pre>
+FREQUENCY=1000
+DURATION=1
+alias play2amp="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$AMPLIFIER_SOUNDCARD' ffplay -autoexit -loglevel quiet"
+play2amp -f lavfi "sine=frequency=$FREQUENCY:duration=$DURATION" >/dev/null 2>&1
+</pre>
+
+The script <code>LoudspeakerTest/playFrequencies.bash</code> uses the preceding command to loop over a set of frequencies.
+
+An alternative is to generate white noise:
+<pre>
+AMPLITUDE=1
+DURATION=10
+play2amp -f lavfi "anoisesrc=duration=$DURATION:color=white:amplitude=$AMPLITUDE" >/dev/null 2>&1
+</pre>
+
+A further alternative is to generate a series of [https://en.wikipedia.org/wiki/Sinc_function cardinal sine] (sinc) pulses
+with the script <code>LoudspeakerTest/buildSinc.py</code>.
+The sinc function sweeps all the frequencies up to a given one.
+Yet it is short in time and does not carry a lot of energy : hence the repeated series of pulses.
 
 == Amplitudes ==
 
