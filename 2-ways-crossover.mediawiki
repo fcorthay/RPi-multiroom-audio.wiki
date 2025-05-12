@@ -157,12 +157,47 @@ The third picture shows a crossover using [https://en.wikipedia.org/wiki/Chebysh
 All 3&nbsp; crossovers use a filter pair with a cutoff frequency of 2&nbsp;kHz and an order of&nbsp;8.
 The blue curves depict the behaviour of the lowpass filters and the green the highpass.
 
+Whilst passive crossovers ususally have an order between 1&nbsp;and&nbsp;3,
+the digital implementations allow to more easily implement higher order filters.
+
 The Bessel filters do not separate the bands as sharply as the others, but they show a very flat group delay in the passband.
 The Butterworth filters have a group delay spike near the cutoff frequency.
 The Chebyshev filters additionally have an amplitude ripple in the passband.
 
-Whilst passive crossovers ususally have an order between 1&nbsp;and&nbsp;3,
-the digital implementations allow to more easily implement higher order filters.
+Choosing an 8th&nbsp;order Bessel filter with a cutoff frequency of 3.5&nbsp;kHz, we can run the design script:
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover.py -v -o 8 -t bessel -c 3500 -f 2
+</pre>
+and the output is:
+<pre>
+Designing a Bessel crossover
+Biquads
+  Lowpass
+    f = 3830.27, Q = 1.22567
+    f = 3418.09, Q = 0.710852
+    f = 3206.16, Q = 0.559609
+    f = 3112.32, Q = 0.505991
+  Highpass
+    f = 3198.21, Q = 1.22567
+    f = 3583.87, Q = 0.710852
+    f = 3935.98, Q = 0.505991
+    f = 3820.77, Q = 0.559609
+Plotting
+  writing /mnt/RPi/Crossovers/bessel.png
+</pre>
+
+=== Configuration ===
+
+With this, we can make a copy the <code>stereo2left.yaml</code> and edit it:
+<pre>
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
+</pre>
+
+Check the result:
+<pre>
+/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
+</pre>
 
 ----
 
