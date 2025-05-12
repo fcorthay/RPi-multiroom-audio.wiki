@@ -136,7 +136,28 @@ yet with a 4&nbsp;channel output.
 
 === Filter design ===
 
-We want to design a lowpass and a highpass IIR filter implemented by the series connection of 
+We want to design a lowpass and a highpass IIR filter implemented by the series connection of [https://en.wikipedia.org/wiki/Digital_biquad_filter biquads].
+CamillaDSP allows to define them by the type, the frequency and the quality factor.
+
+The script <code>Crossovers/crossover.py</code> provides the required parameters.
+
+The following picture shows a crossover using [https://en.wikipedia.org/wiki/Bessel_filter Bessel] filters:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/bessel.png" />
+
+The second picture shows a crossover using [https://en.wikipedia.org/wiki/Butterworth_filter Butterworth] filters:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/butterworth.png" />
+
+The third picture shows a crossover using [https://en.wikipedia.org/wiki/Chebyshev_filter Chebyshev] filters:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/chebyshev.png" />
+
+All 3&nbsp; crossovers use a filter pair with order&nbsp;8.
+The blue curves depict the behaviour of the lowpass filters and the green the highpass.
+
+The Bessel filter does not separate the bands as sharply as the others, but it shows a very flat group delay in the passband.
+The Chebyshev filters are of type&nbsp;I (also called
 
 ----
 
