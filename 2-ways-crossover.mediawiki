@@ -131,8 +131,9 @@ sudo service camilladsp restart
 
 == IIR crossover ==
 
-The [https://henquist.github.io/0.3.2/stepbystep.html step by step configuration] tutorial shows how to define a crossover,
-yet with a 4&nbsp;channel output.
+The CamillaDSP [https://henquist.github.io/0.3.2/stepbystep.html step by step configuration] tutorial
+shows how to define a biquad based crossover, yet with a 4&nbsp;channel output.
+As the RPi hats mainly only have 2&nbsp;loudspeaker outputs, we will design a system with 2&nbsp;channels.
 
 === Filter design ===
 
@@ -153,11 +154,15 @@ The third picture shows a crossover using [https://en.wikipedia.org/wiki/Chebysh
 
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/chebyshev.png" />
 
-All 3&nbsp; crossovers use a filter pair with order&nbsp;8.
+All 3&nbsp; crossovers use a filter pair with a cutoff frequency of 2&nbsp;kHz and an order of&nbsp;8.
 The blue curves depict the behaviour of the lowpass filters and the green the highpass.
 
-The Bessel filter does not separate the bands as sharply as the others, but it shows a very flat group delay in the passband.
-The Chebyshev filters are of type&nbsp;I (also called
+The Bessel filters do not separate the bands as sharply as the others, but they show a very flat group delay in the passband.
+The Butterworth filters have a group delay spike near the cutoff frequency.
+The Chebyshev filters additionally have an amplitude ripple in the passband.
+
+Whilst passive crossovers ususally have an order between 1&nbsp;and&nbsp;3,
+the digital implementations allow to more easily implement higher order filters.
 
 ----
 
