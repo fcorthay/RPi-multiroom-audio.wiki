@@ -176,9 +176,9 @@ rmdir $CAMILLA_DIR/camilladsp-config-master
 
 Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a config file step by step].
 
-=== Mono to stereo ===
+=== Stereo to mono ===
 
-Edit a mono to stereo configuration file.
+Edit a stereo to mono configuration file.
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml"
