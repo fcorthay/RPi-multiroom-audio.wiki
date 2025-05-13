@@ -182,9 +182,12 @@ Biquads
     f = 3583.87, Q = 0.710852
     f = 3935.98, Q = 0.505991
     f = 3820.77, Q = 0.559609
+  writing template /mnt/RPi/Crossovers/bessel.yaml
 Plotting
   writing /mnt/RPi/Crossovers/bessel.png
 </pre>
+
+The script also generates generates the <code>bessel.yaml</code> configuration template for CamillaDSP.
 
 === Configuration ===
 
@@ -194,10 +197,52 @@ cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/cros
 nano $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
 </pre>
 
-Check the result:
+Update the file with the help of the previously generated <code>bessel.yaml</code> template.
+
+Check the result for validity:
 <pre>
 /opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
 </pre>
+
+Update the DSP processing:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
+
+For measurement purpose, one can pause Mopidy and play an audio file to the ALSA loopback device:
+<pre>
+$AUDIO_BASE_DIR/LoudspeakerTest/buildSinc.py -v
+amixer -D hw:$AMPLIFIER_SOUNDCARD get 'Digital' | grep %
+
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 100%
+aplay -D plughw:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE=0 $AUDIO_BASE_DIR/LoudspeakerTest/sinc-100000.000.wav
+
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 70%
+$AUDIO_BASE_DIR/Mopidy/control.bash play
+</pre>
+
+This DSP processing uses a little less CPU load as <code>snapserver</code> or <code>snapclient</code>
+(0.8&nbsp;% on a RPi&nbsp;4).
+
+== FIR crossover ==
+
+[https://en.wikipedia.org/wiki/Finite_impulse_response Finite Impulse Response] (FIR) filters
+allow the realization of a constant delay over all the frequencies ([https://en.wikipedia.org/wiki/Linear_phase linear phase]),
+at the expense of a much higher order than their IIR counterparts.
+They base on signal delays and as such are only implemented in the digital world
+(except for some analog structures which are far from mainstream).
+
+=== Filter design ===
+
+The [https://docs.scipy.org/doc/scipy/reference/signal.html scipy signal processing] library
+provides a good overview of commonly used filters.
+For FIR filter design, it provides:
+* [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firwin.html firwin], a generic method
+* [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firwin2.html firwin2], to approximate a piecewise linear amplitude response
+* [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firls.html firls] which allows to specify bands and their associated gains
+* [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.remez.html remez] which allows to specify bands and their associated gains using the Remez exchange algorithm
 
 ----
 
