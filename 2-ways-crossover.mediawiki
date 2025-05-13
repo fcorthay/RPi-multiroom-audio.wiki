@@ -223,6 +223,14 @@ amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 70%
 $AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
 
+The following picture shows measurements on the loudspeaker bass input:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/bessel-lowpass.png" />
+
+Andhe following picture the loudspeaker treble input:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/bessel-highpass.png" />
+
 This DSP processing uses a little less CPU load as <code>snapserver</code> or <code>snapclient</code>
 (0.8&nbsp;% on a RPi&nbsp;4).
 
@@ -243,6 +251,10 @@ For FIR filter design, it provides:
 * [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firwin2.html firwin2], to approximate a piecewise linear amplitude response
 * [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.firls.html firls] which allows to specify bands and their associated gains
 * [https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.remez.html remez] which allows to specify bands and their associated gains using the Remez exchange algorithm
+
+The following picture shows the crossover transfer function for a Nuttall 1000-taps FIR crossover with a transition frequency of 2&nbsp;kHz:
+
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/nuttall.png" />
 
 ----
 
