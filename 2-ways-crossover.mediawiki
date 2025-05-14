@@ -280,12 +280,46 @@ cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/cros
 nano $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
 </pre>
 
-Update the file:
+Update the file with (adapt the paths):
+<pre>
+filters:
+  lowpass:
+    description: null
+    parameters:
+      type: File
+      filename: /home/amp/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w1.txt
+      format: TEXT
+    type: Conv
+  highpass:
+    description: null
+    parameters:
+      type: File
+      filename: /home/amp/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w2.txt
+      format: TEXT
+    type: Conv
+
+pipeline:
+- type: Mixer
+  name: stereoToLeft
+- type: Filter
+  names:
+  - lowpass
+  channels:
+  - 0
+- type: Filter
+  names:
+  - highpass
+  channels:
+  - 1
+</pre>
 
 Check the result for validity:
 <pre>
-/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
+/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
 </pre>
-----
 
-<i>Under development</i>
+Update the DSP processing:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
