@@ -256,6 +256,36 @@ The following picture shows the crossover transfer function for a Nuttall 1000-t
 
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/nuttall.png" />
 
+Create coefficient files:
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-fir.py -v -t Nuttall -o 1001 -c 3500
+</pre>
+
+This creates the coefficient files <code>Crossovers/nuttall-o1001-c3500-s48000-w1.txt</code>
+and <code>Crossovers/nuttall-o1001-c3500-s48000-w1.txt</code>.
+
+=== Configuration ===
+
+Move the coefficient files to the CamillaDSP environment:
+<pre>
+lowpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 3 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$lowpassFile $CAMILLA_COEFFICIENTS_DIR/
+lowpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 2 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$lowpassFile $CAMILLA_COEFFICIENTS_DIR/
+</pre>
+
+With this, we can make a copy the <code>stereo2left.yaml</code> and edit it:
+<pre>
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
+</pre>
+
+Update the file:
+
+Check the result for validity:
+<pre>
+/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml
+</pre>
 ----
 
 <i>Under development</i>
