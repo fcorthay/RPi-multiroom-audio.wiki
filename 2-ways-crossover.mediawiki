@@ -227,7 +227,7 @@ The following picture shows measurements on the loudspeaker bass input:
 
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/bessel-lowpass.png" />
 
-Andhe following picture the loudspeaker treble input:
+And the following picture the loudspeaker treble input:
 
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Crossovers/bessel-highpass.png" />
 
@@ -262,7 +262,8 @@ $AUDIO_BASE_DIR/Crossovers/crossover-fir.py -v -t Nuttall -o 1001 -c 3500
 </pre>
 
 This creates the coefficient files <code>Crossovers/nuttall-o1001-c3500-s48000-w1.txt</code>
-and <code>Crossovers/nuttall-o1001-c3500-s48000-w1.txt</code>.
+and <code>Crossovers/nuttall-o1001-c3500-s48000-w2.txt</code>.
+The way&nbsp;1 coefficient file is for the lowpass filter to the bass and way&nbsp;2 for the treble.
 
 === Configuration ===
 
@@ -284,33 +285,31 @@ Update the file with (adapt the paths):
 <pre>
 filters:
   lowpass:
-    description: null
+    type: Conv
     parameters:
       type: File
-      filename: /home/amp/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w1.txt
       format: TEXT
-    type: Conv
+      filename: /home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w1.txt
   highpass:
-    description: null
+    type: Conv
     parameters:
       type: File
-      filename: /home/amp/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w2.txt
       format: TEXT
-    type: Conv
+      filename: /home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w2.txt
 
 pipeline:
 - type: Mixer
   name: stereoToLeft
 - type: Filter
-  names:
-  - lowpass
   channels:
   - 0
-- type: Filter
   names:
-  - highpass
+  - lowpass
+- type: Filter
   channels:
   - 1
+  names:
+  - highpass
 </pre>
 
 Check the result for validity:
