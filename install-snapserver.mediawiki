@@ -78,6 +78,21 @@ ps aux | grep snap | grep -v grep
 sudo service snapserver status | cat
 </pre>
 
+== Mopidy output redirection ==
+
+Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
+REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
+REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
+REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
+sudo service mopidy restart
+</pre>
+
+With this, the <i>mopidy</i> audio should now pay on the audio receiver device.
+
 = Test =
 
 == Audio file streaming ==
@@ -97,21 +112,6 @@ ifconfig | grep -A 2 eth0
 </pre>
 
 Specify the snapcast server on the mobile device accordingly and play what is being streamed.
-
-== Mopidy output redirection ==
-
-Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
-<pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
-ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
-REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
-REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
-REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
-sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
-sudo service mopidy restart
-</pre>
-
-With this, the <i>mopidy</i> audio should now pay on the audio receiver device.
 
 = Remote control =
 
