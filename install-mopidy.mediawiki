@@ -53,6 +53,7 @@ EOF
 Within this configuration, the <code>dmix</code> prefix permits audio channel mixing.
 This allows to play to the same device from another application:
 <pre>
+sudo apt install -y ffmpeg
 alias play2amp="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$AMPLIFIER_SOUNDCARD' ffplay -autoexit -loglevel quiet"
 play2amp /usr/share/sounds/alsa/Front_Center.wav
 </pre>
@@ -87,7 +88,7 @@ sudo apt install -y mopidy-local
 
 Install [https://mopidy.com/ext/iris/ Iris] user interface with pip:
 <pre>
-sudo pip3 install --break-system-packages Mopidy-Local
+# sudo pip3 install --break-system-packages Mopidy-Local
 sudo pip3 install --break-system-packages Mopidy-Iris
 </pre>
 
@@ -132,6 +133,8 @@ and that the files were found.
 From the <code>http://audioAmp.local:6680/iris/</code> browser,
 refresh the music list ans start playing some.
 
+= Playing state =
+
 In order to to automatically resume after a reboot,
 install the [https://mopidy.com/ext/autoplay/ Autoplay] extension:
 <pre>
@@ -175,5 +178,10 @@ The present installation is presented hereafter:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-mopidy.png" />
 
 Mopidy reads music from the disk and sends it to the soundcard.
+
+Check the soundcard hardware parameters:
+<pre>
+cat /proc/asound/$AMPLIFIER_SOUNDCARD/pcm0p/sub0/hw_params
+</pre>
 
 Continue the [[Home#installation|installation]] process.
