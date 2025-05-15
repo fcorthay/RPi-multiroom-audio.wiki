@@ -75,6 +75,7 @@ allows to edit the machine's connections.
 If it isn't automatically mounted, mount the <code>/boot/firmware</code> partition:
 <pre>
 mount | grep firmware
+
 sudo mount /boot/firmware/
 </pre>
 
