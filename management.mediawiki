@@ -200,6 +200,11 @@ grep -RH owner_pid /proc/asound/ | sed '/^\/proc\/asound\/card/d'
 sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
 </pre>
 
+Check the soundcard hardware parameters:
+<pre>
+cat /proc/asound/$AMPLIFIER_SOUNDCARD/pcm0p/sub0/hw_params
+</pre>
+
 == Mopidy output ==
 
 View Mopidy's output:
