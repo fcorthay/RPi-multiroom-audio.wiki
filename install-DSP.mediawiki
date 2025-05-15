@@ -147,6 +147,7 @@ uname -m
 
 VERSION='v3.0.1'
 BINARY='camilladsp-linux-aarch64.tar.gz'
+mkdir -p ~/Downloads
 wget https://github.com/HEnquist/camilladsp/releases/download/$VERSION/$BINARY -P ~/Downloads/
 sudo tar -xvf ~/Downloads/$BINARY -C /opt/
 /opt/camilladsp --help
@@ -166,6 +167,7 @@ Sample configuration files are found in the [https://github.com/HEnquist/camilla
 Download the configuration files to the <i>CamillaDSP</i> directory :
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
+mkdir -p ~/Downloads
 mkdir -p $CAMILLA_CONFIGURATION_DIR
 CONFIGURATION='camilladsp-config.zip'
 wget -O ~/Downloads/$CONFIGURATION https://github.com/HEnquist/camilladsp-config/archive/refs/heads/master.zip
@@ -309,6 +311,7 @@ sed -i "s/Group=.*/Group=users/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # WantedBy
 sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # copy to system
+cat $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 </pre>
 
@@ -342,6 +345,7 @@ Look for the [https://github.com/HEnquist/camillagui-backend/releases current ve
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 VERSION='v3.0.3'
 BINARY='camillagui.zip'
+mkdir -p ~/Downloads
 mkdir -p $CAMILLA_BACKEND_DIR
 wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$BINARY -P ~/Downloads/
 unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
