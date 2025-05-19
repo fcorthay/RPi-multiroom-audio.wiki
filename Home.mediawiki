@@ -49,6 +49,22 @@ but it allows to mix channels and to distribute a given channel to several devic
 The setup described here limits itself to ALSA and doesn't make use of higher level systems such as
 [https://jackaudio.org/ JACK] or [https://www.freedesktop.org/wiki/Software/PulseAudio/ PulseAudio].
 
+== Audio Path ==
+
+The audio path described here is, to its minimal, a multiroom server streaming music
+and multiroom receivers playing the audio on an amplifier hat.
+The important point about the multiroom system is that the receivers playing the same music have to be synchronous.
+In other words: it is not important that there is a long [[latency]] (delay) between the sound's origin and the loudspeaker outputs,
+as long as the delay between two playbacks in two neighbouring rooms remains low enough not to be distinguished by the human ear.
+
+The multiroom receiver can also host a streamer and play local room music.
+
+The ALSA infrastructure allow to mix different sound sources on the same sink as long as the <code>dmix:</code>
+and not the <code>hw:</code> audio sink specifier is used.
+This allows to insert a Bluetooth receiver into different points of the audio path <i>(setup to come...)</i>.
+This also provides the possibility to use a multiroom receiver as the sound output of a PC or a media player.
+Yet in this context, a low [[latency]] becomes of importance.
+
 = Installation =
 
 The installation is done in the following steps:
