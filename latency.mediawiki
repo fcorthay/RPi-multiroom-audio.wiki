@@ -1,0 +1,45 @@
+= Synchronicity vs latency =
+
+The important point about a multiroom system is that the receivers playing the same music have to be <em>synchronous</em>.
+The delay between two sounds in two neighbouring rooms have to be low enough not to be distinguished by the human ear.
+
+Yet if a RPi has to play the sound output of a PC or a media player,
+a low <em>latency</em> (delay between the audio source and the loudspeaker sound) is of importance.
+
+= Latency measurements =
+
+== Setup ==
+
+In order to measure the latency between a sound into a RPi based system and the loudspeaker output
+one needs an Ananlog to Digital Converter (ADC) and an amplifier.
+This can be built with a [https://www.hifiberry.com/docs/data-sheets/datasheet-dac2-adc-pro/ HiFiBerry DAC and ADC board]
+together with its companion [https://www.hifiberry.com/shop/boards/aamp60/ power amplifier].
+
+As a test file, one can use a single tone <code>.wav</code> file generated with:
+<pre>
+$AUDIO_BASE_DIR/LoudspeakerTest/buildSingleFrequency.py -r 0.01
+</pre>
+
+== Analog in to analog out ==
+
+Check who is driving the soundcard:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+and stop this service (adapt):
+<pre>
+sudo service camilladsp stop
+</pre>
+
+Now transfer audio in to audio out:
+<pre>
+alsaloop -C hw:sndrpihifiberry -P plughw:sndrpihifiberry >/dev/null 2>&1 &
+</pre>
+
+Play the sound file to the analog input and measure de delay from input to output, e.g. with an oscilloscope.
+With a RPi&nbsp;3, I have had a delay of <b>12.5&nbsp;ms</b>.
+
+End the audio transfer:
+<pre>
+pkill alsaloop
+</pre>
