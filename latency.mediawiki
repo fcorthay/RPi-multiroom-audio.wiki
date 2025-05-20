@@ -48,3 +48,92 @@ End the audio transfer:
 <pre>
 pkill alsaloop
 </pre>
+
+== Loopback device ==
+
+The path from analog in to the <code>Loopback</code> device and from there to the analog out
+will later allow more flexibility.
+
+Setup the path:
+<pre>
+alsaloop -C hw:sndrpihifiberry -P plughw:Loopback,0,7 2>/dev/null &
+alsaloop -C hw:Loopback,1,7 -P plughw:sndrpihifiberry 2>/dev/null &
+</pre>
+
+Play the sound to the analog input and measure de delay anew.
+With a RPi&nbsp;3, I have had a delay of <b>25.3&nbsp;ms</b>.
+
+Close the audio path:
+<pre>
+pkill alsaloop
+</pre>
+
+== CamillaDSP ==
+
+[[install DSP|CamillaDSP]] allows to implement some processing on the audio being played.
+
+=== Passthrough ===
+
+A processing path from input to output can be established by editing <code>$CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml</code>:
+<pre>
+---
+devices:
+  samplerate: 48000
+  chunksize: 256
+  capture:
+    type: Alsa
+    channels: 2
+    device: "hw:sndrpihifiberry"
+    format: S32LE
+  playback:
+    type: Alsa
+    channels: 2
+    device: "dmix:sndrpihifiberry"
+    format: S32LE
+mixers:
+  passthrough:
+    channels:
+      in: 2
+      out: 2
+    mapping:
+      - dest: 0
+        sources:
+          - channel: 0
+            gain: 0
+            inverted: false
+      - dest: 1
+        sources:
+          - channel: 1
+            gain: 0
+            inverted: false
+pipeline:
+  - type: Mixer
+    name: passthrough
+</pre>
+
+As the DSP sends its output to a <code>dmix</code> device, one can reestablish the previous full functional path,
+but set the <code>snapcast</code> volume to zero:
+<pre>
+sudo service camilladsp restart
+SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname) 0
+</pre>
+
+Run the DSP:
+<pre>
+/opt/camilladsp $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
+</pre>
+
+Playing a sound and measuring the delay gives:
+* <b>12.7&nbsp;ms</b> with <code>chunksize: 256</code>
+* <b>45.2&nbsp;ms</b> with <code>chunksize: 1024</code>
+* <b>88.1&nbsp;ms</b> with <code>chunksize: 2048</code>
+
+The run with <code>chunksize: 256</code> issues a warning suggesting to use a period of 1024&nbsp;samples.
+
+=== IIR ===
+
+Changing the passthrough to an [[2-ways-crossover#user-content-IIR_crossover|8th order IIR]] gives:
+* <b>23.6&nbsp;ms</b> with <code>chunksize: 256</code>
+* <b>46.1&nbsp;ms</b> with <code>chunksize: 1024</code>
+* <b>89.4&nbsp;ms</b> with <code>chunksize: 2048</code>
