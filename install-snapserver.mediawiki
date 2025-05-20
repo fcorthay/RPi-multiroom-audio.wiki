@@ -151,9 +151,15 @@ Set a client's volume only:
 curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params":{"id":"00:00:00:00:00:00", "volume":{"percent":50}}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
 </pre>
 
-Mute a client's sound:
+Mute a client's sound (adapt id):
 <pre>
+
 curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params":{"id":"00:00:00:00:00:00", "volume":{"muted":true}}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
+</pre>
+
+Remove a client (adapt id):
+<pre>
+curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Server.DeleteClient", "params":{"id":"00:00:00:00:00:00"}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
 </pre>
 
 == Python ==
