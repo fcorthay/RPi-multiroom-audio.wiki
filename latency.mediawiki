@@ -144,3 +144,20 @@ Changing to a [[2-ways-crossover#user-content-FIR_crossover|FIR of order 1001]] 
 * <b>40.0&nbsp;ms</b> with <code>chunksize: 256</code>
 * <b>60.3&nbsp;ms</b> with <code>chunksize: 1024</code>
 * <b>100.5&nbsp;ms</b> with <code>chunksize: 2048</code>
+
+<!--
+!= Streaming =
+
+Sound Exchange [https://en.wikipedia.org/wiki/SoX SoX] allows many different audio manipulations,
+including low latency (?) streaming.
+
+Install it:
+<pre>
+sudo apt install -y sox
+</pre>
+
+Stream a file to an ALSA device:
+<pre>
+sudo apt install -y sox
+</pre>
+-->
