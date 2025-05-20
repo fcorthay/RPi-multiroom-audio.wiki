@@ -74,7 +74,7 @@ pkill alsaloop
 
 === Passthrough ===
 
-A processing path from input to output can be established by editing <code>$CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml</code>:
+A processing path from input to output can be established by editing <code>$CAMILLA_CONFIGURATIONS_DIR/passthroughFromRecord.yaml</code>:
 <pre>
 ---
 devices:
@@ -121,7 +121,7 @@ $AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname) 0
 
 Run the DSP:
 <pre>
-/opt/camilladsp $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
+/opt/camilladsp $CAMILLA_CONFIGURATIONS_DIR/passthroughFromRecord.yaml
 </pre>
 
 Playing a sound and measuring the delay gives:
@@ -137,3 +137,10 @@ Changing the passthrough to an [[2-ways-crossover#user-content-IIR_crossover|8th
 * <b>23.6&nbsp;ms</b> with <code>chunksize: 256</code>
 * <b>46.1&nbsp;ms</b> with <code>chunksize: 1024</code>
 * <b>89.4&nbsp;ms</b> with <code>chunksize: 2048</code>
+
+=== FIR ===
+
+Changing to a [[2-ways-crossover#user-content-FIR_crossover|FIR of order 1001]] gives:
+* <b>40.0&nbsp;ms</b> with <code>chunksize: 256</code>
+* <b>60.3&nbsp;ms</b> with <code>chunksize: 1024</code>
+* <b>100.5&nbsp;ms</b> with <code>chunksize: 2048</code>
