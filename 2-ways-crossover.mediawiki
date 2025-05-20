@@ -287,15 +287,15 @@ filters:
   lowpass:
     type: Conv
     parameters:
-      type: File
+      type: Raw
       format: TEXT
-      filename: /home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w1.txt
+      filename: ../Coefficients/nuttall-o1001-c3500-s48000-w1.txt
   highpass:
     type: Conv
     parameters:
-      type: File
+      type: Raw
       format: TEXT
-      filename: /home/amp/Documents/RPi-multiroom-audio/CamillaDSP/Configuration/Coefficients/nuttall-o1001-c3500-s48000-w2.txt
+      filename: ../Coefficients/nuttall-o1001-c3500-s48000-w2.txt
 
 pipeline:
 - type: Mixer
