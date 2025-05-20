@@ -148,6 +148,7 @@ uname -m
 VERSION='v3.0.1'
 BINARY='camilladsp-linux-aarch64.tar.gz'
 mkdir -p ~/Downloads
+rm ~/Downloads/camilla*
 wget https://github.com/HEnquist/camilladsp/releases/download/$VERSION/$BINARY -P ~/Downloads/
 sudo tar -xvf ~/Downloads/$BINARY -C /opt/
 /opt/camilladsp --help
