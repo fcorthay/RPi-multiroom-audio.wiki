@@ -365,6 +365,13 @@ rm ~/test.tmp
 
 Order of magnitudes for the speeds are found in the [https://elinux.org/RPi_SD_cards#SD_card_performance SD card performance table].
 
+== Temperature ==
+
+Check CPU temperature:
+<pre>
+vcgencmd measure_temp
+</pre>
+
 = Read-only file system =
 
 A read-only root file system resists much better to power drop without a proper shutdown.
