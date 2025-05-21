@@ -384,6 +384,7 @@ sudo apt update
 sudo apt upgrade -y
 sudo raspi-config
 </pre>
+
 and navigate to
 * <code>4 Performance Options</code>
 ** <code>P2 Overlay File System Enable/disable read-only file system</code>
