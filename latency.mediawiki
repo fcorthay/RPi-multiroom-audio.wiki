@@ -147,15 +147,24 @@ Changing to a [[2-ways-crossover#user-content-FIR_crossover|FIR of order 1001]] 
 
 = Streaming =
 
+== From machine to machine ==
+
 Sound Exchange [https://en.wikipedia.org/wiki/SoX SoX] allows many different audio manipulations,
 including low latency (?) streaming.
+It can interact with ALSA devices.
 
 Install it:
 <pre>
 sudo apt install -y sox
 </pre>
 
-Stream a file to an ALSA device:
+Stream sound to an ALSA device:
 <pre>
-sudo apt install -y sox
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 90%
+sox /usr/share/sounds/alsa/Front_Center.wav -t alsa dmix:$AMPLIFIER_SOUNDCARD
+</pre>
+
+Stream sound from another computer to the RPi:
+<pre>
+sox /usr/share/sounds/alsa/Front_Center.wav -p | ssh amp@audioamp.local sox -p -t alsa dmix:sndrpijustboomd
 </pre>
