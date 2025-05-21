@@ -379,9 +379,9 @@ For this, [https://www.raspberrypi.com/software/ Raspberry Pi OS] provides the o
 
 Enable (or disable) it:
 <pre>
+sudo mount /boot/firmware
 sudo apt update
 sudo apt upgrade -y
-sudo mount /boot/firmware
 sudo raspi-config
 </pre>
 and navigate to
@@ -390,3 +390,10 @@ and navigate to
 
 Instead of also having the <code>/boot/firmware</code> mounted read-only, on can define it as not automatically mounted in <code>/etc/fstab</code> with the attribute <code>noauto</code>.
 Yet with this, one has to remember to mount the boot partition before upgrading the system.
+
+To check if the overlay filesystem is active, look a the disks usage:
+<pre>
+df -h
+</pre>
+
+If there is an <code>overlayroot</code> mounted on <code>/</code>, this means that the overlay is enabled.
