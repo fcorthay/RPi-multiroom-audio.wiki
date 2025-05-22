@@ -179,10 +179,11 @@ sudo apt install sshpass
 echo amp > ~/.passwords/audioAmps
 chmod 600 ~/.passwords/audioAmps
 </pre>
-With this, stream sound to the RPi over Ethernet:
+
+With this, stream sound to the RPi over Ethernet (adapt host and soundcard):
 <pre>
 HOST='amp@audioamp.local'
-ssh $HOST aplay -l | grep ^card
+sshpass -f ~/.passwords/audioAmps  ssh $HOST aplay -l | grep ^card
 
 AMPLIFIER_SOUNDCARD='sndrpijustboomd'
 sox /usr/share/sounds/alsa/Front_Center.wav -p | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa dmix:$AMPLIFIER_SOUNDCARD
@@ -232,8 +233,35 @@ Terminate the streaming:
 pkill sox
 </pre>
 
-== Active loudspeakers ==
+== From RPi to RPi ==
 
-For a room hosting a pair of actively driven loudspeakers, one can have a pair of RPi audio amplifiers, each driving one of the loudspeakers.
+=== Active loudspeakers ===
+
+For a room hosting a pair of [[2-ways-crossover|actively driven loudspeakers]],
+one can have a pair of RPi audio amplifiers, each driving one of the loudspeakers.
 In this situation, one can stream the audio to one of the RPi's and have it both forward it to the other RPi
 and split it for the two local loudspeaker drivers.
+
+Streaming audio over Ethernet is not done directly to the loudspeaker outputs but to the RPi's <code>Loopback</code> device,
+as the DSP takes the audio from this device and splits the audio frequencies to the different loudspeaker drivers
+<ref name="streaming to active loudspeakers">
+In fact, several options are available.
+Instead of streaming to the same loopback entry as the (snapclient) multiroom audio,
+one could wish to stream to a free loopback entry and start another CamillaDSP instance with a different audio processing,
+as for example a crossover with a lower latency (IIR vs FIR).
+</ref>.
+
+Stream a sound to one of the RPi's (adapt host and loopback device):
+<pre>
+HOST='amp@audioamp.local'
+sshpass -f ~/.passwords/audioAmps ssh $HOST /home/amp/RPi-multiroom-audio/Management/showInstallation.bash
+
+LOOPBACK='dmix:Loopback,0,0'
+sox /usr/share/sounds/alsa/Front_Center.wav -p | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa $LOOPBACK
+</pre>
+
+My experience is that I have to either pause <i>mopidy</i> or mute <i>snapclient</i> on the RPi
+in order to be able to stream audio to the loopback device from <i>sox</i>.
+
+=Notes=
+<references />
