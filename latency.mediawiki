@@ -147,27 +147,45 @@ Changing to a [[2-ways-crossover#user-content-FIR_crossover|FIR of order 1001]] 
 
 = Streaming =
 
+Streaming over Ethernet can induce latency due to the buffering of the samples in order to build packets
+and to fill gaps in case of the late arrival of some of them.
+
 == From computer to RPi ==
 
 Sound Exchange [https://en.wikipedia.org/wiki/SoX SoX] allows many different audio manipulations,
 including low latency (?) streaming.
 It can interact with ALSA devices.
 
-Install it:
+Install it both on the computer and the RPi:
 <pre>
 sudo apt install -y sox
 </pre>
 
-Stream sound to an ALSA device:
+On the RPi, stream a sound to an ALSA device:
 <pre>
 amixer -D hw:$AMPLIFIER_SOUNDCARD get Digital
 amixer -D hw:$AMPLIFIER_SOUNDCARD sset Digital 90%
 sox /usr/share/sounds/alsa/Front_Center.wav -t alsa dmix:$AMPLIFIER_SOUNDCARD
 </pre>
 
-Stream sound from another computer to the RPi:
+On the computer, install non-interactive ssh password authentication:
 <pre>
-sox /usr/share/sounds/alsa/Front_Center.wav -p | ssh amp@audioamp.local sox -p -t alsa dmix:sndrpijustboomd
+sudo apt install sshpass
+</pre>
+
+Provide RPi ssh password (adapt):
+<pre>
+sudo apt install sshpass
+echo amp > ~/.passwords/audioAmps
+chmod 600 ~/.passwords/audioAmps
+</pre>
+With this, stream sound to the RPi over Ethernet:
+<pre>
+HOST='amp@audioamp.local'
+ssh $HOST aplay -l | grep ^card
+
+AMPLIFIER_SOUNDCARD='sndrpijustboomd'
+sox /usr/share/sounds/alsa/Front_Center.wav -p | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa dmix:$AMPLIFIER_SOUNDCARD
 </pre>
 
 == From VLC to RPi ==
@@ -186,18 +204,6 @@ EOF'
 sudo modprobe snd-aloop
 </pre>
 
-Install non-interactive ssh password authentication:
-<pre>
-sudo apt install sshpass
-</pre>
-
-Provide RPi ssh password:
-<pre>
-sudo apt install sshpass
-echo amp > ~/.passwords/audioAmps
-chmod 600 ~/.passwords/audioAmps
-</pre>
-
 On the PC, launch VLC with its audio output sent to the ALSA loopbcak device:
 <pre>
 LOOPBACK_SUBDEVICE='7'
@@ -212,12 +218,19 @@ HOST='amp@audioamp.local'
 ssh $HOST aplay -l | grep ^card
 
 AMPLIFIER_SOUNDCARD='sndrpijustboomd'
-sox -t alsa plughw:Loopback,1,$LOOPBACK_SUBDEVICE -p | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa dmix:$AMPLIFIER_SOUNDCARD
+sox -t alsa plughw:Loopback,1,$LOOPBACK_SUBDEVICE -p 2>/dev/null | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa dmix:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
+
+=== Latency ===
 
 The audio can show some lagging from the video.
 If this is the case, play with the keyboard keys <code>j</code> and <code>k</code> to change the audio delay.
 It is also possible to add <code>--delay-time -100</code> in the invocation of <code>VLC</code>.
+
+Terminate the streaming:
+<pre>
+pkill sox
+</pre>
 
 == Active loudspeakers ==
 
