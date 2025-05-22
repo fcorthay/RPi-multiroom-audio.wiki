@@ -218,3 +218,9 @@ sox -t alsa plughw:Loopback,1,$LOOPBACK_SUBDEVICE -p | sshpass -f ~/.passwords/a
 The audio can show some lagging from the video.
 If this is the case, play with the keyboard keys <code>j</code> and <code>k</code> to change the audio delay.
 It is also possible to add <code>--delay-time -100</code> in the invocation of <code>VLC</code>.
+
+== Active loudspeakers ==
+
+For a room hosting a pair of actively driven loudspeakers, one can have a pair of RPi audio amplifiers, each driving one of the loudspeakers.
+In this situation, one can stream the audio to one of the RPi's and have it both forward it to the other RPi
+and split it for the two local loudspeaker drivers.
