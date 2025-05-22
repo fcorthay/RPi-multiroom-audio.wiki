@@ -160,6 +160,7 @@ sudo apt install -y sox
 
 Stream sound to an ALSA device:
 <pre>
+amixer -D hw:$AMPLIFIER_SOUNDCARD get Digital
 amixer -D hw:$AMPLIFIER_SOUNDCARD sset Digital 90%
 sox /usr/share/sounds/alsa/Front_Center.wav -t alsa dmix:$AMPLIFIER_SOUNDCARD
 </pre>
