@@ -147,7 +147,7 @@ Changing to a [[2-ways-crossover#user-content-FIR_crossover|FIR of order 1001]] 
 
 = Streaming =
 
-== From machine to machine ==
+== From computer to RPi ==
 
 Sound Exchange [https://en.wikipedia.org/wiki/SoX SoX] allows many different audio manipulations,
 including low latency (?) streaming.
@@ -169,3 +169,52 @@ Stream sound from another computer to the RPi:
 <pre>
 sox /usr/share/sounds/alsa/Front_Center.wav -p | ssh amp@audioamp.local sox -p -t alsa dmix:sndrpijustboomd
 </pre>
+
+== From VLC to RPi ==
+
+VideoLAN media player ([https://www.videolan.org/ VLC]) allows to play audio and video using the Graphical User Interface (GUI).
+
+As we are going to stream from ALSA on the PC to ALSA on the RPi, make sure to have installed ALSA loopback on the PC:
+<pre>
+sudo bash -c 'cat << EOF > /etc/modules-load.d/aloop.conf
+# alsa loopback
+snd
+snd-timer
+snd-pcm
+snd-aloop
+EOF'
+sudo modprobe snd-aloop
+</pre>
+
+Install non-interactive ssh password authentication:
+<pre>
+sudo apt install sshpass
+</pre>
+
+Provide RPi ssh password:
+<pre>
+sudo apt install sshpass
+echo amp > ~/.passwords/audioAmps
+chmod 600 ~/.passwords/audioAmps
+</pre>
+
+On the PC, launch VLC with its audio output sent to the ALSA loopbcak device:
+<pre>
+LOOPBACK_SUBDEVICE='7'
+vlc -A alsa --alsa-audio-device dmix:Loopback,0,$LOOPBACK_SUBDEVICE >/dev/null 2>&1 &
+</pre>
+
+Choose any music or video and play it.
+
+Stream the audio to the RPi (adapt soundcard and host):
+<pre>
+HOST='amp@audioamp.local'
+ssh $HOST aplay -l | grep ^card
+
+AMPLIFIER_SOUNDCARD='sndrpijustboomd'
+sox -t alsa plughw:Loopback,1,$LOOPBACK_SUBDEVICE -p | sshpass -f ~/.passwords/audioAmps ssh $HOST sox -p -t alsa dmix:$AMPLIFIER_SOUNDCARD
+</pre>
+
+The audio can show some lagging from the video.
+If this is the case, play with the keyboard keys <code>j</code> and <code>k</code> to change the audio delay.
+It is also possible to add <code>--delay-time -100</code> in the invocation of <code>VLC</code>.
