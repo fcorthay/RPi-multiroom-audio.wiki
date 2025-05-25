@@ -21,8 +21,9 @@ Change the volume:
 <pre>
 alsamixer -D hw:$AMPLIFIER_SOUNDCARD
 amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
-amixer -D hw:$AMPLIFIER_SOUNDCARD sset 'Digital' 60%
-amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset 'Digital' 10+
+amixer -D hw:$AMPLIFIER_SOUNDCARD get Digital
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset Digital 60%
+amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset Digital 10+
 </pre>
 
 = Music server =
