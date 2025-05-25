@@ -28,6 +28,8 @@ The necessary hardware can be to a great extent purchased from [https://eu.mouse
 |-
 | power entry module || 4304.6063 || 1 || 10 || 10
 |-
+| FastOn terminal 90° || 9-520132-2 || 3 || 0.5 || 1.5
+|-
 | 0.5 A fuse || 0617.500MXP || 2 || 0.2 || 0.2
 |-
 | banana jack - black || BU-P72930-0 || 2 || 3 || 6
@@ -54,34 +56,34 @@ One could imagine building them out of a nice wood such as larch.
 
 Prepare base plate, electronics, screws and spacers:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateAndComponents.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-parts.jpg" />
 </div>
 
-Solder power entry connections and add a pair of fuses in the holder:
+Mount the power supply on the base plate and the connectors on the backplate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerEntry.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-power.jpg" />
 </div>
 
-Connect power supply cables:
+Mount the RPi:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/powerSupply.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-RPi.jpg" />
 </div>
 
-Mount the electronic parts on the base plate and confection the wires for the banana jacks:
+Connect the entries of the backplate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/basePlateMounted.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-backplate.jpg" />
 </div>
 
 Time for a first test.
 
-Detach the power entry block and the banana jacks, mount them on the back board:
+fix the lateral plates onto the bottom plate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/backPlate.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-enclosure.jpg" />
 </div>
 
-Fix the side and back boards, reconnect the power entry block and the banana jacks:
+Fix the top plate.
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/sidePlates.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-box.jpg" />
 </div>
 
-Fix the top and front plates. Done.
+Done.
