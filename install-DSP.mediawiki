@@ -273,13 +273,13 @@ With this, one should hear the mono sound on the right-side loudspeaker and only
 
 <i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz, hence the resampler.</i>
 
-=== Passtrough ===
+=== Passthrough ===
 
-Make a copy of <code>stereo2mono.yaml</code> and edit it to create a passtrough:
+Make a copy of <code>stereo2mono.yaml</code> and edit it to create a passthrough:
 <pre>
-cp $CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
-sed -i 's/stereoToMono/passtrough/g' $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
-nano $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
+sed -i 's/stereoToMono/passthrough/g' $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
 </pre>
 Change <code>dest: 0</code> to have only <code>channel: 0</code> with a gain of <code>0</code>
 and <code>dest: 1</code> to have only <code>channel: 1</code> with a gain of <code>0</code>.
@@ -290,11 +290,11 @@ In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readm
 
 The directory <code>$CAMILLA_CONFIGURATION_DIR</code> contains a link, <code>camillaconfig.yaml</code>,
 which points to one of the configuration files in the subdirectory <code>$CAMILLA_CONFIGURATIONS_DIR</code>
-where we already have the newly created <code>stereo2mono.yaml</code> and <code>passtrough.yaml</code>.
+where we already have the newly created <code>stereo2mono.yaml</code> and <code>passthrough.yaml</code>.
 
-Link the configuration to the passtrough:
+Link the configuration to the passthrough:
 <pre>
-ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passtrough.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 </pre>
 
 The provided service file has to be adapted to the present configuration:
