@@ -169,7 +169,7 @@ AMPLIFIER_CAPACITIES=`aplay -v -D hw:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/
 echo -e "$AMPLIFIER_CAPACITIES"
 </pre>
 
-=== Control environment ===
+=== Audio environment ===
 
 Install the multiroom environment from the repository:
 <pre>
