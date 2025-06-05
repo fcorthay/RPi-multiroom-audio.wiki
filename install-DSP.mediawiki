@@ -302,7 +302,7 @@ The provided service file has to be adapted to the present configuration:
 # backup
 cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service $CAMILLA_CONFIGURATION_DIR/camilladsp.service.original
 # ExecStart
-EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_GUI_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
+EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_CONTROL_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
 EXEC=${EXEC////\\/}
 sed -i "s/ExecStart=.*/$EXEC/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # User
@@ -367,13 +367,17 @@ mkdir -p $CAMILLA_COEFFICIENTS_DIR
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_GUI_CONFIGURATION_FILE="$CAMILLA_BACKEND_DIR/config/camillagui.yml"
 cp $CAMILLA_GUI_CONFIGURATION_FILE $CAMILLA_GUI_CONFIGURATION_FILE.original
+# camilla host
+sed -i "s/camilla_host:\s.*/camilla_host: \"localhost\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# port
+sed -i "s/camilla_port:\s.*/camilla_port: $CAMILLA_CONTROL_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
+# bind address
+sed -i "s/bind_address:\s.*/bind_address: \"0.0.0.0\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+# port
+sed -i "s/^port:\s.*/port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
 # generic path
 CAMILLA_BACKEND_DIR_ESCAPED=${CAMILLA_BACKEND_DIR////\\/}
 sed -i "s/~\/camilladsp/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_CONFIGURATION_FILE
-# bind_address
-sed -i "s/bind_address:\s.*/bind_address: \"$(hostname).local\"/" $CAMILLA_GUI_CONFIGURATION_FILE
-# port
-sed -i "s/port:\s.*/port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
 # config_dir
 CAMILLA_CONFIGURATIONS_DIR_ESCAPED=${CAMILLA_CONFIGURATIONS_DIR////\\/}
 sed -i "s/config_dir:\s.*/config_dir: \"$CAMILLA_CONFIGURATIONS_DIR_ESCAPED\"/" $CAMILLA_GUI_CONFIGURATION_FILE
@@ -392,7 +396,7 @@ Start the graphical user interface:
 python3 $CAMILLA_BACKEND_DIR/main.py
 </pre>
 
-Open a browser and navigate to <code>http://audioamp.local:5005</code> (adapt the hostname).
+Open a browser and navigate to <code>http://audioamp.local:5006</code> (adapt the hostname).
 With this, the configurations can be graphically edited.
 
 <!--
