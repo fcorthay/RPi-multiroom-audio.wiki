@@ -349,6 +349,19 @@ swapon -s
 
 On the RPi 3, it is zero.
 
+== Sockets ==
+
+The sockets usage is shown by:
+<pre>
+ss -tra4
+</pre>
+
+If the [[install mopidy#user interface|Mopidy user interface]] is running on the default port,
+you should see lines with the local port <code>6680</code>.
+
+If [[install DSP#digital signal processing|CamillaDSP]] is running, you should see a line with the local port <code>5005</code>.
+If the [[install DSP#user interface|CamillaDSP GUI]] is running, you should see lines with the local port <code>5006</code>.
+
 == SD card speed ==
 
 Test write speed:
