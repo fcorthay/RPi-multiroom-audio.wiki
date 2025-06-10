@@ -129,7 +129,7 @@ The Wondom USB to I2S converter provides a 2 channel, 16 bit, 48&nbsp;kHz soundc
 
 Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 yields quality factors up to a value of&nbsp;2.
 <pre>
-$AUDIO_BASE_DIR/Crossovers/crossover.py -v -t bessel -o 16 -c 3500 -f 2
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 3500 -f 2
 </pre>
 
 The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
@@ -142,4 +142,19 @@ With this, define the Bessel filter as the processing to be done:
 <pre>
 ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 sudo service camilladsp restart
+</pre>
+
+=== Nuttall FIR ===
+
+If latency is not a concern, a [[2 ways crossover#FIR crossover|Nuttall crossover]] of order&nbsp;4095 is designed with:
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-fir.py -v -t Nuttall -c 2500 -o 4095
+</pre>
+
+Move the coefficient files to the CamillaDSP environment:
+<pre>
+lowpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 3 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$lowpassFile $CAMILLA_COEFFICIENTS_DIR/
+highpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 2 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$highpassFile $CAMILLA_COEFFICIENTS_DIR/
 </pre>
