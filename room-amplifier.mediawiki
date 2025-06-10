@@ -122,3 +122,24 @@ inserting an [https://www.adafruit.com/product/2107 USB isolator] nicely does th
 
 Driving a [http://demaudio.com/ DEM&nbsp;audio] <em>Les Combins</em> louspeaker requires a [[2 ways crossover]]
 splitting at 2.5&nbsp;kHz.
+
+The Wondom USB to I2S converter provides a 2 channel, 16 bit, 48&nbsp;kHz soundcard.
+
+=== Bessel IIR ===
+
+Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 yields quality factors up to a value of&nbsp;2.
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover.py -v -t bessel -o 16 -c 3500 -f 2
+</pre>
+
+The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
+to <code>CamillaDSP/Configuration/Configurations/crossoverBessel.yaml</code>.
+Also, the following setup has to be set:
+* <code>samplerate: 48000</code>
+* <code>device: "dmix:UCM"</code>
+* <code>format: S16LE</code>
+With this, define the Bessel filter as the processing to be done:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
