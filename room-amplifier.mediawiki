@@ -51,41 +51,41 @@ I have made my room amplifiers using 0.6&nbsp;mm [https://www.resopal.de/ resopa
 One could imagine building them out of a nice wood such as larch.
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomAmp.svg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomAmp.svg" />
 </div>
 
 = Mounting =
 
 Prepare base plate, electronics, screws and spacers:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-parts.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-parts.jpg" />
 </div>
 
 Mount the power supply on the base plate and the connectors on the backplate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-power.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-power.jpg" />
 </div>
 
 Mount the RPi:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-RPi.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-RPi.jpg" />
 </div>
 
 Connect the entries of the backplate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-backplate.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-backplate.jpg" />
 </div>
 
 Time for a first test.
 
 fix the lateral plates onto the bottom plate:
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-enclosure.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-enclosure.jpg" />
 </div>
 
 Fix the top plate.
 <div align="center">
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/RoomAmplifier/roomamp-box.jpg" />
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-box.jpg" />
 </div>
 
 Done.
