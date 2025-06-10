@@ -140,7 +140,7 @@ As the RPi hats mainly only have 2&nbsp;loudspeaker outputs, we will design a sy
 We want to design a lowpass and a highpass IIR filter implemented by the series connection of [https://en.wikipedia.org/wiki/Digital_biquad_filter biquads].
 CamillaDSP allows to define them by the type, the frequency and the quality factor.
 
-The script <code>Crossovers/crossover.py</code> provides the required parameters.
+The script <code>Crossovers/crossover-iir.py</code> provides the required parameters.
 
 The following picture shows a crossover using [https://en.wikipedia.org/wiki/Bessel_filter Bessel] filters:
 
@@ -166,7 +166,7 @@ The Chebyshev filters additionally have an amplitude ripple in the passband.
 
 Choosing an 8th&nbsp;order Bessel filter with a cutoff frequency of 3.5&nbsp;kHz, we can run the design script:
 <pre>
-$AUDIO_BASE_DIR/Crossovers/crossover.py -v -o 8 -t bessel -c 3500 -f 2
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -o 8 -t bessel -c 3500 -f 2
 </pre>
 and the output is:
 <pre>
