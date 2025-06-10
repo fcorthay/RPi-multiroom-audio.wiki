@@ -97,7 +97,7 @@ Done.
 
 = JAB5 bi-amped =
 
-For a few dollars more, one can drive a stereo system with 2&nbsp;amplifiers,
+For a few dollars more (and a few Watt more), one can drive a stereo system with 2&nbsp;amplifiers,
 each having a [https://store.sure-electronics.com/product/756 Wondom JAB5] 2&nbsp;x&nbsp;200&nbsp;W amplifier
 working in parallel bridge-tied load mode.
 
