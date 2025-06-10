@@ -160,7 +160,7 @@ highpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 2 | tail -n 1`
 mv $AUDIO_BASE_DIR/Crossovers/$highpassFile $CAMILLA_COEFFICIENTS_DIR/
 </pre>
 
-Edit <code>CamillaDSP/Configuration/Configurations/crossoverNutall.yaml</code>
+Edit <code>CamillaDSP/Configuration/Configurations/crossoverNuttall.yaml</code>
 and use the same device settings as for the IIR crossover, but define the freshly generated FIR filter coefficients.
 
 With this, define the Nuttall filter as the processing to be done:
