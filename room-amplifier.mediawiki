@@ -1,8 +1,8 @@
-For the RPi multiroom system, the different rooms can be fitted with the simple amplifier described here.
+For the RPi multiroom system, the different rooms can be fitted with a receiver amplifier.
 
 = Basic amplifier =
 
-For the RPi multiroom system, the different rooms can be fitted with an A5-shaped simple amplifier.
+The rooms can be fitted with an A5-shaped simple amplifier.
 It is made out of a power supply, a RPi&nbsp;3 and a 30&nbsp;W stereo amplifier hat.
 
 == Hardware ==
@@ -100,3 +100,10 @@ Done.
 For a few dollars more, one can drive a stereo system with 2&nbsp;amplifiers,
 each having a [https://store.sure-electronics.com/product/756 Wondom JAB5] 2&nbsp;x&nbsp;200&nbsp;W amplifier
 working in parallel bridge-tied load mode.
+
+The 2&nbsp;amplifiers are basically made out of a 24&nbsp;V or 36&nbsp;V power supply, a RPi 3,
+an [https://store.sure-electronics.com/product/828 USB to I2S] converter and a JAB5 stereo amplifier.
+Both receive the multiroom music.
+One processes the left channel, splits it into low frequency (bass) and high frequency (treble) parts
+and amplifies them separately to drive the left-side loudspeaker.
+Similarly, the other one processes the right audio channel.
