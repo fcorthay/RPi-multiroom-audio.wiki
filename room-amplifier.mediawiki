@@ -1,3 +1,5 @@
+For the RPi multiroom system, the different rooms can be fitted with the simple amplifier described here.
+
 = Hardware =
 
 The necessary hardware can be to a great extent purchased from [https://eu.mouser.com/ Mouser] (prices vary):
