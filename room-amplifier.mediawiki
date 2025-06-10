@@ -138,6 +138,7 @@ Also, the following setup has to be set:
 * <code>samplerate: 48000</code>
 * <code>device: "dmix:UCM"</code>
 * <code>format: S16LE</code>
+
 With this, define the Bessel filter as the processing to be done:
 <pre>
 ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
@@ -157,4 +158,13 @@ lowpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 3 | tail -n 1`
 mv $AUDIO_BASE_DIR/Crossovers/$lowpassFile $CAMILLA_COEFFICIENTS_DIR/
 highpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 2 | tail -n 1`
 mv $AUDIO_BASE_DIR/Crossovers/$highpassFile $CAMILLA_COEFFICIENTS_DIR/
+</pre>
+
+Edit <code>CamillaDSP/Configuration/Configurations/crossoverNutall.yaml</code>
+and use the same device settings as for the IIR crossover, but define the freshly generated FIR filter coefficients.
+
+With this, define the Nuttall filter as the processing to be done:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
 </pre>
