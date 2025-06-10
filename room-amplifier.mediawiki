@@ -2,7 +2,7 @@ For the RPi multiroom system, the different rooms can be fitted with a receiver 
 
 = Basic amplifier =
 
-The rooms can be fitted with an A5-shaped simple amplifier.
+The rooms can be fitted with an [https://github.com/Arctic17/HiFi-Rack/tree/main/Devices/Enclosures/A5 A5-shaped] simple amplifier.
 It is made out of a power supply, a RPi&nbsp;3 and a 30&nbsp;W stereo amplifier hat.
 
 == Hardware ==
@@ -97,13 +97,28 @@ Done.
 
 = JAB5 bi-amped =
 
-For a few dollars more (and a few Watt more), one can drive a stereo system with 2&nbsp;amplifiers,
+For a few dollars more (and indeed a few Watt more), one can drive a stereo system with 2&nbsp;amplifiers,
 each having a [https://store.sure-electronics.com/product/756 Wondom JAB5] 2&nbsp;x&nbsp;200&nbsp;W amplifier
 working in parallel bridge-tied load mode.
 
-The 2&nbsp;amplifiers are basically made out of a 24&nbsp;V or 36&nbsp;V power supply, a RPi 3,
+The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/JAB5 amplifiers]
+are basically made out of a 24&nbsp;V or 36&nbsp;V power supply, a RPi 3,
 an [https://store.sure-electronics.com/product/828 USB to I2S] converter and a JAB5 stereo amplifier.
 Both receive the multiroom music.
 One processes the left channel, splits it into low frequency (bass) and high frequency (treble) parts
 and amplifies them separately to drive the left-side loudspeaker.
 Similarly, the other one processes the right audio channel.
+
+== Construction ==
+
+One mono amplifier requires the surface of an [https://github.com/Arctic17/HiFi-Rack/tree/main/Devices/Enclosures/A4 A4 sheet].
+
+It requires a double output power supply (or 2&nbsp;supplies) : one for the RPi 5&nbsp;V and one for the amplifier 24&nbsp;V or 36&nbsp;V.
+The negative (common) voltage of both supplies should be grounded.
+My experience shows that the USB to I2S converter has to be electrically isolated from the RPi :
+inserting an [https://www.adafruit.com/product/2107 USB isolator] nicely does the job.
+
+== Configuration ==
+
+Driving a [http://demaudio.com/ DEM&nbsp;audio] <em>Les Combins</em> louspeaker requires a [[2 ways crossover]]
+splitting at 2.5&nbsp;kHz.
