@@ -1,6 +1,11 @@
 For the RPi multiroom system, the different rooms can be fitted with the simple amplifier described here.
 
-= Hardware =
+= Basic amplifier =
+
+For the RPi multiroom system, the different rooms can be fitted with an A5-shaped simple amplifier.
+It is made out of a power supply, a RPi&nbsp;3 and a 30&nbsp;W stereo amplifier hat.
+
+== Hardware ==
 
 The necessary hardware can be to a great extent purchased from [https://eu.mouser.com/ Mouser] (prices vary):
 {|class="wikitable" style="margin: 20pt; text-align:center"
@@ -43,7 +48,7 @@ The necessary hardware can be to a great extent purchased from [https://eu.mouse
 | colspan="4" | &nbsp; || style="text-align:right" | 230
 |}
 
-= Housing =
+== Housing ==
 
 The housing is of A5 (148&nbsp;x&nbsp;210&nbsp;cm<sup>2</sup>) bottom shape and 8&nbsp;cm high.
 
@@ -54,7 +59,7 @@ One could imagine building them out of a nice wood such as larch.
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomAmp.svg" />
 </div>
 
-= Mounting =
+== Mounting ==
 
 Prepare base plate, electronics, screws and spacers:
 <div align="center">
@@ -89,3 +94,9 @@ Fix the top plate.
 </div>
 
 Done.
+
+= JAB5 bi-amped =
+
+For a few dollars more, one can drive a stereo system with 2&nbsp;amplifiers,
+each having a [https://store.sure-electronics.com/product/756 Wondom JAB5] 2&nbsp;x&nbsp;200&nbsp;W amplifier
+working in parallel bridge-tied load mode.
