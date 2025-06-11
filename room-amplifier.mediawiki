@@ -129,7 +129,7 @@ The Wondom USB to I2S converter provides a 2 channel, 16 bit, 48&nbsp;kHz soundc
 
 Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 yields quality factors up to a value of&nbsp;2.
 <pre>
-$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 3500 -f 2
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 2500 -f 2
 </pre>
 
 The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
@@ -144,6 +144,31 @@ With this, define the Bessel filter as the processing to be done:
 ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 sudo service camilladsp restart
 </pre>
+
+The Bessel filter provides a good phase response but has a dip in the crossover region.
+
+=== Butterworth IIR ===
+
+A Butterworth crossover provides a -3&nbsp;dB attenuation at both lowpass and highpass cutoff frequencies
+and as such a more continuous transition in the crossover region.
+A [https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter Linkwitz–Riley] crossover would provide a flat transition.
+
+The filter order can be pushed up to&nbsp;30.
+Over this value, two of the poles have an imaginary part so close to zero that the design script doesn't provide a proper result.
+This is seen by the indication, in the verbose output, that the filter has real poles.
+Remember that we want an even filter order as we are using biquads.
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t butterworth -c 2500 -o 30
+</pre>
+
+Copy <code>crossoverBessel.yaml</code> to <code>crossoverButterworth.yaml</code>, edit it with the new filters description,
+and run it on the amplifier:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverButterworth.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
+
+On a RPi&nbsp;3, this signal processing takes about 1%&nbsp;CPU.
 
 === Nuttall FIR ===
 
@@ -168,3 +193,8 @@ With this, define the Nuttall filter as the processing to be done:
 ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 sudo service camilladsp restart
 </pre>
+
+=== Comparison ===
+
+As on can restart <i>CamillaDSP</i> on the fly while the music is playing,
+it is possible to live switch between different crossovers for the comparison.
