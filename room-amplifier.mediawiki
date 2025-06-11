@@ -120,17 +120,21 @@ inserting an [https://www.adafruit.com/product/2107 USB isolator] nicely does th
 
 == Configuration ==
 
-Driving a [http://demaudio.com/ DEM&nbsp;audio] <em>Les Combins</em> louspeaker requires a [[2 ways crossover]]
-splitting at 2.5&nbsp;kHz.
-
 The Wondom USB to I2S converter provides a 2 channel, 16 bit, 48&nbsp;kHz soundcard.
+
+We will take the example of a [http://demaudio.com/ DEM&nbsp;audio] <em>Les Combins</em> louspeaker.
+It requires the [[2 ways crossover]] to split at 2.5&nbsp;kHz.
+The treble driver also wants a 6&nbsp;dB attenuation compared to the bass.
+This is been taken care of in the <code>mixers</code> part of the configuration file.
 
 === Bessel IIR ===
 
-Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 yields quality factors up to a value of&nbsp;2.
+Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 is done by:
 <pre>
 $AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 2500 -f 2
 </pre>
+
+Obviously, one can play with the parameters and observe the result in the generated <code>bessel.png</code> file.
 
 The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
 to <code>CamillaDSP/Configuration/Configurations/crossoverBessel.yaml</code>.
@@ -139,7 +143,7 @@ Also, the following setup has to be set:
 * <code>device: "dmix:UCM"</code>
 * <code>format: S16LE</code>
 
-With this, define the Bessel filter as the processing to be done:
+With this, define the Bessel filter as being the processing to be done:
 <pre>
 ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 sudo service camilladsp restart
@@ -149,8 +153,8 @@ The Bessel filter provides a good phase response but has a dip in the crossover 
 
 === Butterworth IIR ===
 
-A Butterworth crossover provides a -3&nbsp;dB attenuation at both lowpass and highpass cutoff frequencies
-and as such a more continuous transition in the crossover region.
+A Butterworth crossover provides a -3&nbsp;dB attenuation at both the lowpass and the highpass filters cutoff frequencies
+and, as such, a more continuous transition in the crossover region.
 A [https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter Linkwitz–Riley] crossover would provide a flat transition.
 
 The filter order can be pushed up to&nbsp;30.
