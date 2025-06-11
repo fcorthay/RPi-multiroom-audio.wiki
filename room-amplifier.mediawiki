@@ -155,7 +155,6 @@ The Bessel filter provides a good phase response but has a dip in the crossover 
 
 A Butterworth crossover provides a -3&nbsp;dB attenuation at both the lowpass and the highpass filters cutoff frequencies
 and, as such, a more continuous transition in the crossover region.
-A [https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter Linkwitz–Riley] crossover would provide a flat transition.
 
 The filter order can be pushed up to&nbsp;30.
 Over this value, two of the poles have an imaginary part so close to zero that the design script doesn't provide a proper result.
@@ -173,6 +172,12 @@ sudo service camilladsp restart
 </pre>
 
 On a RPi&nbsp;3, this signal processing takes about 1%&nbsp;CPU.
+
+=== Linkwitz–Riley crossover ===
+
+A [https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter Linkwitz–Riley] crossover provides a totally flat transition.
+As is it made out of the serial connection of 2&nbsp;Butterworth filters, both in the lowpass and the highpass part of the crossover,
+it is simply implemented by doubling all the filter list in the <code>pipeline</code> section of the <i>CamillaDSP</i> configuration file.
 
 === Nuttall FIR ===
 
