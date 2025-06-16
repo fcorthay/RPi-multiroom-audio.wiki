@@ -125,7 +125,7 @@ pipeline:
 
 Update the DSP processing:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
@@ -206,7 +206,7 @@ Check the result for validity:
 
 Update the DSP processing:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
@@ -319,6 +319,6 @@ Check the result for validity:
 
 Update the DSP processing:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
