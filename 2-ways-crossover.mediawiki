@@ -277,8 +277,8 @@ mv $AUDIO_BASE_DIR/Crossovers/$highpassFile $CAMILLA_COEFFICIENTS_DIR/
 
 With this, we can make a copy the <code>stereo2left.yaml</code> and edit it:
 <pre>
-cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
-nano $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
+cp $CAMILLA_CONFIGURATIONS_DIR/stereo2left.yaml $CAMILLA_CONFIGURATIONS_DIR/crossoverNutTall.yaml
+nano $CAMILLA_CONFIGURATIONS_DIR/crossoverNuTtall.yaml
 </pre>
 
 Update the file with (adapt the paths):
@@ -314,11 +314,11 @@ pipeline:
 
 Check the result for validity:
 <pre>
-/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml
+/opt/camilladsp -c  $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml
 </pre>
 
 Update the DSP processing:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNutall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 sudo service camilladsp restart
 </pre>
