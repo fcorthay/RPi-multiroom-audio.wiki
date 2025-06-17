@@ -104,13 +104,20 @@ each having a [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp100] 2
 
 As the basic amplifier, one [https://github.com/fcorthay/RPi-multiroom-audio/blob/main/Amplifiers/HiFiBerry100/amp100.svg mono amplifier] fits into the surface of an A5 sheet.
 
+The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/HiFiBerry100 amplifiers]
+are made out of a 28&nbsp;V power supply, a RPi 4, and a HiFiBerry amp100 stereo amplifier.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/HiFiBerry100/amp100-enclosure.jpg" />
+</div>
+
+Both amplifiers receive the multiroom music.
+Alternatively, one of them can serve the music.
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/HiFiBerry100/amp100-box.jpg" />
 </div>
 
-The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/HiFiBerry100 amplifiers]
-are made out of a 28&nbsp;V power supply, a RPi 4, and a HiFiBerry amp100 stereo amplifier.
-Both receive the multiroom music.
 One processes the left channel, splits it into low frequency (bass) and high frequency (treble) parts
 and amplifies them separately to drive the left-side loudspeaker.
 Similarly, the other one processes the right audio channel.
