@@ -95,14 +95,112 @@ Fix the top plate.
 
 Done.
 
+= Amp100 bi-amped =
+
+For a few dollars more (and, with this, a few Watt more), one can drive a stereo system with 2&nbsp;amplifiers,
+each having a [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp100] 2&nbsp;x&nbsp;100&nbsp;W amplifier.
+
+== Construction ==
+
+As the basic amplifier, one [https://github.com/fcorthay/RPi-multiroom-audio/blob/main/Amplifiers/HiFiBerry100/amp100.svg mono amplifier] fits into the surface of an A5 sheet.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/HiFiBerry100/amp100-box.jpg" />
+</div>
+
+The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/HiFiBerry100 amplifiers]
+are made out of a 28&nbsp;V power supply, a RPi 4, and a HiFiBerry amp100 stereo amplifier.
+Both receive the multiroom music.
+One processes the left channel, splits it into low frequency (bass) and high frequency (treble) parts
+and amplifies them separately to drive the left-side loudspeaker.
+Similarly, the other one processes the right audio channel.
+
+== Configuration ==
+
+I use the Amp100 boxes to drive a pair of [https://docs.linn.co.uk/wiki/index.php/Manuals_-_Katan_loudspeaker Linn Katan] loudspeakers.
+They can easily be configured in active mode.
+They will have the [[2 ways crossover]] splitting at 3.5&nbsp;kHz.
+
+=== Devices ===
+
+Finding the amplifier board's capacities is done with:
+<pre>
+AMPLIFIER_DEVICE=`aplay -l | grep ^card | grep -v Headphones | grep -v vc4hdmi | grep -v Loopback`
+AMPLIFIER_SOUNDCARD_ID=`echo $AMPLIFIER_DEVICE | cut -d ' ' -f 2 | tr -d :`
+AMPLIFIER_SOUNDCARD=`echo $AMPLIFIER_DEVICE | cut -d ' ' -f 3`
+echo "amplifier soundcard is card $AMPLIFIER_SOUNDCARD_ID, $AMPLIFIER_SOUNDCARD"
+
+AMPLIFIER_CAPACITIES=`aplay -v -D hw:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1 | grep -iE '^format|^rate|^channels'`
+echo -e "$AMPLIFIER_CAPACITIES"
+</pre>
+
+Bizarrely enough, the board adverts to have sample rates of 8&nbsp;kHz and 384&nbsp;kHz,
+but CamillaDSP's ALSA interface only managed to set the PCM sample rate to 48&nbsp;kHz.
+So here the header:
+<pre>
+devices:
+#  samplerate: 384000
+  samplerate: 48000
+  capture_samplerate: 192000
+  enable_rate_adjust: true
+  resampler:
+    type: Synchronous
+  chunksize: 2048
+  capture:
+    channels: 2
+    device: hw:Loopback,1,0
+    format: S32LE
+    type: Alsa
+  playback:
+    channels: 2
+    device: dmix:sndrpihifiberry
+    format: S32LE
+    type: Alsa
+  silence_threshold: -60
+  silence_timeout: 3
+</pre>
+
+=== Bessel IIR ===
+
+Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 is done by:
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 3500 -f 2
+</pre>
+
+Obviously, one can play with the parameters and observe the result in the generated <code>bessel.png</code> file.
+
+The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
+to <code>CamillaDSP/Configuration/Configurations/crossoverBessel.yaml</code>.
+Also, the following setup has to be set:
+* <code>samplerate: 48000</code>
+* <code>device: "dmix:UCM"</code>
+* <code>format: S16LE</code>
+
+With this, define the Bessel filter as being the processing to be done:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+sudo service camilladsp restart
+</pre>
+
+The Bessel filter provides a good phase response but has a dip in the crossover region.
+
+== Alternatives ==
+
+Obviously, one can stick to a single Amp100 to drive a stereo loudspeaker pair without the signal processing described above.
+
+Also, one could have a single box with a [https://www.hifiberry.com/shop/boards/beocreate/ Beocreate 4 channel amplifier].
+This would change the cabling to be done with loudspeaker cables rather than with mains and Ethernet cables.
+The Beocreate 4 doesn't furnish the same amount of power as two Amp100.
+The signal processing is to be carried out in the on-board DSP rather than in the RPi.
+
 = JAB5 bi-amped =
 
-For a few dollars more (and indeed a few Watt more), one can drive a stereo system with 2&nbsp;amplifiers,
+For even more power, one can drive a stereo system with 2&nbsp;amplifiers,
 each having a [https://store.sure-electronics.com/product/756 Wondom JAB5] 2&nbsp;x&nbsp;200&nbsp;W amplifier
 working in parallel bridge-tied load mode.
 
 The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/JAB5 amplifiers]
-are basically made out of a 24&nbsp;V or 36&nbsp;V power supply, a RPi 3,
+are basically made out of a 24&nbsp;V or 36&nbsp;V power supply, a RPi 4,
 an [https://store.sure-electronics.com/product/828 USB to I2S] converter and a JAB5 stereo amplifier.
 Both receive the multiroom music.
 One processes the left channel, splits it into low frequency (bass) and high frequency (treble) parts
