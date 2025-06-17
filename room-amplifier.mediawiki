@@ -164,25 +164,78 @@ devices:
 
 Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 is done by:
 <pre>
-$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 3500 -f 2
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -c 3500 -o 16 -c 3500 -f 2
 </pre>
 
 Obviously, one can play with the parameters and observe the result in the generated <code>bessel.png</code> file.
 
 The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
 to <code>CamillaDSP/Configuration/Configurations/crossoverBessel.yaml</code>.
-Also, the following setup has to be set:
-* <code>samplerate: 48000</code>
-* <code>device: "dmix:UCM"</code>
-* <code>format: S16LE</code>
 
 With this, define the Bessel filter as being the processing to be done:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
 The Bessel filter provides a good phase response but has a dip in the crossover region.
+
+=== Butterworth IIR ===
+
+A Butterworth crossover provides a -3&nbsp;dB attenuation at both the lowpass and the highpass filters cutoff frequencies
+and, as such, a more continuous transition in the crossover region.
+
+The filter order can be pushed up to&nbsp;30.
+Over this value, two of the poles have an imaginary part so close to zero that the design script doesn't provide a proper result.
+This is seen by the indication, in the verbose output, that the filter has real poles.
+Remember that we want an even filter order as we are using biquads.
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t butterworth -c 3500 -o 30
+</pre>
+
+Copy <code>crossoverBessel.yaml</code> to <code>crossoverButterworth.yaml</code>, edit it with the new filters description,
+and run it on the amplifier:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverButterworth.yaml $CAMILLA_CONFIGURATION_FILE
+sudo service camilladsp restart
+</pre>
+
+On a RPi&nbsp;4, this signal processing takes about 12%&nbsp;CPU.
+
+=== Linkwitz–Riley crossover ===
+
+A [https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter Linkwitz–Riley] crossover provides a totally flat transition.
+As is it made out of the serial connection of 2&nbsp;Butterworth filters, both in the lowpass and the highpass part of the crossover,
+it is simply implemented by doubling all the filter list in the <code>pipeline</code> section of the <i>CamillaDSP</i> configuration file.
+
+=== Nuttall FIR ===
+
+If latency is not a concern, a [[2 ways crossover#FIR crossover|Nuttall crossover]] of order&nbsp;4095 is designed with:
+<pre>
+$AUDIO_BASE_DIR/Crossovers/crossover-fir.py -v -t Nuttall -c 3500 -o 4095
+</pre>
+
+Move the coefficient files to the CamillaDSP environment:
+<pre>
+lowpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 3 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$lowpassFile $CAMILLA_COEFFICIENTS_DIR/
+highpassFile=`ls -t -A1 $AUDIO_BASE_DIR/Crossovers/ | head -n 2 | tail -n 1`
+mv $AUDIO_BASE_DIR/Crossovers/$highpassFile $CAMILLA_COEFFICIENTS_DIR/
+</pre>
+
+Edit <code>CamillaDSP/Configuration/Configurations/crossoverNuttall.yaml</code>
+and use the same device settings as for the IIR crossover, but define the freshly generated FIR filter coefficients.
+
+With this, define the Nuttall filter as the processing to be done:
+<pre>
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_FILE
+sudo service camilladsp restart
+</pre>
+
+=== Comparison ===
+
+As on can restart <i>CamillaDSP</i> on the fly while the music is playing,
+it is possible to live switch between different crossovers for the comparison.
 
 == Alternatives ==
 
@@ -225,6 +278,13 @@ It requires the [[2 ways crossover]] to split at 2.5&nbsp;kHz.
 The treble driver also wants a 6&nbsp;dB attenuation compared to the bass.
 This is been taken care of in the <code>mixers</code> part of the configuration file.
 
+=== Devices ===
+
+For the <code>devices</code> section of the CamillaDSP configuration file, the following setup has to be set:
+* <code>samplerate: 48000</code>
+* <code>device: "dmix:UCM"</code>
+* <code>format: S16LE</code>
+
 === Bessel IIR ===
 
 Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16 is done by:
@@ -232,18 +292,12 @@ Designing a [[2 ways crossover#IIR crossover|Bessel crossover]] of order&nbsp;16
 $AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t bessel -o 16 -c 2500 -f 2
 </pre>
 
-Obviously, one can play with the parameters and observe the result in the generated <code>bessel.png</code> file.
-
 The designed filters information can be copied from the freshly created <code>Crossovers/bessel.yaml</code>
 to <code>CamillaDSP/Configuration/Configurations/crossoverBessel.yaml</code>.
-Also, the following setup has to be set:
-* <code>samplerate: 48000</code>
-* <code>device: "dmix:UCM"</code>
-* <code>format: S16LE</code>
 
 With this, define the Bessel filter as being the processing to be done:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverBessel.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
@@ -254,10 +308,7 @@ The Bessel filter provides a good phase response but has a dip in the crossover 
 A Butterworth crossover provides a -3&nbsp;dB attenuation at both the lowpass and the highpass filters cutoff frequencies
 and, as such, a more continuous transition in the crossover region.
 
-The filter order can be pushed up to&nbsp;30.
-Over this value, two of the poles have an imaginary part so close to zero that the design script doesn't provide a proper result.
-This is seen by the indication, in the verbose output, that the filter has real poles.
-Remember that we want an even filter order as we are using biquads.
+The filter order can be pushed up to&nbsp;30:
 <pre>
 $AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t butterworth -c 2500 -o 30
 </pre>
@@ -265,7 +316,7 @@ $AUDIO_BASE_DIR/Crossovers/crossover-iir.py -v -t butterworth -c 2500 -o 30
 Copy <code>crossoverBessel.yaml</code> to <code>crossoverButterworth.yaml</code>, edit it with the new filters description,
 and run it on the amplifier:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverButterworth.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverButterworth.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
@@ -297,7 +348,7 @@ and use the same device settings as for the IIR crossover, but define the freshl
 
 With this, define the Nuttall filter as the processing to be done:
 <pre>
-ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -sf $CAMILLA_CONFIGURATIONS_DIR/crossoverNuttall.yaml $CAMILLA_CONFIGURATION_FILE
 sudo service camilladsp restart
 </pre>
 
