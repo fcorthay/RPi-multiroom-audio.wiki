@@ -17,7 +17,7 @@ aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
 </pre>
 
-Change the volume:
+Change the volume (adapt the control's name):
 <pre>
 alsamixer -D hw:$AMPLIFIER_SOUNDCARD
 amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
