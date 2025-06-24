@@ -294,7 +294,7 @@ where we already have the newly created <code>stereo2mono.yaml</code> and <code>
 
 Link the configuration to the passthrough:
 <pre>
-ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_FILE
 </pre>
 
 The provided service file has to be adapted to the present configuration:
