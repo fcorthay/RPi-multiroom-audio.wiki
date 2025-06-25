@@ -267,14 +267,28 @@ One processes the left channel, splits it into low frequency (bass) and high fre
 and amplifies them separately to drive the left-side loudspeaker.
 Similarly, the other one processes the right audio channel.
 
+Installing [[install mopidy|Mopidy]] and [[install snapserver|SnapServer]] on one of the amplifiers
+allows to have a standalone stereo system.
+
 == Construction ==
 
 One mono amplifier requires the surface of an [https://github.com/Arctic17/HiFi-Rack/tree/main/Devices/Enclosures/A4 A4 sheet].
+
+=== Components ===
 
 It requires a double output power supply (or 2&nbsp;supplies) : one for the RPi 5&nbsp;V and one for the amplifier 24&nbsp;V or 36&nbsp;V.
 The negative (common) voltage of both supplies should be grounded.
 My experience shows that the USB to I2S converter has to be electrically isolated from the RPi :
 inserting an [https://www.adafruit.com/product/2107 USB isolator] nicely does the job.
+
+=== Switches ===
+
+Push the switch on the [https://store.sure-electronics.com/product/828 USB to I2S] converter to the opposite of the USB-C connector.
+Push the switch on the [https://store.sure-electronics.com/product/756 JAB5] amplifier on the position <code>S</code>.
+With this, the audio connection is made by the 6-wire I2S cable.
+
+Pushing both switches in the opposite direction allows an analog connection via a 3-wire cable
+which has to be inserted at the proper position in the 5-pin connectors.
 
 == Configuration ==
 
