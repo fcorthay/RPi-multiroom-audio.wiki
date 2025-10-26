@@ -423,9 +423,9 @@ sudo raspi-config nonint disable_overlayfs
 sudo reboot
 </pre>
 
-To check if the overlay filesystem is active, look a the disks usage:
+To check if the overlay filesystem is active, look a the disk usage:
 <pre>
-df -h
+df -h | grep /$
 </pre>
 
 If there is an <code>overlayroot</code> mounted on <code>/</code>, this means that the overlay is enabled.
