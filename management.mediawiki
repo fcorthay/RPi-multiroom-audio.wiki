@@ -387,6 +387,13 @@ vcgencmd measure_temp
 
 = Read-only file system =
 
+== Boot partition ==
+
+Instead of also having the <code>/boot/firmware</code> mounted read-only, on can define it as not automatically mounted in <code>/etc/fstab</code> with the attribute <code>noauto</code>.
+Yet with this, one has to remember to mount the boot partition before upgrading the system.
+
+== System partition ==
+
 A read-only root file system resists much better to power drop without a proper shutdown.
 For this, [https://www.raspberrypi.com/software/ Raspberry Pi OS] provides the option of having an overlay file system.
 
@@ -402,8 +409,19 @@ and navigate to
 * <code>4 Performance Options</code>
 ** <code>P2 Overlay File System Enable/disable read-only file system</code>
 
-Instead of also having the <code>/boot/firmware</code> mounted read-only, on can define it as not automatically mounted in <code>/etc/fstab</code> with the attribute <code>noauto</code>.
-Yet with this, one has to remember to mount the boot partition before upgrading the system.
+The other option is the non interactive command:
+<pre>
+sudo mount /boot/firmware
+sudo raspi-config nonint enable_overlayfs
+sudo reboot
+</pre>
+
+or :
+<pre>
+sudo mount /boot/firmware
+sudo raspi-config nonint disable_overlayfs
+sudo reboot
+</pre>
 
 To check if the overlay filesystem is active, look a the disks usage:
 <pre>
