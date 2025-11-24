@@ -126,7 +126,7 @@ sudo nmcli connection show "Wired connection 1" | grep -v '\-\-'
 
 Change back to an automatic IP address:
 <pre>
-sudo nmcli con mod "Wired connection 1" ipv4.addresses "" ipv4.gateway ""
+sudo nmcli con mod "Wired connection 1" ipv4.method auto ipv4.addresses "" ipv4.gateway ""
 </pre>
 and reboot.
 
