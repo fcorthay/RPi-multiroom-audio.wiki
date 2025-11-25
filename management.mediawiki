@@ -273,7 +273,34 @@ nano $CAMILLA_CONFIGURATION_FILE
 
 == Output volume ==
 
-At the end of the audio chain, the output volume is finally controlled by [https://www.alsa-project.org/wiki/Main_Page ALSA].
+=== Snapcast ===
+
+The volume of the <i>snapcast</i> clients can be controlled on the <i>snapcast</i> server.
+
+It can be changed by a JSON-RPC request (adapt):
+<pre>
+VOLUME=20
+SNAPCAST_SERVER='localhost'
+SNAPCAST_CLIENT='00:00:00:00:00:00'
+curl -sw "\n" -d "{\"jsonrpc\":\"2.0\", \"id\":1, \"method\":\"Client.SetVolume\", \"params\":{\"id\":\"$SNAPCAST_CLIENT\", \"volume\":{\"percent\":$VOLUME}}}" -H 'Content-Type: application/json' http://$SNAPCAST_SERVER:1780/jsonrpc
+</pre>
+
+One can also use the control scripts:
+<pre>
+VOLUME=20
+SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname)
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname) $VOLUME
+</pre>
+
+Volumes can be checked by:
+<pre>
+$AUDIO_BASE_DIR/Snapcast/getStatus.py
+</pre>
+
+=== ALSA ===
+
+At the end of the audio chain, the output volume is eventually controlled by [https://www.alsa-project.org/wiki/Main_Page ALSA].
 
 Change the volume:
 <pre>
