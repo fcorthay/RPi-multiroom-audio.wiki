@@ -11,7 +11,7 @@ aplay -l | grep ^card
 
 Play some sound:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source ~/.bash_aliases
 echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
@@ -169,7 +169,6 @@ curl -w "\n" -d '{"jsonrpc": "2.0", "id": 1, "method": "core.tracklist.set_repea
 
 A simple script allows to make the basic <i>play/stop/pause/resume/next/previous</i> commands (adapt the path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 $AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
