@@ -41,7 +41,7 @@ Hence the choice of the subdevice&nbsp;1.
 
 With this, we can change the audio stream source in the snapserver configuration:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source ~/.bash_aliases
 ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
 REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 ORIGINAL=${ORIGINAL////\\/}
@@ -54,7 +54,6 @@ sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
 
 Change the audio sample format to math the one in the configuration:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL='#sampleformat = 48000:16:2'
 REPLACEMENT="$ORIGINAL\nsampleformat = $AUDIO_RATE:$AUDIO_BIT_NB:2"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/snapserver.conf
@@ -82,7 +81,6 @@ sudo service snapserver status | cat
 
 Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
 REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
 REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
@@ -193,7 +191,7 @@ In the repository:
 * <code>Snapcast/getStatus.bash</code> performs the above request with additional bells and whistles
 * <code>Snapcast/setVolume.bash</code> allows to change the volume of one of the snapserver's clients
 
-To easily use them, one can add the following lines in <code>~/.bash_aliases</code>:
+To easily use them, one can add the following lines in <code>~/.bash_aliases</code> (adapt the path):
 <pre>
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 
@@ -206,19 +204,16 @@ alias snapstatus='getsnapserver && $AUDIO_BASE_DIR/Snapcast/getStatus.py -s $SNA
 
 Check the audio path:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 See the devices served:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/getStatus.py
 </pre>
 
 Change the volume on one of the devices:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/setVolume.py AudioAmp 50
 </pre>
 
