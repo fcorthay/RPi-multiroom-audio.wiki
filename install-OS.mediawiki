@@ -190,6 +190,11 @@ Add to it (adapt the path):
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 </pre>
 
+With this, one can reload the configuration with:
+<pre>
+source ~/.bash_aliases
+</pre>
+
 = Backup =
 
 Halt the RPi, remove the SD card and plug it into a card reader.
