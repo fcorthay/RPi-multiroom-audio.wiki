@@ -9,9 +9,14 @@ aplay -l
 aplay -l | grep ^card
 </pre>
 
+Edit the configuration script and update the <code>AMPLIFIER_SOUNDCARD</code> environment variable:
+<pre>
+nano $AUDIO_BASE_DIR/configuration.bash
+source ~/.bash_aliases
+</pre>
+
 Play some sound:
 <pre>
-source ~/.bash_aliases
 echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
