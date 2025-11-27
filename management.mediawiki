@@ -285,12 +285,10 @@ SNAPCAST_CLIENT='00:00:00:00:00:00'
 curl -sw "\n" -d "{\"jsonrpc\":\"2.0\", \"id\":1, \"method\":\"Client.SetVolume\", \"params\":{\"id\":\"$SNAPCAST_CLIENT\", \"volume\":{\"percent\":$VOLUME}}}" -H 'Content-Type: application/json' http://$SNAPCAST_SERVER:1780/jsonrpc
 </pre>
 
-One can also use the control scripts:
+One can also use the control script:
 <pre>
 VOLUME=20
-SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`
-$AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname)
-$AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname) $VOLUME
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -v $VOLUME
 </pre>
 
 Volumes can be checked by:
