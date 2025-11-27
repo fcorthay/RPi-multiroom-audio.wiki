@@ -11,7 +11,7 @@ sudo chmod 664 /etc/default/snapclient
 
 Configure the client:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source ~/.bash_aliases
 SNAPCLIENT_OPTIONS="--host localhost --soundcard $AMPLIFIER_SOUNDCARD --sampleformat $AUDIO_RATE:$AUDIO_BIT_NB:*"
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
@@ -42,7 +42,7 @@ sudo service snapclient restart
 </pre>
 
 In the repository:
-* <code>configuration.bash</code> allows to specify the multiroom server's name (use with: <code>source ~/Documents/RPi-multiroom-audio/configuration.bash</code>)
+* <code>configuration.bash</code> allows to specify the multiroom server's name (source the script after modification)
 * <code>Snapcast/changeServer.bash</code> executes the afore mentioned commands.
 
 = Installation =
