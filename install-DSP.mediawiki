@@ -441,3 +441,24 @@ Once the backend GUI web page works, enable the service:
 <pre>
 sudo systemctl enable camillagui
 </pre>
+
+= Changing the configuration =
+
+== GUI ==
+
+The configuration can be changed online via the Camilla GUI web interface.
+
+Selecting a different configuration is done by:
+* selecting the <code>Files</code> tab
+* clicking on the <i>load</i> arrow of one of the configurations
+* clicking on the <code>Apply to DSP</code> button near to the bottom of the left window pane.
+
+== Configuration file ==
+
+The configuration can also be updated by modifying the configuration file and restarting <code>camilladsp</code>:
+<pre>
+CONFIGURATION=passthrough
+ln -fs  $CAMILLA_CONFIGURATIONS_DIR/$CONFIGURATION.yaml $CAMILLA_CONFIGURATION_FILE
+ll $CAMILLA_CONFIGURATION_DIR 
+sudo service camilladsp restart
+</pre>
