@@ -196,7 +196,7 @@ To easily use them, one can add the following lines in <code>~/.bash_aliases</co
 source ~/Documents/RPi-multiroom-audio/configuration.bash
 
 alias getsnapserver='SNAPCAST_SERVER=`cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS | sed "s/.*--host\s*//" | sed "s/[ \"].*//"`'
-alias volume='getsnapserver && $AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER $(hostname)'
+alias volume='getsnapserver && $AUDIO_BASE_DIR/Snapcast/setVolume.py -s $SNAPCAST_SERVER -c $(hostname)'
 alias snapstatus='getsnapserver && $AUDIO_BASE_DIR/Snapcast/getStatus.py -s $SNAPCAST_SERVER'
 </pre>
 
@@ -212,9 +212,14 @@ See the devices served:
 $AUDIO_BASE_DIR/Snapcast/getStatus.py
 </pre>
 
+Change the volume on the current machine:
+<pre>
+$AUDIO_BASE_DIR/Snapcast/setVolume.py 20
+</pre>
+
 Change the volume on one of the devices:
 <pre>
-$AUDIO_BASE_DIR/Snapcast/setVolume.py AudioAmp 50
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -c AudioAmp 20
 </pre>
 
 = Installation =
