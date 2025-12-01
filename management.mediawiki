@@ -202,6 +202,9 @@ sudo lsof | grep /dev/snd/pcm | grep ' CHR ' | grep -v ' mem '
 
 Check the soundcard hardware parameters:
 <pre>
+AMPLIFIER_CAPACITIES=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1 | grep -iE '^format|^rate|^channels'`
+echo -e "$AMPLIFIER_CAPACITIES"
+
 cat /proc/asound/$AMPLIFIER_SOUNDCARD/pcm0p/sub0/hw_params
 </pre>
 
