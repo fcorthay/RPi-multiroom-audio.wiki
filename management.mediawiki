@@ -250,6 +250,13 @@ $AUDIO_BASE_DIR/Snapcast/clientSink.bash -v sndrpijustboomd
 cat /etc/default/snapclient
 </pre>
 
+== CamillaDSP output ==
+
+View CamillaDSP's output:
+<pre>
+cat $CAMILLA_CONFIGURATION_FILE | grep -A 4 playback
+</pre>
+
 == Full path ==
 
 View the services and their place in the audio path:
