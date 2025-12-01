@@ -128,7 +128,7 @@ sudo service snapclient restart
 
 2. Bridge the <code>loopback</code> audio to the soundcard:
 <pre>
-alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD &
+alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
 
 = Digital Signal Processing =
@@ -153,7 +153,7 @@ uname -m
 VERSION='v3.0.1'
 BINARY='camilladsp-linux-aarch64.tar.gz'
 mkdir -p ~/Downloads
-rm ~/Downloads/camilla*
+rm -f ~/Downloads/camilla*
 wget https://github.com/HEnquist/camilladsp/releases/download/$VERSION/$BINARY -P ~/Downloads/
 sudo tar -xvf ~/Downloads/$BINARY -C /opt/
 /opt/camilladsp --help
@@ -238,10 +238,10 @@ mixers:
       - dest: 1
         sources:
           - channel: 0
-            gain: -100
+            gain: -6
             inverted: false
           - channel: 1
-            gain: -100
+            gain: -6
             inverted: false
 
 EOF
@@ -296,7 +296,8 @@ which points to one of the configuration files in the subdirectory <code>$CAMILL
 where we already have the newly created <code>stereo2mono.yaml</code> and <code>passthrough.yaml</code>.
 <pre>
 ls -l $CAMILLA_CONFIGURATION_DIR
-ls -l $CAMILLA_CONFIGURATIONs_DIR
+echo
+ls -l $CAMILLA_CONFIGURATIONS_DIR
 </pre>
 
 Link the configuration to the passthrough:
