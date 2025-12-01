@@ -373,12 +373,15 @@ The CPU load of the different applications can be seen with the command:
 top -o %CPU -d 0.5 -n 10
 </pre>
 
-On a RPi 3, with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples (192&nbsp;kHz sampling rate and 32&nbsp;bit samples), the average load is:
+On a [https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/ RPi 3],
+with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples (192&nbsp;kHz sampling rate and 32&nbsp;bit samples),
+the average load is:
 * mopidy : 6-7 % (18-20 %)
 * snapserver : 6-7 % (15-17 %)
 * snapclient : 2-3 % (5-8 %)
 
-On a RPi Zero V1.1, with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples,
+On a [https://www.raspberrypi.com/products/raspberry-pi-zero-w/ RPi Zero V1.1],
+with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples,
 <code>camilladsp</code> running a simple <code>mixer</code> and <code>camillagui</code> serving a web page,
 the CPU load is:
 * mopidy : 16-22 %
