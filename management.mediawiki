@@ -359,6 +359,13 @@ sudo systemctl disable $SERVICE
 
 = Load =
 
+== RPi model ==
+
+Check the RPi model:
+<pre>
+cat /sys/firmware/devicetree/base/model
+</pre>
+
 == CPU ==
 
 The CPU load of the different applications can be seen with the command:
