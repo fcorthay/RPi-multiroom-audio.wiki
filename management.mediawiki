@@ -11,7 +11,7 @@ the files in <code>RPi-multiroom-audio/LocalSettings</code> are ignored on a mas
 
 Backup the files before a new <code>git pull</code> and restore them afterwards:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source ~/.bash_aliases
 cd $AUDIO_BASE_DIR
 Management/localSettings.bash backup
 git pull -v
@@ -24,10 +24,12 @@ The local files list is coded inside <code>localSettings.bash</code> and changes
 
 Calling the scripts bases on the environment variable <code>AUDIO_BASE_DIR</code>.
 This variable is set when sourcing <code>RPi-multiroom-audio/configuration.bash</code>.
+This should be done by calling <code>RPi-multiroom-audio/configuration.bash</code> in <code>~/.bash_aliases</code>
+with the proper path.
 
 Test it (adapt path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+source ~/.bash_aliases
 echo $AUDIO_BASE_DIR
 </pre>
 
@@ -60,7 +62,6 @@ Yet this is mandatory for changing to a fixed IP address.
 
 Changing the hostname can be done by (adapt the name and the path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 NEW_NAME='amp-lounge'
 sudo $AUDIO_BASE_DIR//Management/setHostname.bash $NEW_NAME
 </pre>
@@ -112,7 +113,6 @@ sudo nmcli con mod "$CONNECTION" ipv4.dns 192.168.1.1
 
 This can be done by (adapt the address and the path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 FIXED_IP_ADDRESS='192.168.1.50'
 sudo $AUDIO_BASE_DIR/Management/setIpAddress.bash $FIXED_IP_ADDRESS
 </pre>
@@ -169,7 +169,6 @@ aplay -l | grep ^card
 
 Check which application drives the soundcard (adapt the path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
@@ -210,13 +209,11 @@ cat /proc/asound/$AMPLIFIER_SOUNDCARD/pcm0p/sub0/hw_params
 
 View Mopidy's output:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash
 </pre>
 
 Change Mopidy's output (select which and adapt):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v /tmp/snapfifo
 $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 cat /etc/mopidy/mopidy.conf
@@ -232,7 +229,6 @@ cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS= | sed s/.*--host/host/ | cu
 
 Change Snapclient's input (adapt hostname):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/changeServer.bash -v audioamp.local
 </pre>
 
@@ -240,7 +236,6 @@ $AUDIO_BASE_DIR/Snapcast/changeServer.bash -v audioamp.local
 
 View Snapclient's output:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash
 </pre>
 
@@ -251,7 +246,6 @@ snapclient -l | grep CARD=
 
 Change Snapserver's output (adapt soundcard name):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Snapcast/clientSink.bash -v sndrpijustboomd
 cat /etc/default/snapclient
 </pre>
@@ -260,7 +254,6 @@ cat /etc/default/snapclient
 
 View the services and their place in the audio path:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
@@ -367,6 +360,17 @@ On a RPi 3, with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples (192&nbsp;kHz
 * mopidy : 6-7 % (18-20 %)
 * snapserver : 6-7 % (15-17 %)
 * snapclient : 2-3 % (5-8 %)
+
+On a RPi Zero V1.1, with 48&nbsp;kHz sampling rate and 16&nbsp;bit samples,
+<code>camilladsp</code> running a simple <code>mixer</code> and <code>camillagui</code> serving a web page,
+the CPU load is:
+* mopidy : 16-22 %
+* snapserver : 14-20 %
+* snapclient : 10-13 %
+* camilladsp : 8-13 %
+* camillagui : 9-10 %
+
+Here the audio output gets cluttered when a CPU-intensive task is running additionally to the audio.
 
 == Memory ==
 
