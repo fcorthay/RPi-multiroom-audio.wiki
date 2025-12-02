@@ -114,6 +114,11 @@ CamillaDSP is the last link in the chain and provides signal processing specific
 A possible configuration would be to have 2&nbsp;RPi receivers, one for the left and one for the right channel,
 each splitting the audio for the bass and the treble of 2&nbsp;loudspeakers.
 
+The present time path can be checked with:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
 In a first step, we will replace the DSP by a simple forwarding by <code>alsaloop</code>.
 This is done in 2&nbsp;steps:
 
