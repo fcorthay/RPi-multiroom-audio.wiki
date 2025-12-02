@@ -276,6 +276,15 @@ nano $CAMILLA_CONFIGURATION_FILE
 
 == Output volume ==
 
+The volume is given  by a series of volume controls along the audio chain.
+Yet it is good practice to diminish the volume as far as possible in the chain.
+
+=== Mopidy ===
+
+The [[install-mopidy#user-content-User_interface|web user interface]] allows to set the music volume.
+
+Also the mopidy [https://docs.mopidy.com/latest/api/core/#mopidy.core.MixerController.set_volume API] allows to remotely control it.
+
 === Snapcast ===
 
 The volume of the <i>snapcast</i> clients can be controlled on the <i>snapcast</i> server.
@@ -294,10 +303,21 @@ VOLUME=20
 $AUDIO_BASE_DIR/Snapcast/setVolume.py -v $VOLUME
 </pre>
 
+Or add the following line in <code>~/.bash_aliases</code>:
+<pre>
+alias volume='$AUDIO_BASE_DIR/Snapcast/setVolume.py -v'
+</pre>
+
 Volumes can be checked by:
 <pre>
 $AUDIO_BASE_DIR/Snapcast/getStatus.py
 </pre>
+
+=== CamillaDSP ===
+
+If using [[install-DSP#user-content-Digital_Signal_Processing|CamillaDSP]],
+the volume can be statically set in a <code>mixer</code>.
+It can also be modified on the fly using the [[install-DSP#user-content-User_interface|web interface]].
 
 === ALSA ===
 
