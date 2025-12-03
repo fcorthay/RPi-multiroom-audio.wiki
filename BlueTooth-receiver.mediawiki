@@ -1,17 +1,19 @@
 The BlueTooth (BT) protocol allows to change your Raspberry Pi (RPi) into an audio receiver.
 
-<pre>
-bluetoothctl -h
-sudo nano /etc/bluetooth/main.conf
-sudo systemctl status bluetooth
-sudo apt install -y bluez-tools
-USER='amp'
-sudo usermod -a -G bluetooth $USER
-</pre>
-
 = Setup =
 
-First of all one has to unblock the service:
+== User ==
+
+Give the user access to BT:
+<pre>
+USER='amp'
+sudo usermod -a -G bluetooth $USER
+cat /etc/group | grep ^bluetooth
+</pre>
+
+== Bluetooth ==
+
+First of all, one has to unblock the service:
 <pre>
 rfkill list
 sudo rfkill unblock bluetooth
@@ -31,14 +33,13 @@ Class = 0x41C
 DiscoverableTimeout = 0
 ...
 PairableTimeout = 0
- = 0
 ...
 </pre>
 
 <!--
 One can also set the device's name in the same configuration file:
 <pre>
-Name = BluePan
+Name = BluePi
 </pre>
 -->
 
@@ -47,9 +48,17 @@ Restart the service:
 sudo systemctl restart bluetooth
 </pre>
 
+== ALSA backend ==
+
+Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
+<pre>
+sudo apt install -y bluez-alsa-utils
+sudo service bluealsa start
+</pre>
+
 = First test =
 
-Setup a BT link from a smartphone:
+Setup a BT link with a smartphone:
 <pre>
 bluetoothctl
   # power on
@@ -61,4 +70,14 @@ bluetoothctl
     > reply 'yes' to the different questions
   # trust II:II:II:II:II:II
   # quit
+</pre>
+
+Check the audio path:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
+Pause <i>Mopidy</i> if playing and send the audio to the same sink, e.g.:
+<pre>
+bluealsa-aplay -D dmix:Loopback,0,1
 </pre>
