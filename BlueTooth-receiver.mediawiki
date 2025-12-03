@@ -1,0 +1,64 @@
+The BlueTooth (BT) protocol allows to change your Raspberry Pi (RPi) into an audio receiver.
+
+<pre>
+bluetoothctl -h
+sudo nano /etc/bluetooth/main.conf
+sudo systemctl status bluetooth
+sudo apt install -y bluez-tools
+USER='amp'
+sudo usermod -a -G bluetooth $USER
+</pre>
+
+= Setup =
+
+First of all one has to unblock the service:
+<pre>
+rfkill list
+sudo rfkill unblock bluetooth
+rfkill list
+</pre>
+
+In order to serve as a BT audio receiver, edit the BT configuration:
+<pre>
+sudo nano /etc/bluetooth/main.conf
+</pre>
+
+and change:
+<pre>
+...
+Class = 0x41C
+...
+DiscoverableTimeout = 0
+...
+PairableTimeout = 0
+ = 0
+...
+</pre>
+
+<!--
+One can also set the device's name in the same configuration file:
+<pre>
+Name = BluePan
+</pre>
+-->
+
+Restart the service:
+<pre>
+sudo systemctl restart bluetooth
+</pre>
+
+= First test =
+
+Setup a BT link from a smartphone:
+<pre>
+bluetoothctl
+  # power on
+  # discoverable on
+  # pairable on
+  # agent on
+  # default-agent
+    > connect with your phone
+    > reply 'yes' to the different questions
+  # trust II:II:II:II:II:II
+  # quit
+</pre>
