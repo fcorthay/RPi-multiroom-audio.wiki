@@ -48,6 +48,18 @@ Restart the service:
 sudo systemctl restart bluetooth
 </pre>
 
+== BT connected devices ==
+
+Check for BT connected devices:
+<pre>
+bluetoothctl player.list
+</pre>
+
+<pre>
+sudo apt install -y qdbus-qt6
+qdbus6 --system org.bluez
+</pre>
+
 == ALSA backend ==
 
 Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
@@ -55,6 +67,8 @@ Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 sudo apt install -y bluez-alsa-utils
 sudo service bluealsa start
 </pre>
+
+The <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
 
 = First test =
 
@@ -77,7 +91,19 @@ Check the audio path:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
+Disable the <code>bluealsa-aplay</code> service:
+<pre>
+sudo systemctl disable bluealsa-aplay
+</pre>
+
 Pause <i>Mopidy</i> if playing and send the audio to the same sink, e.g.:
 <pre>
 bluealsa-aplay -D dmix:Loopback,0,1
+</pre>
+
+To me, <code>bluealsa-aplay</code> complains as it doesn't have the same sampling rate nor the proper samples coding.
+
+An alternative is to use <code>ffmpeg</code> for the resampling
+</pre>
+ffmpeg -y -f alsa -ar $AUDIO_RATE -acodec pcm_s${AUDIO_BIT_NB}le -i bluealsa -f alsa dmix:Loopback,0,1
 </pre>
