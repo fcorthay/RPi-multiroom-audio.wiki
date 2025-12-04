@@ -430,6 +430,8 @@ sed -i "s/\/home\/pi\/camillagui-backend/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA
 cat $CAMILLA_GUI_SERVICE_FILE
 </pre>
 
+<i>add camilladsp in the prerequisites ?</i>
+
 Copy the service file to the system:
 <pre>
 sudo cp $CAMILLA_GUI_SERVICE_FILE /lib/systemd/system/
