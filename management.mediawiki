@@ -224,6 +224,11 @@ cat /etc/mopidy/mopidy.conf
 
 == Snapclient input ==
 
+View Snapclient's input sources list:
+<pre>
+snapclient -l
+</pre>
+
 View Snapclient's input host:
 <pre>
 cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS=
