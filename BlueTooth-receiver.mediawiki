@@ -117,5 +117,5 @@ To me, <code>bluealsa-aplay</code> complains as it doesn't have the same samplin
 
 An alternative is to use <code>ffmpeg</code> for the resampling
 <pre>
-ffmpeg -y -f alsa -ar $AUDIO_RATE -acodec pcm_s${AUDIO_BIT_NB}le -i bluealsa -f alsa dmix:Loopback,0,1
+ffmpeg -y -f alsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -i bluealsa -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 </pre>
