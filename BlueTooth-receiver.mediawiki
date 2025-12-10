@@ -129,7 +129,7 @@ ffmpeg -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa d
 
 Once this works, on can change it to:
 <pre>
-ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE &
+ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE 2>/dev/null &
 </pre>
 
 Stop the player with:
