@@ -48,6 +48,42 @@ Restart the service:
 sudo systemctl restart bluetooth
 </pre>
 
+== ALSA backend ==
+
+Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
+<pre>
+sudo apt install -y bluez-alsa-utils
+#sudo service bluealsa start
+sudo service bluealsa-aplay stop
+sudo service bluealsa-aplay disable
+</pre>
+
+The <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
+It serves a stream called <code>bluealsa</code>:
+<pre>
+aplay -L | head -n 20
+</pre>
+
+== BT connection ==
+
+Prepare RPi for connection:
+<pre>
+bluetoothctl power on
+bluetoothctl discoverable on
+bluetoothctl pairable on
+# bluetoothctl agent NoInputNoOutput
+# bluetoothctl agent on
+</pre>
+
+Interactively connect to RPi:
+<pre>
+bluetoothctl default-agent
+  # default-agent
+    > connect with your phone
+    > reply 'yes' to the different questions
+  # quit
+</pre>
+
 == BT connected devices ==
 
 Check for BT connected devices:
@@ -60,31 +96,7 @@ sudo apt install -y qdbus-qt6
 qdbus6 --system org.bluez
 </pre>
 
-== ALSA backend ==
-
-Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
-<pre>
-sudo apt install -y bluez-alsa-utils
-sudo service bluealsa start
-</pre>
-
-The <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
-
 = First test =
-
-Setup a BT link with a smartphone:
-<pre>
-bluetoothctl
-  # power on
-  # discoverable on
-  # pairable on
-  # agent on
-  # default-agent
-    > connect with your phone
-    > reply 'yes' to the different questions
-  # trust II:II:II:II:II:II
-  # quit
-</pre>
 
 Check the audio path:
 <pre>
@@ -104,6 +116,6 @@ bluealsa-aplay -D dmix:Loopback,0,1
 To me, <code>bluealsa-aplay</code> complains as it doesn't have the same sampling rate nor the proper samples coding.
 
 An alternative is to use <code>ffmpeg</code> for the resampling
-</pre>
+<pre>
 ffmpeg -y -f alsa -ar $AUDIO_RATE -acodec pcm_s${AUDIO_BIT_NB}le -i bluealsa -f alsa dmix:Loopback,0,1
 </pre>
