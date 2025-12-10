@@ -77,11 +77,18 @@ bluetoothctl pairable on
 
 Interactively connect to RPi:
 <pre>
-bluetoothctl default-agent
+bluetoothctl
   # default-agent
     > connect with your phone
     > reply 'yes' to the different questions
   # quit
+</pre>
+
+Save your connection:
+<pre>
+PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
+echo "saving connection from $PLAYER"
+bluetoothctl trust $PLAYER
 </pre>
 
 == BT connected devices ==
@@ -117,5 +124,5 @@ To me, <code>bluealsa-aplay</code> complains as it doesn't have the same samplin
 
 An alternative is to use <code>ffmpeg</code> for the resampling
 <pre>
-ffmpeg -y -f alsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -i bluealsa -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
+ffmpeg -y -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 </pre>
