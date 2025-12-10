@@ -122,7 +122,17 @@ bluealsa-aplay -D dmix:Loopback,0,1
 
 To me, <code>bluealsa-aplay</code> complains as it doesn't have the same sampling rate nor the proper samples coding.
 
-An alternative is to use <code>ffmpeg</code> for the resampling
+An alternative is to use <code>ffmpeg</code> for the resampling:
 <pre>
-ffmpeg -y -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
+ffmpeg -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
+</pre>
+
+Once this works, on can change it to:
+<pre>
+ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE &
+</pre>
+
+Stop the player with:
+<pre>
+pkill ffmpeg
 </pre>
