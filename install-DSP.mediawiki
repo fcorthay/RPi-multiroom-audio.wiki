@@ -421,16 +421,16 @@ Make a backup of the backend configuration file and adapt the original:
 <pre>
 CAMILLA_GUI_SERVICE_FILE="$CAMILLA_CONFIGURATION_DIR/camillagui.service"
 cp $CAMILLA_GUI_SERVICE_FILE $CAMILLA_GUI_SERVICE_FILE.original
+# after
+sed -i "s/^After=.*/After=camilladsp.service/" $CAMILLA_GUI_SERVICE_FILE
 # user
-sed -i "s/User=pi/User=$(whoami)/" $CAMILLA_GUI_SERVICE_FILE
+sed -i "s/^User=.*/User=$(whoami)/" $CAMILLA_GUI_SERVICE_FILE
 # path to executable
 CAMILLA_BACKEND_DIR_ESCAPED=${CAMILLA_BACKEND_DIR////\\/}
 sed -i "s/\/home\/pi\/camillagui-backend/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA_GUI_SERVICE_FILE
 # result
 cat $CAMILLA_GUI_SERVICE_FILE
 </pre>
-
-<i>add camilladsp in the prerequisites ?</i>
 
 Copy the service file to the system:
 <pre>
