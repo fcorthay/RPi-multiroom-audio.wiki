@@ -365,7 +365,7 @@ wget https://github.com/HEnquist/camillagui-backend/releases/download/$VERSION/$
 unzip ~/Downloads/$BINARY -d $CAMILLA_BACKEND_DIR
 </pre>
 
-Install the python libraries as fond in the <code>requirements.txt</code> :
+Install the python libraries as found in the <code>requirements.txt</code> :
 <pre>
 sudo apt install -y python3-aiohttp
 sudo apt install -y python3-jsonschema
@@ -475,3 +475,4 @@ sudo service camilladsp restart
 
 The [https://github.com/HEnquist/pycamilladsp pyCamillaDSP] companion Python library for CamillaDSP
 handles the communication over websocket with the CamillaDSP process.
+The library has been previously installed under the [[install-DSP#user-content-Installation-2|user interface installation]] section.
