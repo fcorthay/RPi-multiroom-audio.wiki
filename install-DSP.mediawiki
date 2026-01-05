@@ -470,3 +470,8 @@ ln -fs  $CAMILLA_CONFIGURATIONS_DIR/$CONFIGURATION.yaml $CAMILLA_CONFIGURATION_F
 ll $CAMILLA_CONFIGURATION_DIR 
 sudo service camilladsp restart
 </pre>
+
+== Python scripts ==
+
+The [https://github.com/HEnquist/pycamilladsp pyCamillaDSP] companion Python library for CamillaDSP
+handles the communication over websocket with the CamillaDSP process.
