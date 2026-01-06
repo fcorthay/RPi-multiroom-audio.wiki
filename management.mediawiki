@@ -289,7 +289,7 @@ nano $CAMILLA_CONFIGURATION_FILE
 == Output volume ==
 
 The volume is given  by a series of volume controls along the audio chain.
-Yet it is good practice to diminish the volume as far as possible in the chain.
+Yet it is good practice to reduce the volume as late as possible in the chain.
 
 === Mopidy ===
 
@@ -312,7 +312,7 @@ curl -sw "\n" -d "{\"jsonrpc\":\"2.0\", \"id\":1, \"method\":\"Client.SetVolume\
 One can also use the control script:
 <pre>
 VOLUME=20
-$AUDIO_BASE_DIR/Snapcast/setVolume.py -v $VOLUME
+$AUDIO_BASE_DIR/Snapcast/setVolume.py $VOLUME
 </pre>
 
 Or add the following line in <code>~/.bash_aliases</code>:
@@ -347,6 +347,13 @@ alsamixer -D hw:$AMPLIFIER_SOUNDCARD
 amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
 amixer -D hw:$AMPLIFIER_SOUNDCARD get Digital
 amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset Digital 60%
+</pre>
+
+=== Whole chain ===
+
+Check the whole volume chain:
+<pre>
+$AUDIO_BASE_DIR/Management/showVolume.bash
 </pre>
 
 = Sampling =
