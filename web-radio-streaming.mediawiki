@@ -128,7 +128,7 @@ The [https://github.com/altdesktop/playerctl playerctl] command-line utility all
 
 Install it:
 <pre>
-sudo apt install playerctl
+sudo apt install -y playerctl
 </pre>
 
 [https://github.com/altdesktop/playerctl?tab=readme-ov-file#using-the-cli Play with it]:
