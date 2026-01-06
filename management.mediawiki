@@ -331,6 +331,12 @@ If using [[install-DSP#user-content-Digital_Signal_Processing|CamillaDSP]],
 the volume can be statically set in a <code>mixer</code>.
 It can also be modified on the fly using the [[install-DSP#user-content-User_interface|web interface]].
 
+One can also use the control script:
+<pre>
+VOLUME=20
+$AUDIO_BASE_DIR/CamillaDSP/Scripts/setVolume.py $VOLUME
+</pre>
+
 === ALSA ===
 
 At the end of the audio chain, the output volume is eventually controlled by [https://www.alsa-project.org/wiki/Main_Page ALSA].
