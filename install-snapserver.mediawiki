@@ -157,7 +157,8 @@ curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Client.SetVolume", "params
 
 Remove a client (adapt id):
 <pre>
-curl -sw "\n" -d '{"jsonrpc":"2.0", "id":1, "method":"Server.DeleteClient", "params":{"id":"00:00:00:00:00:00"}}' -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
+CLIENT_ID='00:00:00:00:00:00'
+curl -sw "\n" -d "{\"jsonrpc\":\"2.0\", \"id\":1, \"method\":\"Server.DeleteClient\", \"params\":{\"id\":\"$CLIENT_ID\"}}" -H 'Content-Type: application/json' http://localhost:1780/jsonrpc
 </pre>
 
 == Python ==
