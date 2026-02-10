@@ -70,6 +70,13 @@ doesn't work because <code>/usr/share/sounds/alsa/Front_Center.wav</code> is mon
 file /usr/share/sounds/alsa/Front_Center.wav
 </pre>
 
+Provide access to the audio:
+<pre>
+MOPIDY_USER=`cat /lib/systemd/system/mopidy.service | grep ^User | cut -d '=' -f 2`
+sudo usermod -a -G audio $MOPIDY_USER
+cat /etc/group | grep ^audio
+</pre>
+
 Start the service:
 <pre>
 sudo systemctl enable mopidy
