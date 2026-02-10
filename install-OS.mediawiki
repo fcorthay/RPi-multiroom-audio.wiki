@@ -108,7 +108,13 @@ The changes will come to effect after a new login.
 
 === Group ===
 
-Add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
+If the <code>amp</code> user doesn't exist yet, create it:
+<pre>
+sudo useradd -m -g users -G dialout,audio,sudo -s /bin/bash amp
+sudo passwd amp
+</pre>
+
+Else add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
 <pre>
 sudo usermod -G users,audio amp
 cat /etc/group | grep users
@@ -174,6 +180,9 @@ echo -e "$AMPLIFIER_CAPACITIES"
 
 Install the multiroom environment from the repository:
 <pre>
+su amp
+
+mkdir -p ~/Documents/
 cd ~/Documents/
 git clone https://github.com/fcorthay/RPi-multiroom-audio.git
 </pre>
