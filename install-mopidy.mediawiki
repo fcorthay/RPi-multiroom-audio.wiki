@@ -185,6 +185,14 @@ $AUDIO_BASE_DIR/Mopidy/control.bash pause
 $AUDIO_BASE_DIR/Mopidy/control.bash play
 </pre>
 
+Another script allows to get or change the volume:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v 10
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v mute
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v unmute
+</pre>
+
 = Installation =
 
 The present installation is presented hereafter:
