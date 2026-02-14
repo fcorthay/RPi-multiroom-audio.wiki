@@ -302,6 +302,14 @@ The [[install-mopidy#user-content-User_interface|web user interface]] allows to 
 
 Also the mopidy [https://docs.mopidy.com/latest/api/core/#mopidy.core.MixerController.set_volume API] allows to remotely control it.
 
+Finally, a script allows to get or change the volume:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v 10
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v mute
+$AUDIO_BASE_DIR/Mopidy/volume.bash -v unmute
+</pre>
+
 === Snapcast ===
 
 The volume of the <i>snapcast</i> clients can be controlled on the <i>snapcast</i> server.
