@@ -245,6 +245,7 @@ View Snapclient's input host:
 <pre>
 cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS=
 cat /etc/default/snapclient | grep ^SNAPCLIENT_OPTS= | sed s/.*--host/host/ | cut -d ' ' -f 1-2
+$AUDIO_BASE_DIR/Snapcast/clientSource.bash
 </pre>
 
 Change Snapclient's input (adapt hostname):
@@ -310,6 +311,12 @@ $AUDIO_BASE_DIR/Mopidy/volume.bash -v mute
 $AUDIO_BASE_DIR/Mopidy/volume.bash -v unmute
 </pre>
 
+One can add the following lines in <code>~/.bash_aliases</code>:
+<pre>
+alias volume-mopidy='$AUDIO_BASE_DIR/Mopidy/volume.bash -v'
+alias volume-m='$AUDIO_BASE_DIR/Mopidy/volume.bash'
+</pre>
+
 === Snapcast ===
 
 The volume of the <i>snapcast</i> clients can be controlled on the <i>snapcast</i> server.
@@ -324,13 +331,13 @@ curl -sw "\n" -d "{\"jsonrpc\":\"2.0\", \"id\":1, \"method\":\"Client.SetVolume\
 
 One can also use the control script:
 <pre>
-VOLUME=20
-$AUDIO_BASE_DIR/Snapcast/setVolume.py $VOLUME
+$AUDIO_BASE_DIR/Snapcast/setVolume.py -v 20
 </pre>
 
-Or add the following line in <code>~/.bash_aliases</code>:
+One can add the following lines in <code>~/.bash_aliases</code>:
 <pre>
-alias volume='$AUDIO_BASE_DIR/Snapcast/setVolume.py -v'
+alias volume-snapcast='$AUDIO_BASE_DIR/Snapcast/setVolume.py -v'
+alias volume-s='$AUDIO_BASE_DIR/Snapcast/setVolume.py'
 </pre>
 
 Volumes can be checked by:
