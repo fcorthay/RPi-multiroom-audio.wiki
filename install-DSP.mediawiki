@@ -140,6 +140,12 @@ alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P 
 
 == Installation ==
 
+The <code>CamillaDSP</code> configuration files are in [https://yaml.org/ YAML] format.
+In order for the local scripts to read them, install [https://github.com/mikefarah/yq yq]:
+<pre>
+sudo apt install yq
+</pre>
+
 In order to install the DSP system, one might want to grant <code>sudo</code> privileges to the user <code>sudo</code>.
 <pre>
 sudo usermod -aG sudo amp
