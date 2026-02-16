@@ -323,6 +323,7 @@ ls -l $CAMILLA_CONFIGURATIONS_DIR
 
 Link the configuration to the passthrough:
 <pre>
+source $AUDIO_BASE_DIR/configuration.bash
 ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_FILE
 </pre>
 
@@ -347,6 +348,7 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 
 Test the service:
 <pre>
+mkdir -p $CAMILLA_BACKEND_DIR
 sudo pkill camilladsp
 sudo systemctl daemon-reload
 sudo service camilladsp start
@@ -400,6 +402,7 @@ sed -i "s/camilla_host:\s.*/camilla_host: \"localhost\"/" $CAMILLA_GUI_CONFIGURA
 # port
 sed -i "s/camilla_port:\s.*/camilla_port: $CAMILLA_CONTROL_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
 # bind address
+hostname='0.0.0.0'
 hostname=`hostname`.local
 sed -i "s/bind_address:\s.*/bind_address: \"$hostname\"/" $CAMILLA_GUI_CONFIGURATION_FILE
 # port
