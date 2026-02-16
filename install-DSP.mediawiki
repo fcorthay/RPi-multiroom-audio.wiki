@@ -295,8 +295,6 @@ sudo pkill alsaloop
 
 With this, one should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
 
-<i>For the time being, I have only been able to run CamillaDSP at 48&nbsp;kHz, hence the resampler.</i>
-
 === Passthrough ===
 
 Make a copy of <code>stereo2mono.yaml</code> and edit it to create a passthrough:
