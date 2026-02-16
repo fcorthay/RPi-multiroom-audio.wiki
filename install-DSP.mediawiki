@@ -190,8 +190,18 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 
 === Stereo to mono ===
 
+Get the amplifier card's capacities:
+<pre>
+AMPLIFIER_RATE=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^RATE | sed 's/.*:\s*//'`
+echo
+echo "sampling rate : $AMPLIFIER_RATE"
+AMPLIFIER_FORMAT=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^FORMAT | sed 's/.*:\s*//' | tr -d '_'`
+echo "samples format: $AMPLIFIER_FORMAT"
+</pre>
+
 Edit a stereo to mono configuration file.
 <pre>
+mkdir -p $CAMILLA_CONFIGURATIONS_DIR
 CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml"
 </pre>
 
@@ -200,7 +210,7 @@ Define the devices:
 cat << EOF > $CAMILLA_CONFIGURATION_FILE
 ---
 devices:
-  samplerate: 48000
+  samplerate: $AMPLIFIER_RATE
   enable_rate_adjust: true
   resampler:
     type: AsyncPoly
@@ -213,12 +223,12 @@ devices:
     type: Alsa
     channels: 2
     device: "hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE"
-    format: S32LE
+    format: S${AUDIO_BIT_NB}LE
   playback:
     type: Alsa
     channels: 2
     device: "dmix:$AMPLIFIER_SOUNDCARD"
-    format: S32LE
+    format: $AMPLIFIER_FORMAT
 
 EOF
 </pre>
