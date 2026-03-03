@@ -160,6 +160,7 @@ Yet some get automatically discovered by the RPi OS.
 
 Check if the amplifier hat has been discovered:
 <pre>
+aplay -l
 aplay -l | grep ^card
 </pre>
 
@@ -176,6 +177,27 @@ AMPLIFIER_CAPACITIES=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /de
 echo -e "$AMPLIFIER_CAPACITIES"
 </pre>
 
+Play some sound:
+<pre>
+aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
+speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
+</pre>
+
+Find the volume control name:
+<pre>
+alsamixer -D hw:$AMPLIFIER_SOUNDCARD
+amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
+
+VOLUME_CONTROL='Digital'
+</pre>
+
+Change the volume (adapt the control's name):
+<pre>
+amixer -D hw:$AMPLIFIER_SOUNDCARD get $VOLUME_CONTROL
+amixer -D hw:$AMPLIFIER_SOUNDCARD sset $VOLUME_CONTROL 60%
+amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset $VOLUME_CONTROL 10+
+</pre>
+
 === Audio environment ===
 
 Install the multiroom environment from the repository:
@@ -187,10 +209,11 @@ cd ~/Documents/
 git clone https://github.com/fcorthay/RPi-multiroom-audio.git
 </pre>
 
-Update the configuration script based on the the parameters found above:
+From the values found above, update the environment variables <code>AMPLIFIER_SOUNDCARD</code> and <code>VOLUME_CONTROL</code>
+in the configuration script:
 <pre>
-nano ~/Documents/RPi-multiroom-audio/configuration.bash
-source ~/Documents/RPi-multiroom-audio/configuration.bash
+nano RPi-multiroom-audio/configuration.bash
+source RPi-multiroom-audio/configuration.bash
 </pre>
 
 The script <code>~/.bash_aliases</code>, if existing,  is called by <code>~/.bashrc</code> and thus run at login on the RPi.
