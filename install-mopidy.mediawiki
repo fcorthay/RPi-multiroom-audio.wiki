@@ -1,37 +1,12 @@
 This documentation bases on the [https://docs.mopidy.com/latest/installation/ Mopidy documentation].
 It consists of a small excerpt targeted to a Raspberry Pi (RPi) with an audio amplifier hat.
 
-= Audio system =
+= Music server =
 
-Look for the available sound cards:
+Make sure to have the environment variables according to the specific soundcard:
 <pre>
-aplay -l
-aplay -l | grep ^card
-</pre>
-
-Edit the configuration script and update the <code>AMPLIFIER_SOUNDCARD</code> environment variable:
-<pre>
-nano $AUDIO_BASE_DIR/configuration.bash
 source ~/.bash_aliases
 </pre>
-
-Play some sound:
-<pre>
-echo "amplifier soundcard is \"$AMPLIFIER_SOUNDCARD\""
-aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
-speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
-</pre>
-
-Change the volume (adapt the control's name):
-<pre>
-alsamixer -D hw:$AMPLIFIER_SOUNDCARD
-amixer -D hw:$AMPLIFIER_SOUNDCARD scontrols
-amixer -D hw:$AMPLIFIER_SOUNDCARD get Digital
-amixer -D hw:$AMPLIFIER_SOUNDCARD sset Digital 60%
-amixer -D hw:$AMPLIFIER_SOUNDCARD -q sset Digital 10+
-</pre>
-
-= Music server =
 
 Install the [https://mopidy.com/ Mopidy] music server:
 <pre>
