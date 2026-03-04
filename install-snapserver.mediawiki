@@ -91,6 +91,14 @@ sudo service mopidy restart
 
 With this, the <i>mopidy</i> audio should now pay on the audio receiver device.
 
+<i>Note : </i> Mopidy can also stream
+to a [https://github.com/snapcast/snapcast/blob/develop/doc/player_setup.md FIFO].
+For this, the <code>/etc/mopidy/mopidy.conf</code> sink should be <code>filesink location=/tmp/snapfifo</code>
+and the <code>/etc/snapserver.conf</code> source should be <code>pipe:///tmp/snapfifo?name=Mopidy</code>.
+Whilst this doesn't make use of ALSA, which was the original aim,
+it comes in handy on a Linux PC with higher level sound frameworks such as [https://pipewire.org/ pipewire]
+which grab the access to the ALSA devices for themselves.
+
 = Test =
 
 == Audio file streaming ==
