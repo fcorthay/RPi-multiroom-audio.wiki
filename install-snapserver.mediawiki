@@ -98,6 +98,7 @@ and the <code>/etc/snapserver.conf</code> source should be <code>pipe:///tmp/sna
 Whilst this doesn't make use of ALSA, which was the original aim,
 it comes in handy on a Linux PC with higher level sound frameworks such as [https://pipewire.org/ pipewire]
 which grab the access to the ALSA devices for themselves.
+Allowing mopidy to write to the fifo might require: <code> echo "fs.protected_fifos = 0" | sudo tee /etc/sysctl.d/snapcast-unprotect-fifo.conf</code>
 
 = Test =
 
