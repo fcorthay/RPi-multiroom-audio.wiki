@@ -91,6 +91,14 @@ sudo systemctl disable dphys-swapfile
 sudo rm /var/swap
 </pre>
 
+=== Sound streams ===
+
+The audio streaming is done via files.
+Install [https://en.wikipedia.org/wiki/Lsof lsof] to see what is running:
+<pre>
+sudo apt install lsof
+</pre>
+
 === Locales ===
 
 Check if you have <code>Perl</code> warnings to avoid:
