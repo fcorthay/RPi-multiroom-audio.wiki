@@ -141,6 +141,10 @@ sudo apt autoremove -y
 
 == Audio system ==
 
+=== Audio driver ===
+
+Some soundcards need a driver specified in <code>/boot/firmware/config.txt</code>.
+
 === Loopback device ===
 
 In order to pipe audio streams from one application to the other,
