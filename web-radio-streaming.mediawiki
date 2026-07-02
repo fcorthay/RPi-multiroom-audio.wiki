@@ -29,11 +29,16 @@ source $AUDIO_BASE_DIR/configuration.bash
 
 = Test =
 
+If it has not been done yet, load the environment variables (adapt the path):
+<pre>
+source ~/Documents/RPi-multiroom-audio/configuration.bash
+
+</pre>
+
 == On a local room amp ==
 
 Check where <i>mopidy</i> is playing to (adapt the path):
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 echo "Audio capture device is $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 </pre>
@@ -46,11 +51,10 @@ $AUDIO_BASE_DIR/Mopidy/control.bash pause
 
 Check the configured radio stations list:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
 env | grep 'RADIO_'
 </pre>
 
-Play some radio station's stream:
+Play some radio station's stream (using <code>ffmpeg</code> or <code>VLC</code>):
 <pre>
 alias play2loop="SDL_AUDIODRIVER='alsa' AUDIODEV='dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE' ffplay -ar $AUDIO_RATE -autoexit -nodisp -loglevel quiet"
 play2loop $RADIO_OPTION_MUSIQUE > /dev/null 2>&1
@@ -77,13 +81,11 @@ and a command-line audio player in front of [[install-snapserver|snapserver]].
 
 Pause <i>mopidy</i>:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
 Check the configured radio stations list:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
 env | grep 'RADIO_'
 </pre>
 
@@ -108,7 +110,6 @@ $AUDIO_BASE_DIR/Mopidy/control.bash play
 
 Switching to a radio station known in the <code>configuration.bash</code> list can be done with the help of a script:
 <pre>
-source ~/Documents/RPi-multiroom-audio/configuration.bash
 # have a look at the known radio station list
 $AUDIO_BASE_DIR/Management/streamRadio.bash -l
 # tune to one of them
