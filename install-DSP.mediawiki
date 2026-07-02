@@ -236,7 +236,7 @@ devices:
     type: Alsa
     channels: 2
     device: "dmix:$AMPLIFIER_SOUNDCARD"
-    format: $AMPLIFIER_FORMAT
+    format: S${AUDIO_BIT_NB}LE
 
 EOF
 </pre>
