@@ -29,6 +29,11 @@ ps aux | grep snap | grep -v grep
 sudo service snapclient status | cat
 </pre>
 
+When everything is fine, enable the service:
+<pre>
+sudo systemctl enable snapclient
+</pre>
+
 == Change audio stream ==
 
 Changing the snapcast stream can be done by modifying the settings and restarting <code>snapclient</code>:
