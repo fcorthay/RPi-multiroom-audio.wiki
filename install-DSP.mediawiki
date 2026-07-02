@@ -326,7 +326,7 @@ ls -l $CAMILLA_CONFIGURATIONS_DIR
 Link the configuration to the passthrough:
 <pre>
 source $AUDIO_BASE_DIR/configuration.bash
-ln -fs $CAMILLA_CONFIGURATION_FILE $CAMILLA_CONFIGURATION_DIR/alsaconfig.yaml
+ln -fs $CAMILLA_CONFIGURATION_FILE $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
 </pre>
 
 The provided service file has to be adapted to the present configuration:
@@ -334,7 +334,7 @@ The provided service file has to be adapted to the present configuration:
 # backup
 cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service $CAMILLA_CONFIGURATION_DIR/camilladsp.service.original
 # ExecStart
-EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_CONTROL_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_DIR/alsaconfig.yaml"
+EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_CONTROL_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml"
 EXEC=${EXEC////\\/}
 sed -i "s/ExecStart=.*/$EXEC/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # User
