@@ -234,6 +234,17 @@ $AUDIO_BASE_DIR/Mopidy/mopidySink.bash -v $ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSER
 cat /etc/mopidy/mopidy.conf
 </pre>
 
+Test Mopidy's output to the ALSA loopback:
+<pre>
+sudo service snapserver stop
+alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
+
+# listen to the audio output
+
+pkill alsaloop
+sudo service snapserver restart
+</pre>
+
 == Snapclient input ==
 
 View Snapclient's input sources list:
