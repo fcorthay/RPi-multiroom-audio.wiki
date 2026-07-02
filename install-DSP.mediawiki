@@ -200,11 +200,13 @@ Have a look at [https://henquist.github.io/0.3.2/stepbystep.html how to build a 
 
 Get the amplifier card's capacities:
 <pre>
+pkill alsaloop
 AMPLIFIER_RATE=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^RATE | sed 's/.*:\s*//'`
 echo
 echo "sampling rate : $AMPLIFIER_RATE"
 AMPLIFIER_FORMAT=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^FORMAT | sed 's/.*:\s*//' | tr -d '_'`
 echo "samples format: $AMPLIFIER_FORMAT"
+alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
 
 Edit a stereo to mono configuration file.
@@ -236,7 +238,7 @@ devices:
     type: Alsa
     channels: 2
     device: "dmix:$AMPLIFIER_SOUNDCARD"
-    format: S${AUDIO_BIT_NB}LE
+    format: $AMPLIFIER_FORMAT
 
 EOF
 </pre>
@@ -324,7 +326,7 @@ ls -l $CAMILLA_CONFIGURATIONS_DIR
 Link the configuration to the passthrough:
 <pre>
 source $AUDIO_BASE_DIR/configuration.bash
-ln -fs  $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml $CAMILLA_CONFIGURATION_FILE
+ln -fs $CAMILLA_CONFIGURATION_FILE $CAMILLA_CONFIGURATION_DIR/alsaconfig.yaml
 </pre>
 
 The provided service file has to be adapted to the present configuration:
@@ -332,7 +334,7 @@ The provided service file has to be adapted to the present configuration:
 # backup
 cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service $CAMILLA_CONFIGURATION_DIR/camilladsp.service.original
 # ExecStart
-EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_CONTROL_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_FILE"
+EXEC="ExecStart=/opt/camilladsp -p $CAMILLA_CONTROL_PORT -s $CAMILLA_GUI_STATE_FILE $CAMILLA_CONFIGURATION_DIR/alsaconfig.yaml"
 EXEC=${EXEC////\\/}
 sed -i "s/ExecStart=.*/$EXEC/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # User
