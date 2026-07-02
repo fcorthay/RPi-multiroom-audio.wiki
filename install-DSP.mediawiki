@@ -310,6 +310,19 @@ nano $CAMILLA_CONFIGURATIONS_DIR/passthrough.yaml
 Change <code>dest: 0</code> to have only <code>channel: 0</code> with a gain of <code>0</code>
 and <code>dest: 1</code> to have only <code>channel: 1</code> with a gain of <code>0</code>.
 
+=== Filtering ===
+
+The CamillaDSP [https://github.com/HEnquist/camilladsp/tree/master#filters filter list] is abundant:
+* gain
+* volume
+* loudness
+* delay
+* Finite Impulse Response (FIR) filter
+* Infinite Impulse Response (IIR) filter
+* dither
+* limiter
+* difference equation
+
 == System service ==
 
 In order to [https://github.com/HEnquist/camilladsp-config/tree/master?tab=readme-ov-file#step-4-set-up-systemd-service-for-camilladsp set up CamillaDSP as a service] one can base on the provided service configuration file.
