@@ -136,6 +136,8 @@ sudo service snapclient restart
 alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
 
+In the preceeding command, <code>C</code> stands for ''capture'' and <code>P</code> stands for ''playback''.
+
 = Digital Signal Processing =
 
 == Installation ==
