@@ -54,6 +54,10 @@ Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 <pre>
 sudo apt install -y bluez-alsa-utils
 #sudo service bluealsa start
+</pre>
+
+As we are going to use the command directly, disable the <code>bluealsa-aplay</code> service :
+<pre>
 sudo service bluealsa-aplay stop
 sudo service bluealsa-aplay disable
 </pre>
@@ -98,9 +102,9 @@ Check for BT connected devices:
 bluetoothctl player.list
 </pre>
 
+List the processes linked to BT:
 <pre>
-sudo apt install -y qdbus-qt6
-qdbus6 --system org.bluez
+busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 </pre>
 
 = First test =
@@ -110,12 +114,12 @@ Check the audio path:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
-Disable the <code>bluealsa-aplay</code> service:
+If playing, pause <i>Mopidy</i>:
 <pre>
-sudo systemctl disable bluealsa-aplay
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
-Pause <i>Mopidy</i> if playing and send the audio to the same sink, e.g.:
+Send the audio to the same sink, e.g.:
 <pre>
 bluealsa-aplay -D dmix:Loopback,0,1
 </pre>
