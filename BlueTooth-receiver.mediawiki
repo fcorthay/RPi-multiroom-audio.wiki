@@ -52,7 +52,7 @@ sudo systemctl restart bluetooth
 
 Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 <pre>
-sudo apt install -y bluez-alsa-utils
+sudo apt install -y bluez-alsa-utils bluez-tools
 #sudo service bluealsa start
 </pre>
 
@@ -69,6 +69,11 @@ aplay -L | head -n 20
 </pre>
 
 == BT connection ==
+
+Clear list of connected devices:
+<pre>
+bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
+</pre>
 
 Prepare RPi for connection:
 <pre>
@@ -93,6 +98,11 @@ Save your connection:
 PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
 echo "saving connection from $PLAYER"
 bluetoothctl trust $PLAYER
+</pre>
+
+Check the status:
+<pre>
+bluetoothctl show
 </pre>
 
 == BT connected devices ==
