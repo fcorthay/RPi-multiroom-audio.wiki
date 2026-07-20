@@ -26,24 +26,15 @@ sudo nano /etc/bluetooth/main.conf
 </pre>
 
 and change:
-<pre>
-...
-Class = 0x41C
-...
-DiscoverableTimeout = 0
-...
-PairableTimeout = 0
-...
-AlwaysPairable = true
-...
-</pre>
+* <code>Class = 0x404</code>
+* <code>DiscoverableTimeout = 0</code>
+* <code>PairableTimeout = 0</code>
+* <code>AlwaysPairable = true</code>
 
-<!--
 One can also set the device's name in the same configuration file:
 <pre>
 Name = BluePi
 </pre>
--->
 
 Restart the service:
 <pre>
@@ -61,7 +52,7 @@ sudo apt install -y bluez-alsa-utils bluez-tools
 As we are going to use the command directly, disable the <code>bluealsa-aplay</code> service :
 <pre>
 sudo service bluealsa-aplay stop
-sudo service bluealsa-aplay disable
+sudo systemctl disable bluealsa-aplay
 </pre>
 
 The <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
