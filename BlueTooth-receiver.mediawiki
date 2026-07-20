@@ -72,6 +72,13 @@ aplay -L | head -n 20
 
 == BT connection ==
 
+Clear BT history:
+<pre>
+sudo systemctl stop bluetooth
+sudo rm -rf /var/lib/bluetooth/*
+sudo systemctl start bluetooth
+</pre>
+
 Clear list of connected devices:
 <pre>
 bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
@@ -82,17 +89,11 @@ Prepare RPi for connection:
 bluetoothctl power on
 bluetoothctl discoverable on
 bluetoothctl pairable on
-# bluetoothctl agent NoInputNoOutput
-# bluetoothctl agent on
 </pre>
 
-Interactively connect to RPi:
+Pair a device to the RPi:
 <pre>
-bluetoothctl
-  # default-agent
-    > connect with your phone
-    > reply 'yes' to the different questions
-  # quit
+/bin/sh -c 'yes | /usr/bin/bt-agent -c NoInputNoOutput'
 </pre>
 
 Save your connection:
