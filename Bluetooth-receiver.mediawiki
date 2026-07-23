@@ -146,6 +146,14 @@ bluetoothctl player.pause
 bluetoothctl player.play
 </pre>
 
+Control the player with:
+<pre>
+playerctl -l
+playerctl status
+playerctl pause
+playerctl play
+</pre>
+
 Stop the Bluetooth streaming with:
 <pre>
 pkill ffmpeg
