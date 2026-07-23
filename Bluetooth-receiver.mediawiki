@@ -193,3 +193,26 @@ pkill ffmpeg
 Note that disconnecting the Bluetooth audio source device also terminates <code>ffmpeg</code>.
 
 = Source switching =
+
+Both <i>mopidy</i> and <i>ffmpeg</i> stream their audio to the same loopback sink.
+So in order to hear only one of them, one has to pause the other:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/control.bash -v pause
+$AUDIO_BASE_DIR/Bluetooth/control.bash -v play
+# or
+$AUDIO_BASE_DIR/Bluetooth/control.bash -v pause
+$AUDIO_BASE_DIR/Mopidy/control.bash -v play
+</pre>
+
+The control script:
+<pre>
+$AUDIO_BASE_DIR/Bluetooth/streamControl.bash -v
+</pre>
+
+runs an infinite loop which:
+* on the connection of a Bluetooth device
+** pauses <i>mopidy</i>
+** launches <i>ffmpeg</i>
+** sends a play command to the Bluetooth device
+* on the disconnection of the Bluetooth device
+** sends a play command to <i>mopidy</i>
