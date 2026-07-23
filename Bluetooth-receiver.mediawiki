@@ -123,7 +123,9 @@ If playing, pause <i>Mopidy</i>:
 $AUDIO_BASE_DIR/Mopidy/control.bash pause
 </pre>
 
-Send the audio to the same sink, e.g.:
+Connect a smartphone or any other Bluetooth audio source device to the RPi and start playing.
+
+On the RPi, send the audio to the same sink as <i>Mopidy</i>, e.g.:
 <pre>
 bluealsa-aplay -D dmix:Loopback,0,1
 </pre>
@@ -135,18 +137,18 @@ An alternative is to use <code>ffmpeg</code> for the resampling:
 ffmpeg -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
 </pre>
 
-Once this works, on can change it to:
+Once this works, one can change it to background mode:
 <pre>
 ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE 2>/dev/null &
 </pre>
 
-Pause/start the player with:
+Pause/start the BT audio source with:
 <pre>
 bluetoothctl player.pause
 bluetoothctl player.play
 </pre>
 
-Control the player with:
+Another way to control it is:
 <pre>
 playerctl -l
 playerctl status
@@ -159,4 +161,6 @@ Stop the Bluetooth streaming with:
 pkill ffmpeg
 </pre>
 
-Note that disconnecting the Bluetooth playing device also terminates <code>ffmpeg</code>.
+Note that disconnecting the Bluetooth audio source device also terminates <code>ffmpeg</code>.
+
+= Source switching =
