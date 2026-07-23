@@ -2,15 +2,15 @@ The BlueTooth (BT) protocol allows to change your Raspberry Pi (RPi) into an aud
 
 = Audio path =
 
-The audio path considered here is the one of a multiroom server which also acts as a player:
+The audio path considered here is the one of a multiroom streamer which also acts as a local player:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-bluetooth.png" />
 
 The [[install DSP|digital signal processing]] (DSP) is not mandatory:
 the [[install snapclient|snapclient]] can stream directly to the audio (amplifier) output.
 
 In the case of a simple multiroom audio receiver, the [[install mopidy|mopidy]] sound source
-and the [[install snapserver|snapserver]] audio streamer are absent,
-so the Bluetooth reciever has to be multiplexed to the [[install snapclient|snapclient]] output.
+and the [[install snapserver|snapserver]] audio streamer are absent.
+In this case, the Bluetooth reciever has to be multiplexed to the [[install snapclient|snapclient]] output.
 
 = Setup =
 
@@ -61,16 +61,33 @@ sudo apt install -y bluez-alsa-utils bluez-tools
 #sudo service bluealsa start
 </pre>
 
-As we are going to use the command directly, disable the <code>bluealsa-aplay</code> service :
-<pre>
-sudo service bluealsa-aplay stop
-sudo systemctl disable bluealsa-aplay
-</pre>
-
-The <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
-It serves a stream called <code>bluealsa</code>:
+From these, <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
+It generates an audio source called <code>bluealsa</code> as seen from the command:
 <pre>
 aplay -L | head -n 20
+</pre>
+
+As we only want to sink audio, the service configuration has to be changed:
+<pre>
+sudo nano /lib/systemd/system/bluealsa.service
+</pre>
+
+Change the command to:
+<pre>
+#ExecStart=/usr/bin/bluealsa -S -p a2dp-source -p a2dp-sink
+ExecStart=/usr/bin/bluealsa -p a2dp-sink
+</pre>
+
+Restart the service:
+<pre>
+sudo systemctl daemon-reload
+sudo service bluealsa restart
+</pre>
+
+As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service :
+<pre>
+sudo systemctl bluealsa-aplay disable
+sudo systemctl daemon-reload
 </pre>
 
 == BT connection ==
