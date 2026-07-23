@@ -111,7 +111,7 @@ List the processes linked to BT:
 busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 </pre>
 
-= First test =
+= First tests =
 
 Check the audio path:
 <pre>
@@ -140,7 +140,15 @@ Once this works, on can change it to:
 ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE 2>/dev/null &
 </pre>
 
-Stop the player with:
+Pause/start the player with:
+<pre>
+bluetoothctl player.pause
+bluetoothctl player.play
+</pre>
+
+Stop the Bluetooth streaming with:
 <pre>
 pkill ffmpeg
 </pre>
+
+Note that disconnecting the Bluetooth playing device also terminates <code>ffmpeg</code>.
