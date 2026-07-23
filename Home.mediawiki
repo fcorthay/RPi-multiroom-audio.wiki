@@ -73,7 +73,7 @@ The installation is done in the following steps:
 * the [[install snapserver|audio streamer]], typically on the server only
 * the [[install snapclient|multiroom audio receiver]] on the clients
 * the [[web radio streaming]], both on the server and on the clients
-* the [[BlueTooth receiver]]
+* the [[Bluetooth receiver]]
 * optionally, the [[install DSP|audio signal processing]] on the room amplifiers
 
 Finally some [[management]] could be needed before the deployment of the system to the different room amplifiers.
