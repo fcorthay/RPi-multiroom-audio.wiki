@@ -1,5 +1,17 @@
 The BlueTooth (BT) protocol allows to change your Raspberry Pi (RPi) into an audio receiver.
 
+= Audio path =
+
+The audio path considered here is the one of a multiroom server which also acts as a player:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-bluetooth.png" />
+
+The [[install DSP|digital signal processing]] (DSP) is not mandatory:
+the [[install snapclient|snapclient]] can stream directly to the audio (amplifier) output.
+
+In the case of a simple multiroom audio receiver, the [[install mopidy|mopidy]] sound source
+and the [[install snapserver|snapserver]] audio streamer are absent,
+so the Bluetooth reciever has to be multiplexed to the [[install snapclient|snapclient]] output.
+
 = Setup =
 
 == User ==
