@@ -114,6 +114,13 @@ locale
 </pre>
 The changes will come to effect after a new login.
 
+=== Git ===
+
+Install [https://git-scm.com/ Git]:
+<pre>
+sudo apt install -y git
+</pre>
+
 === Group ===
 
 If the <code>amp</code> user doesn't exist yet, create it:
