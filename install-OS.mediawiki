@@ -200,6 +200,7 @@ Play some sound:
 <pre>
 aplay -D plughw:$AMPLIFIER_SOUNDCARD /usr/share/sounds/alsa/Front_Center.wav
 speaker-test -t wav -c 2 -l 2 -D hw:$AMPLIFIER_SOUNDCARD
+speaker-test -c 2 -l 2 -D dmix:$AMPLIFIER_SOUNDCARD -F S${AUDIO_BIT_NB}_LE -f $AUDIO_RATE
 </pre>
 
 Find the volume control name:
