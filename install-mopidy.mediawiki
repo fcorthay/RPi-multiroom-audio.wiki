@@ -91,6 +91,11 @@ sudo sh -c "echo \"mopidy ALL=NOPASSWD: $IRIS_DIRECTORY/system.sh\" >> /etc/sudo
 sudo service mopidy restart
 </pre>
 
+Check the configuration:
+<pre>
+mopidy config
+</pre>
+
 Start a web browser and go to <code>http://audioAmp.local:6680/iris/</code> (adapt the hostname).
 
 = Music file library =
