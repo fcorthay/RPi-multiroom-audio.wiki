@@ -86,7 +86,7 @@ sudo service bluealsa restart
 
 As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service :
 <pre>
-sudo systemctl bluealsa-aplay disable
+sudo systemctl disable bluealsa-aplay
 sudo systemctl daemon-reload
 </pre>
 
