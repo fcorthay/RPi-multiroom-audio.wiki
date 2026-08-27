@@ -73,7 +73,7 @@ The installation is done in the following steps:
 * the [[install snapserver|audio streamer]], typically on the server only
 * the [[install snapclient|multiroom audio receiver]] on the clients
 * the [[web radio streaming]], both on the server and on the clients
-* the [https://www.hackster.io/masonrf/rpi-zero-2-w-audio-gadget-448a6a USB gadget]
+* the [[install USB gadget|USB gadget]]
 * the [[Bluetooth receiver]]
 * optionally, the [[install DSP|audio signal processing]] on the room amplifiers
 
