@@ -45,3 +45,31 @@ arecord -l | grep ^card
 </pre>
 
 There should be a card named <code>UAC2Gadget</code>.
+
+= Stream from USB to amplifier =
+
+Test the audio loop (adapt the playback device):
+<pre>
+alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -f S32_LE -r 48000 -t 30000 -c 2
+</pre>
+
+Once this works, edit a service definition:
+<pre>
+sudo nano /lib/systemd/system/dac-usb.service
+</pre>
+and write (adapt the playback device):
+<pre>
+[Unit]
+Description=USB Gadget Audio Loopback Service
+After=sound.target
+Requires=sound.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/alsaloop -C hw:UAC2Gadget -P dmix:Loopback,0,0 -f S32_LE -r 48000 -t 30000 -c 2
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
+</pre>
