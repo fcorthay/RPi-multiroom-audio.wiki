@@ -1,0 +1,47 @@
+The USB gadget allows to present the RPi as an audio DAC.
+
+= Setup =
+
+Add the USB On-The-Go (OTG) functionality:
+<pre>
+sudo nano /boot/firmware/config.txt
+</pre>
+and add:
+<pre>
+# Enable DWC2 USB OTG driver
+dtoverlay=dwc2
+</pre>
+
+Load the audio modules at boot:
+<pre>
+sudo nano /etc/modules-load.d/g_audio.conf
+</pre>
+and add:
+<pre>
+# Enable USB gadget audio
+dwc2
+g_audio
+</pre>
+
+Specify the audio parameters:
+<pre>
+sudo nano /etc/modprobe.d/g_audio.conf
+</pre>
+and add:
+<pre>
+# c_ssize sets the capture rate format offered to the USB host 4 = S32_LE
+# c_chmask sets the number of capture channels format is 2^(number of channels) - 1
+#   therefore, 3 = 2 channels, 63 = 6 channels and 255 = 8 channels
+# p_chmask sets the number of playback channels offered to the RPi
+#   this is set to 0 as as the gadget is typically only used as a capture device
+options g_audio c_srate=48000 c_ssize=4 c_chmask=3 p_chmask=0
+</pre>
+
+Reboot.
+
+Check if the audio device has been loaded:
+<pre>
+arecord -l | grep ^card
+</pre>
+
+There should be a card named <code>UAC2Gadget</code>.
