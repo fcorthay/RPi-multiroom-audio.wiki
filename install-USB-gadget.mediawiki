@@ -66,7 +66,7 @@ Requires=sound.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/alsaloop -C hw:UAC2Gadget -P dmix:Loopback,0,0 -f S32_LE -r 48000 -t 30000 -c 2
+ExecStart=/usr/bin/alsaloop -C hw:UAC2Gadget -P dmix:Loopback,0,1 -f S32_LE -r 48000 -t 30000 -c 2
 Restart=always
 RestartSec=2
 
