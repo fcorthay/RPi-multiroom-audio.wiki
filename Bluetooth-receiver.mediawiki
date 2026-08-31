@@ -156,45 +156,14 @@ Connect a smartphone or any other Bluetooth audio source device to the RPi and s
 
 On the RPi, send the audio to the same sink as <i>Mopidy</i>, e.g.:
 <pre>
-bluealsa-aplay -D dmix:Loopback,0,1
+bluealsa-aplay -D plug:dmix:Loopback,0,1 --pcm-buffer-time=5000000
 </pre>
 
-To me, <code>bluealsa-aplay</code> complains as it doesn't have the same sampling rate nor the proper samples coding.
-
-An alternative is to use <code>ffmpeg</code> for the resampling:
-<pre>
-ffmpeg -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE
-</pre>
-
-Once this works, one can change it to background mode:
-<pre>
-ffmpeg -nostdin -hide_banner -nostats -loglevel quiet -f alsa -i bluealsa -ar $AUDIO_RATE -c:a pcm_s${AUDIO_BIT_NB}le -f alsa dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE 2>/dev/null &
-</pre>
-
-Pause/start the BT audio source with:
-<pre>
-bluetoothctl player.pause
-bluetoothctl player.play
-</pre>
-
-Another way to control it is:
-<pre>
-playerctl -l
-playerctl status
-playerctl pause
-playerctl play
-</pre>
-
-Stop the Bluetooth streaming with:
-<pre>
-pkill ffmpeg
-</pre>
-
-Note that disconnecting the Bluetooth audio source device also terminates <code>ffmpeg</code>.
+Adjust the buffer time (given in microseconds) to have flawless music playing.
 
 = Source switching =
 
-Both <i>mopidy</i> and <i>ffmpeg</i> stream their audio to the same loopback sink.
+Both <i>mopidy</i> and <i>bluealsa-aplay</i> stream their audio to the same sink.
 So in order to hear only one of them, one has to pause the other:
 <pre>
 $AUDIO_BASE_DIR/Mopidy/control.bash -v pause
@@ -212,7 +181,21 @@ $AUDIO_BASE_DIR/Bluetooth/streamControl.bash -v
 runs an infinite loop which:
 * on the connection of a Bluetooth device
 ** pauses <i>mopidy</i>
-** launches <i>ffmpeg</i>
 ** sends a play command to the Bluetooth device
 * on the disconnection of the Bluetooth device
 ** sends a play command to <i>mopidy</i>
+
+= Service =
+
+In order to have automatic BT streaming when a device is connected, a service is used.
+Edit the service definition file to adjust the parameters:
+<pre>
+nano $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service
+</pre>
+
+Then setup the service:
+<pre>
+sudo cp $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service /lib/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now dac-bluetooth.service
+</pre>
