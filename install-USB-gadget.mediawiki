@@ -50,7 +50,7 @@ There should be a card named <code>UAC2Gadget</code>.
 
 Connect a computer to the RPi's USB port and test the audio loop (adapt the playback device):
 <pre>
-alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -f S32_LE -r 48000 -t 30000 -c 2
+alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 
 Once this works, edit a service definition:
