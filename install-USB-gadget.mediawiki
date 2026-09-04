@@ -2,6 +2,18 @@ The USB gadget allows to present the RPi as an audio DAC.
 
 = Setup =
 
+The audio path considered here is the one of a multiroom streamer which also acts as a local player:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-USB.png" />
+
+The [[install DSP|digital signal processing]] (DSP) is not mandatory:
+the [[install snapclient|snapclient]] can stream directly to the audio (amplifier) output.
+
+In the case of a simple multiroom audio receiver, the [[install mopidy|mopidy]] sound source
+and the [[install snapserver|snapserver]] audio streamer are absent.
+In this case, the USB reciever has to be multiplexed to the [[install snapclient|snapclient]] output.
+
+= Setup =
+
 Add the USB On-The-Go (OTG) functionality:
 <pre>
 sudo nano /boot/firmware/config.txt
@@ -52,14 +64,14 @@ There should be a card named <code>UAC2Gadget</code>.
 
 Connect a computer to the RPi's USB port and test the audio loop (adapt the playback device):
 <pre>
-alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -c 2 -f S32_LE -r 48000 -t 30000
+alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 
 == Define a service ==
 
 Once this works, edit a service definition (adapt the playback device):
 <pre>
-echo "dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE"
+echo "dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 sudo nano /lib/systemd/system/dac-usb.service
 </pre>
 and write (adapt the playback device):
@@ -71,7 +83,7 @@ Requires=sound.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/alsaloop -C hw:UAC2Gadget -P dmix:Loopback,0,0 -c 2 -f S32_LE -r 48000 -t 30000
+ExecStart=/usr/bin/alsaloop -C hw:UAC2Gadget -P dmix:Loopback,0,1 -c 2 -f S32_LE -r 48000 -t 30000
 Restart=always
 RestartSec=2
 
