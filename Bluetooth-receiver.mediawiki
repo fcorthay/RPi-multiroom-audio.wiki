@@ -159,6 +159,13 @@ On the RPi, send the audio to the same sink as <i>Mopidy</i>, e.g.:
 bluealsa-aplay -D plug:dmix:Loopback,0,1 --pcm-buffer-time=5000000
 </pre>
 
+I had a RPi that rejected the device <code>plug:dmix:Loopback,0,1</code>.
+The workaround has been:
+<pre>
+ALSA_CONFIG_PATH=<(cat /usr/share/alsa/alsa.conf; echo 'pcm.plugdmix01 { type plug slave.pcm "dmix:Loopback,0,1" }') \
+bluealsa-aplay -D plugdmix01 --pcm-buffer-time=5000000
+</pre>
+
 Adjust the buffer time (given in microseconds) to have flawless music playing.
 
 = Source switching =
