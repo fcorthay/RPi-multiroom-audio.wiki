@@ -163,7 +163,7 @@ Look for the [https://github.com/HEnquist/camilladsp/releases current version] o
 <pre>
 uname -m
 
-VERSION='v3.0.1'
+VERSION='v4.1.3'
 BINARY='camilladsp-linux-aarch64.tar.gz'
 mkdir -p ~/Downloads
 rm -f ~/Downloads/camilla*
@@ -204,7 +204,7 @@ pkill alsaloop
 AMPLIFIER_RATE=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^RATE | sed 's/.*:\s*//'`
 echo
 echo "sampling rate : $AMPLIFIER_RATE"
-AMPLIFIER_FORMAT=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^FORMAT | sed 's/.*:\s*//' | tr -d '_'`
+AMPLIFIER_FORMAT=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^FORMAT | sed 's/.*:\s*//'`
 echo "samples format: $AMPLIFIER_FORMAT"
 alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
@@ -233,7 +233,7 @@ devices:
     type: Alsa
     channels: 2
     device: "hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE"
-    format: S${AUDIO_BIT_NB}LE
+    format: $AMPLIFIER_FORMAT
   playback:
     type: Alsa
     channels: 2
