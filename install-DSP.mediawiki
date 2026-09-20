@@ -136,7 +136,7 @@ sudo service snapclient restart
 alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
 
-In the preceeding command, <code>C</code> stands for ''capture'' and <code>P</code> stands for ''playback''.
+In the preceeding command, <code>C</code> defines the ''capture'' and <code>P</code> the ''playback'' devices.
 
 = Digital Signal Processing =
 
@@ -145,7 +145,7 @@ In the preceeding command, <code>C</code> stands for ''capture'' and <code>P</co
 The <code>CamillaDSP</code> configuration files are in [https://yaml.org/ YAML] format.
 In order for the local scripts to read them, install [https://github.com/mikefarah/yq yq]:
 <pre>
-sudo apt install yq
+sudo apt install -y yq
 </pre>
 
 In order to install the DSP system, one might want to grant <code>sudo</code> privileges to the user <code>sudo</code>.
