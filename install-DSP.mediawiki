@@ -212,12 +212,12 @@ alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P 
 Edit a stereo to mono configuration file.
 <pre>
 mkdir -p $CAMILLA_CONFIGURATIONS_DIR
-CAMILLA_CONFIGURATION_FILE="$CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml"
+CAMILLA_CONFIG_FILE="$CAMILLA_CONFIGURATIONS_DIR/stereo2mono.yaml"
 </pre>
 
 Define the devices:
 <pre>
-cat << EOF > $CAMILLA_CONFIGURATION_FILE
+cat << EOF > $CAMILLA_CONFIG_FILE
 ---
 devices:
   samplerate: $AMPLIFIER_RATE
@@ -245,7 +245,7 @@ EOF
 
 Define the signal processing elements:
 <pre>
-cat << EOF >> $CAMILLA_CONFIGURATION_FILE
+cat << EOF >> $CAMILLA_CONFIG_FILE
 mixers:
   stereoToMono:
     channels:
@@ -274,7 +274,7 @@ EOF
 
 Define the signal processing path:
 <pre>
-cat << EOF >> $CAMILLA_CONFIGURATION_FILE
+cat << EOF >> $CAMILLA_CONFIG_FILE
 pipeline:
   - type: Mixer
     name: stereoToMono
@@ -283,7 +283,7 @@ EOF
 
 Check the validity of the configuration file:
 <pre>
-/opt/camilladsp -c $CAMILLA_CONFIGURATION_FILE
+/opt/camilladsp -c $CAMILLA_CONFIG_FILE
 </pre>
 
 Check which service is driving the soundcard:
@@ -294,7 +294,7 @@ $AUDIO_BASE_DIR/Management/showInstallation.bash
 Free the path for <i>CamillaDSP</i> and test it:
 <pre>
 sudo pkill alsaloop
-/opt/camilladsp $CAMILLA_CONFIGURATION_FILE &
+/opt/camilladsp $CAMILLA_CONFIG_FILE &
 </pre>
 
 With this, one should hear the mono sound on the right-side loudspeaker and only with a faint volume on the left.
@@ -339,7 +339,7 @@ ls -l $CAMILLA_CONFIGURATIONS_DIR
 Link the configuration to the passthrough:
 <pre>
 source $AUDIO_BASE_DIR/configuration.bash
-ln -fs $CAMILLA_CONFIGURATION_FILE $CAMILLA_CONFIGURATION_DIR/camillaconfig.yaml
+ln -fs $CAMILLA_CONFIG_FILE $CAMILLA_CONFIGURATION_FILE
 </pre>
 
 The provided service file has to be adapted to the present configuration:
@@ -363,7 +363,6 @@ sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
 
 Test the service:
 <pre>
-mkdir -p $CAMILLA_BACKEND_DIR
 sudo pkill camilladsp
 sudo systemctl daemon-reload
 sudo service camilladsp start
@@ -390,7 +389,7 @@ The <i>CamillaDSP</i> configuration directories are specified in <code>$AUDIO_BA
 
 Look for the [https://github.com/HEnquist/camillagui-backend/releases current version] of the binary and adapt :
 <pre>
-VERSION='v3.0.3'
+VERSION='v4.1.0'
 BINARY='camillagui.zip'
 mkdir -p ~/Downloads
 mkdir -p $CAMILLA_BACKEND_DIR
