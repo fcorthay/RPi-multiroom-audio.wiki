@@ -71,6 +71,7 @@ Further information is provided in [https://docs.mopidy.com/ the docs].
 
 Install [https://mopidy.com/ext/iris/ Iris] user interface:
 <pre>
+sudo apt install python3-standard-imghdr
 sudo apt install -y mopidy-local
 #sudo apt install -y mopidy-mpris # is not Mopidy-Iris
 </pre>
