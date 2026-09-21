@@ -55,6 +55,13 @@ sudo systemctl restart bluetooth
 
 == ALSA backend ==
 
+On a desktop system, [https://pipewire.org/ pipewire] redirects Bluetooth audio to the speakers.
+If one want to go through ALSA, one has to disable it:
+<pre>
+systemctl --user disable --now pipewire.service pipewire-pulse.service wireplumber.service
+systemctl --user mask pipewire.service pipewire-pulse.service wireplumber.service
+</pre>
+
 Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 <pre>
 sudo apt install -y bluez-alsa-utils bluez-tools
