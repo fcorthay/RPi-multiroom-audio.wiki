@@ -483,6 +483,13 @@ Once the backend GUI web page works, enable the service:
 sudo systemctl enable camillagui
 </pre>
 
+I had the problem that <code>camiullagui</code> had started before <code>camiulladsp</code> was fully ready.
+To cope for this, I have added in the service description file
+* within <code>[Unit]</code>:
+** <code>Requires=camilladsp.service</code>
+* within <code>[Service]</code>:
+** <code>ExecStartPre=/bin/sleep 2</code>
+
 = Changing the configuration =
 
 == GUI ==
