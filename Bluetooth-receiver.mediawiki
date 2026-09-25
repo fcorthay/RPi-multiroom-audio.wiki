@@ -151,6 +151,9 @@ busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 
 == Audio path ==
 
+<b>Beware</b>: the RPi uses the same radio chip for Ethernet and Bluetooth.
+If your BT audio stutters, do consider to connect your RPi to a wired Ethernet connection.
+
 Check the audio path:
 <pre>
 $AUDIO_BASE_DIR/Management/showInstallation.bash
