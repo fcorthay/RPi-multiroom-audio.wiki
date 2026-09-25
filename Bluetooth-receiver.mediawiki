@@ -149,10 +149,15 @@ busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 
 = First tests =
 
+== Audio path ==
+
 Check the audio path:
 <pre>
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
+
+The BT audio source <code>bluealsa</code> samples 16&nbsp;bit audio at a 44.1&nbsp;lHz sampling rate.
+This has to be encoded and resampled to the sample bit number and the sampling rate of the audio chain.
 
 If playing, pause <i>Mopidy</i>:
 <pre>
