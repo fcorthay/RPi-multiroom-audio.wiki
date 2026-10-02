@@ -1,0 +1,7 @@
+= Linux Airplay output =
+
+Linux machines can stream audio to an RPi once it works as an [https://www.apple.com/airplay/ AirPlay] sink.
+The desktop Linux flavours use [https://en.wikipedia.org/wiki/PulseAudio PulseAudio]
+or [https://en.wikipedia.org/wiki/PipeWire PipeWire].
+
+== PipeWire ==
