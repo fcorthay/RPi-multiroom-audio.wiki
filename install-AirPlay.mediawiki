@@ -5,3 +5,41 @@ The desktop Linux flavours use [https://en.wikipedia.org/wiki/PulseAudio PulseAu
 or [https://en.wikipedia.org/wiki/PipeWire PipeWire].
 
 == PipeWire ==
+
+Check if you are using <code><PipeWire</code>:
+<pre>
+systemctl --user status pipewire-pulse | cat
+</pre>
+
+Create the AirPlay discovery configuration:
+<pre>
+mkdir -p ~/.config/pipewire/pipewire.conf.d/
+nano ~/.config/pipewire/pipewire.conf.d/raop-discover.conf
+</pre>
+and insert:
+<pre>
+context.modules = [
+    {
+        name = libpipewire-module-raop-discover
+        args = {}
+    }
+]
+</pre>
+
+Create the PipeWire-Pulse discovery configuration:
+<pre>
+mkdir -p ~/.config/pipewire/pipewire-pulse.conf.d/
+nano ~/.config/pipewire/pipewire-pulse.conf.d/pulse-network.conf
+</pre>
+and insert:
+<pre>
+pulse.modules = [
+    { name = libpipewire-module-protocol-native }
+    { name = libpipewire-module-zeroconf-discover }
+]
+</pre>
+
+Restart <code><PipeWire/code>:
+<pre>
+systemctl --user restart pipewire-pulse
+</pre>
