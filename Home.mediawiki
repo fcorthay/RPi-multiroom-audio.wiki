@@ -72,10 +72,13 @@ The installation is done in the following steps:
 * the [[install mopidy|sound source]], on the server but also locally on the clients
 * the [[install snapserver|audio streamer]], typically on the server only
 * the [[install snapclient|multiroom audio receiver]] on the clients
+
+Optionally, one can add:
 * the [[web radio streaming]], both on the server and on the clients
 * the [[install USB gadget|USB gadget]]
 * the [[Bluetooth receiver]]
-* optionally, the [[install DSP|audio signal processing]] on the room amplifiers
+* the [[install AirPlay|AirPlay receiver]]
+* the [[install DSP|audio signal processing]] on the room amplifiers
 
 Finally some [[management]] could be needed before the deployment of the system to the different room amplifiers.
 
