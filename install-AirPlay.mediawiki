@@ -1,3 +1,26 @@
+= Shairport Sync =
+
+Update the system:
+<pre>
+sudo apt update && sudo apt upgrade -y
+</pre>
+
+Install [https://github.com/mikebrady/shairport-sync Shairport Sync]:
+<pre>
+sudo apt install -y shairport-sync avahi-daemon
+</pre>
+
+Configure it:
+<pre>
+sudo nano /etc/shairport-sync.conf
+sudo systemctl restart shairport-sync
+sudo nano /etc/asound.conf
+
+</pre>
+
+
+
+
 = Linux Airplay output =
 
 Linux machines can stream audio to an RPi once it works as an [https://www.apple.com/airplay/ AirPlay] sink.
