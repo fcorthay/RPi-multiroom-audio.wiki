@@ -507,7 +507,7 @@ The configuration can also be updated by modifying the configuration file and re
 <pre>
 CONFIGURATION=passthrough
 ln -fs  $CAMILLA_CONFIGURATIONS_DIR/$CONFIGURATION.yaml $CAMILLA_CONFIGURATION_FILE
-ll $CAMILLA_CONFIGURATION_DIR 
+ll $CAMILLA_CONFIGURATION_DIR
 sudo service camilladsp restart
 </pre>
 
