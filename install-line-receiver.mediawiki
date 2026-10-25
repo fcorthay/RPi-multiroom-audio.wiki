@@ -3,16 +3,29 @@ The following text shows the example for a setup with a [https://www.hifiberry.c
 
 = Test =
 
-Test the streaming from the ADC directly to the DAC (and further to the amplifier)
-if not using the [[install snapclient#user-content-Installation|ALSA loopback]]:
+If not using the [[install snapclient#user-content-Installation|ALSA loopback]],
+test the streaming from the ADC directly to the DAC (and further to the amplifier):
 <pre>
 alsaloop -C hw:sndrpihifiberry -P dmix:sndihifiberry -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 
-If using the [[install snapclient#user-content-Installation|ALSA loopback]],
-send the audio to the same sink as the other audio inputs:
+Using the [[install snapclient#user-content-Installation|ALSA loopback]]
+is done for the following possible reasons:
+* the RPi is used as a multiroom (or more than 2 speakers) audio source
+* the RPi is used as a multiroom (or more than 2 speakers) audio player
+* the RPi is used as a standalone device
+
+Check for the audio streaming architecture:
 <pre>
 $AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
 
+Send the audio towards [[install-snapserver#user-content-Installation-2|snapserver]]:
+<pre>
 alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -c 2 -f S32_LE -r 48000 -t 30000
+</pre>
+
+Send the audio towards [[install-DSP#user-content-Audio_path|camillaDSP]]:
+<pre>
+alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
