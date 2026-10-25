@@ -1,2 +1,18 @@
 If the RPi has an ADC hat or another analog audio input, it is of interest to stream the line input to the amplifier output.
 The following text shows the example for a setup with a [https://www.hifiberry.com/docs/data-sheets/datasheet-dac-adc/| Hifiberry DAC and ADC] board.
+
+= Test =
+
+Test the streaming from the ADC directly to the DAC (and further to the amplifier)
+if not using the [[install snapclient#user-content-Installation|ALSA loopback]]:
+<pre>
+alsaloop -C hw:sndrpihifiberry -P dmix:sndihifiberry -c 2 -f S32_LE -r 48000 -t 30000
+</pre>
+
+If using the [[install snapclient#user-content-Installation|ALSA loopback]],
+send the audio to the same sink as the other audio inputs:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+
+alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -c 2 -f S32_LE -r 48000 -t 30000
+</pre>
