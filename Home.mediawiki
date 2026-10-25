@@ -77,7 +77,7 @@ Optionally, one can add:
 * the [[web radio streaming]], both on the server and on the clients
 * the [[install line receiver| line receiver]] 
 * the [[install USB gadget|USB gadget]]
-* the [[install Bluetooth receiver]]
+* the [[install Bluetooth receiver|Bluetooth receiver]]
 * the [[install AirPlay|AirPlay receiver]]
 * the [[install DSP|audio signal processing]] on the room amplifiers
 
