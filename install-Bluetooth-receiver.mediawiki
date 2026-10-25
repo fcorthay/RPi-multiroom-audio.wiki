@@ -1,0 +1,223 @@
+The BlueTooth (BT) protocol allows to change your Raspberry Pi (RPi) into an audio receiver.
+
+= Audio path =
+
+The audio path considered here is the one of a multiroom streamer which also acts as a local player:
+<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-bluetooth.png" />
+
+The [[install DSP|digital signal processing]] (DSP) is not mandatory:
+the [[install snapclient|snapclient]] can stream directly to the audio (amplifier) output.
+
+In the case of a simple multiroom audio receiver, the [[install mopidy|mopidy]] sound source
+and the [[install snapserver|snapserver]] audio streamer are absent.
+In this case, the Bluetooth reciever has to be multiplexed to the [[install snapclient|snapclient]] output.
+
+= Setup =
+
+== User ==
+
+Give the user access to BT:
+<pre>
+USER='amp'
+sudo usermod -a -G bluetooth $USER
+cat /etc/group | grep ^bluetooth
+</pre>
+
+== Bluetooth ==
+
+First of all, one has to unblock the service:
+<pre>
+rfkill list
+sudo rfkill unblock bluetooth
+rfkill list
+</pre>
+
+In order to serve as a BT audio receiver, edit the BT configuration:
+<pre>
+sudo nano /etc/bluetooth/main.conf
+</pre>
+
+and change:
+* <code>Class = 0x404</code>
+* <code>DiscoverableTimeout = 0</code>
+* <code>PairableTimeout = 0</code>
+* <code>AlwaysPairable = true</code>
+
+One can also set the device's name in the same configuration file:
+<pre>
+Name = BluePi
+</pre>
+
+Restart the service:
+<pre>
+sudo systemctl restart bluetooth
+</pre>
+
+== ALSA backend ==
+
+On a desktop system, [https://pipewire.org/ pipewire] redirects Bluetooth audio to the speakers.
+If one want to go through ALSA, one has to disable it:
+<pre>
+systemctl --user disable --now pipewire.service pipewire-pulse.service wireplumber.service
+systemctl --user mask pipewire.service pipewire-pulse.service wireplumber.service
+</pre>
+
+Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
+<pre>
+sudo apt install -y bluez-alsa-utils bluez-tools
+#sudo service bluealsa start
+</pre>
+
+From these, <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
+It generates an audio source called <code>bluealsa</code> as seen from the command:
+<pre>
+aplay -L | head -n 20
+</pre>
+
+As we only want to sink audio, the service configuration has to be changed:
+<pre>
+sudo nano /lib/systemd/system/bluealsa.service
+</pre>
+
+Change the command to:
+<pre>
+#ExecStart=/usr/bin/bluealsa -S -p a2dp-source -p a2dp-sink
+ExecStart=/usr/bin/bluealsa -p a2dp-sink
+</pre>
+
+Restart the service:
+<pre>
+sudo systemctl daemon-reload
+sudo service bluealsa restart
+</pre>
+
+As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service :
+<pre>
+sudo systemctl disable bluealsa-aplay
+sudo systemctl daemon-reload
+</pre>
+
+== BT connection ==
+
+Clear BT history:
+<pre>
+sudo systemctl stop bluetooth
+sudo rm -rf /var/lib/bluetooth/*
+sudo systemctl start bluetooth
+</pre>
+
+Clear list of connected devices:
+<pre>
+bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
+</pre>
+
+Prepare RPi for connection:
+<pre>
+bluetoothctl power on
+bluetoothctl discoverable on
+bluetoothctl pairable on
+</pre>
+
+Pair a device to the RPi:
+<pre>
+/bin/sh -c 'yes | /usr/bin/bt-agent -c NoInputNoOutput'
+</pre>
+
+Save your connection:
+<pre>
+PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
+echo "saving connection from $PLAYER"
+bluetoothctl trust $PLAYER
+</pre>
+
+Check the status:
+<pre>
+bluetoothctl show
+</pre>
+
+== BT connected devices ==
+
+Check for BT connected devices:
+<pre>
+bluetoothctl player.list
+</pre>
+
+List the processes linked to BT:
+<pre>
+busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
+</pre>
+
+= First tests =
+
+== Audio path ==
+
+<b>Beware</b>: the RPi uses the same radio chip for Ethernet and Bluetooth.
+If your BT audio stutters, do consider to connect your RPi to a wired Ethernet connection.
+
+Check the audio path:
+<pre>
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
+The BT audio source <code>bluealsa</code> samples 16&nbsp;bit audio at a 44.1&nbsp;lHz sampling rate.
+This has to be encoded and resampled to the sample bit number and the sampling rate of the audio chain.
+
+If playing, pause <i>Mopidy</i>:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/control.bash pause
+</pre>
+
+Connect a smartphone or any other Bluetooth audio source device to the RPi and start playing.
+
+On the RPi, send the audio to the same sink as <i>Mopidy</i>, e.g.:
+<pre>
+bluealsa-aplay -D plug:dmix:Loopback,0,1 --pcm-buffer-time=5000000
+</pre>
+
+I had a RPi that rejected the device <code>plug:dmix:Loopback,0,1</code>.
+The workaround has been:
+<pre>
+ALSA_CONFIG_PATH=<(cat /usr/share/alsa/alsa.conf; echo 'pcm.plugdmix01 { type plug slave.pcm "dmix:Loopback,0,1" }') \
+bluealsa-aplay -D plugdmix01 --pcm-buffer-time=5000000
+</pre>
+
+Adjust the buffer time (given in microseconds) to have flawless music playing.
+
+= Source switching =
+
+Both <i>mopidy</i> and <i>bluealsa-aplay</i> stream their audio to the same sink.
+So in order to hear only one of them, one has to pause the other:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/control.bash -v pause
+$AUDIO_BASE_DIR/Bluetooth/control.bash -v play
+# or
+$AUDIO_BASE_DIR/Bluetooth/control.bash -v pause
+$AUDIO_BASE_DIR/Mopidy/control.bash -v play
+</pre>
+
+The control script:
+<pre>
+$AUDIO_BASE_DIR/Bluetooth/streamControl.bash -v
+</pre>
+
+runs an infinite loop which:
+* on the connection of a Bluetooth device
+** pauses <i>mopidy</i>
+** sends a play command to the Bluetooth device
+* on the disconnection of the Bluetooth device
+** sends a play command to <i>mopidy</i>
+
+= Service =
+
+In order to have automatic BT streaming when a device is connected, a service is used.
+Edit the service definition file to adjust the parameters:
+<pre>
+nano $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service
+</pre>
+
+Then setup the service:
+<pre>
+sudo cp $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service /lib/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now dac-bluetooth.service
+</pre>
