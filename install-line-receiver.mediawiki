@@ -1,0 +1,2 @@
+If the RPi has an ADC hat or another analog audio input, it is of interest to stream the line input to the amplifier output.
+The following text shows the example for a setup with a [https://www.hifiberry.com/docs/data-sheets/datasheet-dac-adc/| Hifiberry DAC and ADC] board.
