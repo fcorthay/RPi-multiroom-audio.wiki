@@ -83,7 +83,7 @@ Connect the entries of the backplate:
 
 Time for a first test.
 
-fix the lateral plates onto the bottom plate:
+Fix the lateral plates onto the bottom plate:
 <div align="center">
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Amplifiers/RoomAmplifier/roomamp-enclosure.jpg" />
 </div>
@@ -102,7 +102,7 @@ each having a [https://www.hifiberry.com/shop/boards/amp100/ HiFiBerry Amp100] 2
 
 == Construction ==
 
-As the basic amplifier, one [https://github.com/fcorthay/RPi-multiroom-audio/blob/main/Amplifiers/HiFiBerry100/amp100.svg mono amplifier] fits into the surface of an A5 sheet.
+As the basic amplifier, one [https://github.com/fcorthay/RPi-multiroom-audio/blob/main/Amplifiers/HiFiBerry100/amp100.svg mono amplifier] fits onto the surface of an A5 sheet.
 
 The 2&nbsp;[https://github.com/fcorthay/RPi-multiroom-audio/tree/main/Amplifiers/HiFiBerry100 amplifiers]
 are made out of a 28&nbsp;V power supply, a RPi 4, and a HiFiBerry amp100 stereo amplifier.
@@ -126,7 +126,7 @@ Similarly, the other one processes the right audio channel.
 
 I use the Amp100 boxes to drive a pair of [https://docs.linn.co.uk/wiki/index.php/Manuals_-_Katan_loudspeaker Linn Katan] loudspeakers.
 They can easily be configured in active mode.
-They will have the [[2 ways crossover]] splitting at 3.5&nbsp;kHz.
+They will have the [[2 ways crossover|2&nbsp;ways crossover]] splitting at 3.5&nbsp;kHz.
 
 === Devices ===
 
