@@ -3,6 +3,15 @@ The following text shows the example for a setup with a [https://www.hifiberry.c
 
 = Test =
 
+Check for the audio streaming architecture:
+<pre>
+echo "channel nb     : $AUDIO_CHANNEL_NB"
+echo "samples bit nb : $AUDIO_BIT_NB"
+echo "sampling rate  : $AUDIO_RATE"
+echo
+$AUDIO_BASE_DIR/Management/showInstallation.bash
+</pre>
+
 == Streaming directly to the DAC ==
 
 If not using the [[install snapclient#user-content-Installation|ALSA loopback]],
@@ -11,6 +20,19 @@ test the streaming from the ADC directly to the DAC (and further to the amplifie
 alsaloop -C hw:sndrpihifiberry -P dmix:sndihifiberry -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 
+The capture input is a card found in the list of the devices:
+<pre>
+arecord -l | grep ^card
+</pre>
+
+The playback output is a card found in the list of the devices:
+<pre>
+aplay -l | grep ^card
+</pre>
+
+In the case of a [https://www.hifiberry.com/docs/data-sheets/datasheet-dac-adc/| Hifiberry DAC and ADC] board,
+both are the same <code>sndrpihifiberry</code>.
+
 == Streaming to ALSA loopback ==
 
 Using the [[install snapclient#user-content-Installation|ALSA loopback]]
@@ -18,11 +40,6 @@ is done for the following possible reasons:
 * the RPi is used as a multiroom (or more than 2 speakers) audio source
 * the RPi is used as a multiroom (or more than 2 speakers) audio player
 * the RPi is used as a standalone device
-
-Check for the audio streaming architecture:
-<pre>
-$AUDIO_BASE_DIR/Management/showInstallation.bash
-</pre>
 
 === Streaming to the multiroom output ===
 
@@ -51,3 +68,23 @@ alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -c 2 -f S32_LE -r 48000 -t 3
 The audio is mixed with the <code>snapclient</code> audio and sent to <code>camillaDSP</code>.
 Any client listening to the <code>snapserver</code> won't receive that audio.
 When playing the line-in audio, one should mute <code>snapclient</code>.
+
+= System service =
+
+Based on the previous test, edit <code>$AUDIO_BASE_DIR/Services/dac-line_in.service</code>
+and modify the <code>Description</code> and <code>ExecStart</code> lines to suit your needs.
+
+Copy the service file to the system
+<pre>
+sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /lib/systemd/system/
+</pre>
+
+Test the service:
+<pre>
+sudo service dac-line_in start
+</pre>
+
+If it works properly, enable it:
+<pre>
+sudo systemctl enable dac-line_in
+</pre>
