@@ -12,7 +12,7 @@ sudo chmod 664 /etc/default/snapclient
 Configure the client:
 <pre>
 source ~/.bash_aliases
-SNAPCLIENT_OPTIONS="--host localhost --soundcard $AMPLIFIER_SOUNDCARD --sampleformat $AUDIO_RATE:$AUDIO_BIT_NB:*"
+SNAPCLIENT_OPTIONS="--host localhost --soundcard dmix:$AMPLIFIER_SOUNDCARD --sampleformat $AUDIO_RATE:$AUDIO_BIT_NB:*"
 ORIGINAL='SNAPCLIENT_OPTS=""'
 REPLACEMENT="# $ORIGINAL\nSNAPCLIENT_OPTS=\"$SNAPCLIENT_OPTIONS\""
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/default/snapclient
