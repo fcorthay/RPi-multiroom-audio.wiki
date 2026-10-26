@@ -3,11 +3,15 @@ The following text shows the example for a setup with a [https://www.hifiberry.c
 
 = Test =
 
+== Streaming directly to the DAC ==
+
 If not using the [[install snapclient#user-content-Installation|ALSA loopback]],
 test the streaming from the ADC directly to the DAC (and further to the amplifier):
 <pre>
 alsaloop -C hw:sndrpihifiberry -P dmix:sndihifiberry -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
+
+== Streaming to ALSA loopback ==
 
 Using the [[install snapclient#user-content-Installation|ALSA loopback]]
 is done for the following possible reasons:
@@ -20,12 +24,30 @@ Check for the audio streaming architecture:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
+=== Streaming to the multiroom output ===
+
 Send the audio towards [[install-snapserver#user-content-Installation-2|snapserver]]:
 <pre>
 alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
+This corresponds to the following path:
+<p align="center">
+  [[https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-line_in_1.png | height=300px]]
+</p>
+The line-in audio is mixed with the <code>mopidy</code> audio and sent via <code>snapserver</code> to any client
+listening to that source.
+Yet, when the RPi listens to another <code>snapserver</code> than itself, the line-in audio won't be heard.
+When playing the line-in audio, one should pause <code>mopidy</code>.
+
+=== Streaming to the DSP processor ===
 
 Send the audio towards [[install-DSP#user-content-Audio_path|camillaDSP]]:
 <pre>
 alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
+<p align="center">
+  [[https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-line_in_2.png | height=300px]]
+</p>
+The audio is mixed with the <code>snapclient</code> audio and sent to <code>camillaDSP</code>.
+Any client listening to the <code>snapserver</code> won't receive that audio.
+When playing the line-in audio, one should mute <code>snapclient</code>.
