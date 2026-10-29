@@ -73,10 +73,14 @@ When playing the line-in audio, one should mute <code>snapclient</code>.
 
 Based on the previous test, edit <code>$AUDIO_BASE_DIR/Services/dac-line_in.service</code>
 and modify the <code>Description</code> and <code>ExecStart</code> lines to suit your needs.
+<pre>
+nano $AUDIO_BASE_DIR/Services/dac-line_in.service
+</pre>
 
 Copy the service file to the system
 <pre>
 sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /lib/systemd/system/
+sudo systemctl daemon-reload
 </pre>
 
 Test the service:
