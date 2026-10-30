@@ -131,7 +131,7 @@ sudo passwd amp
 
 Else add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
 <pre>
-sudo usermod -G users,audio amp
+sudo usermod -a -G users,audio amp
 cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
