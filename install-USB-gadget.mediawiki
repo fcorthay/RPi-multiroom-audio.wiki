@@ -1,6 +1,6 @@
 The USB gadget allows to present the RPi as an audio DAC.
 
-= Setup =
+= Configuration =
 
 The audio path considered here is the one of a multiroom streamer which also acts as a local player:
 <img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-USB.png" />
