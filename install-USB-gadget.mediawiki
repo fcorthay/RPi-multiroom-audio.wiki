@@ -72,7 +72,7 @@ alsaloop -C hw:UAC2Gadget -P dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOP
 Once this works, edit a service definition (adapt the playback device):
 <pre>
 echo "dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
-sudo nano /lib/systemd/system/dac-usb.service
+sudo nano /etc/systemd/system/dac-usb.service
 </pre>
 and write (adapt the playback device):
 <pre>
