@@ -358,7 +358,7 @@ sed -i "s/Group=.*/Group=users/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # copy to system
 cat $CAMILLA_CONFIGURATION_DIR/camilladsp.service
-sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /lib/systemd/system
+sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /etc/systemd/system
 </pre>
 
 Test the service:
@@ -467,7 +467,7 @@ cat $CAMILLA_GUI_SERVICE_FILE
 
 Copy the service file to the system:
 <pre>
-sudo cp $CAMILLA_GUI_SERVICE_FILE /lib/systemd/system/
+sudo cp $CAMILLA_GUI_SERVICE_FILE /etc/systemd/system/
 </pre>
 
 Test the service:
