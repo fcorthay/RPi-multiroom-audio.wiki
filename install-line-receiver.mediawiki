@@ -79,7 +79,7 @@ nano $AUDIO_BASE_DIR/Services/dac-line_in.service
 
 Copy the service file to the system
 <pre>
-sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /lib/systemd/system/
+sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /etc/systemd/system/
 sudo systemctl daemon-reload
 </pre>
 
