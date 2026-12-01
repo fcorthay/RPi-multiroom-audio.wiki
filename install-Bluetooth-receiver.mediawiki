@@ -238,7 +238,7 @@ nano $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service
 
 Test the service:
 <pre>
-sudo cp $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service /lib/systemd/system/
+sudo cp $AUDIO_BASE_DIR/Bluetooth/dac-bluetooth.service /etc/systemd/system/
 sudo service dac-bluetooth start
 </pre>
 
