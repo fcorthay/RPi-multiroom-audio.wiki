@@ -156,7 +156,7 @@ If your BT audio stutters, do consider to connect your RPi to a wired Ethernet c
 
 Check the audio path:
 <pre>
-$AUDIO_BASE_DIR/Management/showInstallation.bash
+sudo $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 The BT audio source <code>bluealsa</code> samples 16&nbsp;bit audio at a 44.1&nbsp;lHz sampling rate.
