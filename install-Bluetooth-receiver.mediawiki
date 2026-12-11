@@ -38,7 +38,7 @@ sudo nano /etc/bluetooth/main.conf
 </pre>
 
 and change:
-* <code>Class = 0x404</code>
+* <code>Class = 0x200420</code>
 * <code>DiscoverableTimeout = 0</code>
 * <code>AlwaysPairable = true</code>
 * <code>PairableTimeout = 0</code>
