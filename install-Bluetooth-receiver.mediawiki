@@ -182,14 +182,31 @@ Connect a smartphone or any other Bluetooth audio source device to the RPi and s
 The <code>bluealsa-aplay</code> streamer is only capable to send audio
 to subdevice <code>0,0</code> on the <code>Loopback</code> device.
 
-Here we have 2 options:
-* define an audio device on the fly and map it to <code>Loopback,0,1</code>
-* define an audio device mapped to <code>Loopback,0,1</code> in <code>/etc/asound.conf</code>
-
-Defining an audio device on the fly and streaming to it can be done with:
+Specify an audio device:
 <pre>
-ALSA_CONFIG_PATH=<(cat /usr/share/alsa/alsa.conf; echo 'pcm.plugdmix01 { type plug slave.pcm "dmix:Loopback,0,1" }') \
-bluealsa-aplay -D plugdmix01 --pcm-buffer-time=5000000
+sudo nano /etc/asound.conf
+</pre>
+
+And write:
+<pre>
+pcm.dmixloop {
+    type dmix
+    ipc_key 4242
+    ipc_perm 0666
+    slave {
+        pcm "hw:Loopback,0,0"
+        format S32_LE
+        rate 48000
+        channels 2
+        period_size 2048
+        buffer_size 16384
+    }
+}
+
+pcm.loopback00 {
+    type plug
+    slave.pcm "dmixloop"
+}
 </pre>
 
 Defining an audio device in <code>/etc/asound.conf</code> done with:
@@ -204,6 +221,20 @@ Adjust the buffer time (given in microseconds) to have flawless music playing.
 == Streaming to the DSP processor ==
 
 Connect a smartphone or any other Bluetooth audio source device to the RPi and start playing.
+
+<pre>
+devices:
+  samplerate: 48000
+  capture_samplerate: 48000
+  chunksize: 4096
+  enable_rate_adjust: true
+  queuelimit: 4
+  target_level: 4096
+  adjust_period: 10
+  resampler:
+    profile: Balanced
+    type: AsyncSinc
+</pre>
 
 On the RPi, send the audio to <code>camillaDSP</code> via the <code>Loopback,0</code> device:
 <pre>
