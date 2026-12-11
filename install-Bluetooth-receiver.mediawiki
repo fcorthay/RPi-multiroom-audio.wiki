@@ -43,14 +43,22 @@ and change:
 * <code>AlwaysPairable = true</code>
 * <code>PairableTimeout = 0</code>
 
-One can also set the device's name in the same configuration file:
+One can also set the device's name with the command line:
 <pre>
-Name = BluePi
+bluetoothctl
+
+system-alias FabPlayer
+exit
 </pre>
 
 Restart the service:
 <pre>
 sudo systemctl restart bluetooth
+</pre>
+
+Check the installation:
+<pre>
+bluetoothctl show
 </pre>
 
 == ALSA backend ==
