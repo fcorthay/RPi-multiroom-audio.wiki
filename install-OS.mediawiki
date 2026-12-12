@@ -169,7 +169,7 @@ EOF'
 sudo modprobe snd-aloop
 </pre>
 
-This will, reveal a new sound card called <code>Loopback</code>.
+This will reveal a new sound card called <code>Loopback</code>.
 
 === Amplifier soundcard ===
 
@@ -236,6 +236,8 @@ nano RPi-multiroom-audio/configuration.bash
 source RPi-multiroom-audio/configuration.bash
 </pre>
 
+This also defines the <code>AUDIO_BASE_DIR</code> environment variable which tells where the repository has been cloned.
+
 The script <code>~/.bash_aliases</code>, if existing,  is called by <code>~/.bashrc</code> and thus run at login on the RPi.
 Add to it (adapt the path):
 <pre>
@@ -246,6 +248,14 @@ With this, one can reload the configuration with:
 <pre>
 source ~/.bash_aliases
 </pre>
+
+As not all programs are able to access the <code>Loopback</code> in multiplexing (<code>dmix</code>) mode,
+a sound configuration file will define the <code>loopback00</code> and <code>loopback01</code> inputs:
+<pre>
+sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
+</pre>
+
+<i>to do: CLI command to update the sampling rate in asound.conf</i>.
 
 = Backup =
 
