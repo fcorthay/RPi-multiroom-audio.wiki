@@ -70,32 +70,17 @@ Check the installation:
 bluetoothctl show
 </pre>
 
-Create a service for automatic connection:
+Enable automatic connection:
 <pre>
-sudo nano /etc/systemd/system/bt-agent.service
-</pre>
-and write:
-<pre>
-[Unit]
-Description=Bluetooth auto-pairing agent
-After=bluetooth.service
-Requires=bluetooth.service
-
-[Service]
-ExecStart=/usr/bin/bt-agent -c NoInputNoOutput
-ExecStartPost=/bin/sleep 2
-ExecStartPost=/usr/bin/bluetoothctl discoverable on
-ExecStartPost=/usr/bin/bluetoothctl pairable on
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
+sudo cp $AUDIO_BASE_DIR/Bluetooth/bt-autotrust-agent.py /usr/local/bin/
+sudo chmod +x /usr/local/bin/bt-autotrust-agent.py
+sudo cp $AUDIO_BASE_DIR/Bluetooth/bt-autotrust-agent.service /etc/systemd/system/
 </pre>
 
 Enable the service:
 <pre>
-sudo systemctl daemon-reload
-sudo systemctl enable --now bt-agent
+#sudo systemctl daemon-reload
+sudo systemctl enable --now bt-autotrust-agent
 </pre>
 
 == BT connection ==
@@ -112,28 +97,14 @@ List connected devices:
 bluetoothctl devices
 </pre>
 
-Clear list of connected devices:
+Possibly clear the list of connected devices:
 <pre>
 bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
 </pre>
 
-Prepare RPi for connection:
+List connected players:
 <pre>
-bluetoothctl power on
-bluetoothctl discoverable on
-bluetoothctl pairable on
-</pre>
-
-Pair a device to the RPi:
-<pre>
-/bin/sh -c 'yes | /usr/bin/bt-agent -c NoInputNoOutput'
-</pre>
-
-Save your connection:
-<pre>
-PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
-echo "saving connection from $PLAYER"
-bluetoothctl trust $PLAYER
+bluetoothctl player.list
 </pre>
 
 Check the status:
@@ -141,14 +112,12 @@ Check the status:
 bluetoothctl show
 </pre>
 
-== ALSA backend ==
-
-On a desktop system, [https://pipewire.org/ pipewire] redirects Bluetooth audio to the speakers.
-If one want to go through ALSA, one has to disable it:
+List the processes linked to BT:
 <pre>
-systemctl --user disable --now pipewire.service pipewire-pulse.service wireplumber.service
-systemctl --user mask pipewire.service pipewire-pulse.service wireplumber.service
+busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 </pre>
+
+== ALSA backend ==
 
 Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 <pre>
@@ -185,21 +154,7 @@ sudo systemctl disable bluealsa-aplay
 sudo systemctl daemon-reload
 </pre>
 
-== BT connected devices ==
-
-Check for BT connected devices:
-<pre>
-bluetoothctl player.list
-</pre>
-
-List the processes linked to BT:
-<pre>
-busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
-</pre>
-
 = First tests =
-
-== Audio path ==
 
 <b>Beware</b>: the RPi uses the same radio chip for Ethernet and Bluetooth.
 If your BT audio stutters, do consider to connect your RPi to a wired Ethernet connection.
@@ -209,10 +164,9 @@ Check the audio path:
 sudo $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
-The BT audio source <code>bluealsa</code> samples 16&nbsp;bit audio at a 44.1&nbsp;lHz sampling rate.
+The BT audio source <code>bluealsa</code> samples 16&nbsp;bit audio at a 44.1&nbsp;kHz sampling rate.
 This has to be encoded and resampled to the sample bit number and the sampling rate of the audio chain.
-
-== Streaming to the multiroom output ==
+This is done with the help of <code>/etc/asound.conf</code>.
 
 If playing, pause <i>Mopidy</i>:
 <pre>
@@ -221,69 +175,24 @@ $AUDIO_BASE_DIR/Mopidy/control.bash pause
 
 Connect a smartphone or any other Bluetooth audio source device to the RPi and start playing.
 
-The <code>bluealsa-aplay</code> streamer is only capable to send audio
-to subdevice <code>0,0</code> on the <code>Loopback</code> device.
-
-Specify an audio device:
+On the RPi, if the [https://github.com/snapcast/snapcast Snapcast] system is installed,
+send the audio to <code>snapserver</code> via the <code>loopback01</code> device:
 <pre>
-sudo nano /etc/asound.conf
+bluealsa-aplay --profile-a2dp -D loopback01
 </pre>
 
-And write:
+Else send it to <code>loopback00</code>:
 <pre>
-# Loopback 0 input
-pcm.dmixloop00 {
-    type dmix
-    ipc_key 4242
-    ipc_perm 0666
-    slave {
-        pcm "hw:Loopback,0,0"
-        format S32_LE
-        rate 48000
-        channels 2
-        period_size 2048
-        buffer_size 16384
-    }
-}
-
-pcm.loopback00 {
-    type plug
-    slave.pcm "dmixloop00"
-}
-# Loopback 1 input
-pcm.dmixloop01 {
-    type dmix
-    ipc_key 4243
-    ipc_perm 0666
-    slave {
-        pcm "hw:Loopback,0,1"
-        format S32_LE
-        rate 48000
-        channels 2
-        period_size 2048
-        buffer_size 16384
-    }
-}
-
-pcm.loopback01 {
-    type plug
-    slave.pcm "dmixloop01"
-}
+bluealsa-aplay --profile-a2dp -D loopback00
 </pre>
 
-Defining an audio device in <code>/etc/asound.conf</code> done with:
-<pre>
-sudo nano /etc/asound.conf
-</pre>
+If Snapcast is installed, the latter command doesn't go through it.
+This removes some of the latency, but the audio is only played locally.
 
-<i>To be continued...</i>
-
-Adjust the buffer time (given in microseconds) to have flawless music playing.
-
-== Streaming to the DSP processor ==
-
-If using [[install DSP|camillaDSP]], the 44.1&nbsp;kHz BT sampling rate has to be adapted to the DSP's 48&nbsp:kHz.
-This is done with the following setup in the <code>$CAMILLA_CONFIGURATION_FILE</code> configuration file:
+If using [[install DSP|camillaDSP]], the 44.1&nbsp;kHz BT sampling rate is adapted to DAC or amplifier output (e.g. 48&nbsp;kHz)
+with the help of <code>/etc/asound.conf</code>.
+Yet <code>camillaDSP</code> has to best adapt to it.
+Here a snippet of the <code>$CAMILLA_CONFIGURATION_FILE</code> configuration file:
 <pre>
 devices:
   samplerate: 48000
@@ -297,13 +206,6 @@ devices:
     profile: Balanced
     type: AsyncSinc
 </pre>
-
-On the RPi, send the audio to <code>camillaDSP</code> via the <code>Loopback,0</code> device:
-<pre>
-bluealsa-aplay -D plug:dmix:Loopback --pcm-buffer-time=5000000
-</pre>
-
-Adjust the buffer time (given in microseconds) to have flawless music playing.
 
 = Source switching =
 
