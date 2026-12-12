@@ -257,6 +257,17 @@ sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
 
 <i>to do: CLI command to update the sampling rate in asound.conf</i>.
 
+On a headless RPi, one can remove [https://pipewire.org/ PipeWire], so it doesn't interfere with the ALSA system:
+<pre>
+sudo apt purge pipewire pipewire-pulse wireplumber
+</pre>
+
+On a desktop environment, it is better to mask it:
+<pre>
+systemctl --user disable --now pipewire.socket pipewire-pulse.socket pipewire pipewire-pulse wireplumber
+systemctl --user mask pipewire.socket pipewire-pulse.socket pipewire pipewire-pulse wireplumber
+</pre>
+
 = Backup =
 
 Halt the RPi, remove the SD card and plug it into a card reader.
