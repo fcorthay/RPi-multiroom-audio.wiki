@@ -84,7 +84,8 @@ Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
 REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
 REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
-REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+# REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+REPLACEMENT+=" ! alsasink device=loopback0,$SNAPSERVER_LOOPBACK_SUBDEVICE"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
 sudo service mopidy restart
 </pre>
