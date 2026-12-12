@@ -260,6 +260,7 @@ sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
 On a headless RPi, one can remove [https://pipewire.org/ PipeWire], so it doesn't interfere with the ALSA system:
 <pre>
 sudo apt purge pipewire pipewire-pulse wireplumber
+sudo apt purge pulseaudio pulseaudio-module-bluetooth
 </pre>
 
 On a desktop environment, it is better to mask it:
