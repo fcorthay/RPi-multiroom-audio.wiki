@@ -32,16 +32,25 @@ sudo rfkill unblock bluetooth
 rfkill list
 </pre>
 
+In order to use ALSA, disable [https://pipewire.org/ PipeWire]:
+<pre>
+systemctl --user status wireplumber pipewire pipewire-pulse
+
+systemctl --user disable --now wireplumber pipewire pipewire-pulse pipewire.socket pipewire-pulse.socket
+</pre>
+
 In order to serve as a BT audio receiver, edit the BT configuration:
 <pre>
 sudo nano /etc/bluetooth/main.conf
 </pre>
 
 and change:
-* <code>Class = 0x200420</code>
+* <code>Class = 0x240414</code>
 * <code>DiscoverableTimeout = 0</code>
 * <code>AlwaysPairable = true</code>
 * <code>PairableTimeout = 0</code>
+* <code>JustWorksRepairing = always</code>
+* <code>AutoEnable = true</code> (should already be so)
 
 One can also set the device's name with the command line:
 <pre>
@@ -57,6 +66,77 @@ sudo systemctl restart bluetooth
 </pre>
 
 Check the installation:
+<pre>
+bluetoothctl show
+</pre>
+
+Create a service for automatic connection:
+<pre>
+sudo nano /etc/systemd/system/bt-agent.service
+</pre>
+and write:
+<pre>
+[Unit]
+Description=Bluetooth auto-pairing agent
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/bt-agent -c NoInputNoOutput
+ExecStartPost=/bin/sleep 2
+ExecStartPost=/usr/bin/bluetoothctl discoverable on
+ExecStartPost=/usr/bin/bluetoothctl pairable on
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+</pre>
+
+Enable the service:
+<pre>
+sudo systemctl daemon-reload
+sudo systemctl enable --now bt-agent
+</pre>
+
+== BT connection ==
+
+If the installation isn't new, clear BT history:
+<pre>
+sudo systemctl stop bluetooth
+sudo rm -rf /var/lib/bluetooth/*
+sudo systemctl start bluetooth
+</pre>
+
+List connected devices:
+<pre>
+bluetoothctl devices
+</pre>
+
+Clear list of connected devices:
+<pre>
+bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
+</pre>
+
+Prepare RPi for connection:
+<pre>
+bluetoothctl power on
+bluetoothctl discoverable on
+bluetoothctl pairable on
+</pre>
+
+Pair a device to the RPi:
+<pre>
+/bin/sh -c 'yes | /usr/bin/bt-agent -c NoInputNoOutput'
+</pre>
+
+Save your connection:
+<pre>
+PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
+echo "saving connection from $PLAYER"
+bluetoothctl trust $PLAYER
+</pre>
+
+Check the status:
 <pre>
 bluetoothctl show
 </pre>
@@ -99,48 +179,10 @@ sudo systemctl daemon-reload
 sudo service bluealsa restart
 </pre>
 
-As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service :
+As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service:
 <pre>
 sudo systemctl disable bluealsa-aplay
 sudo systemctl daemon-reload
-</pre>
-
-== BT connection ==
-
-Clear BT history:
-<pre>
-sudo systemctl stop bluetooth
-sudo rm -rf /var/lib/bluetooth/*
-sudo systemctl start bluetooth
-</pre>
-
-Clear list of connected devices:
-<pre>
-bluetoothctl devices | awk '{print $2}' | while read dev; do bluetoothctl remove $dev; done
-</pre>
-
-Prepare RPi for connection:
-<pre>
-bluetoothctl power on
-bluetoothctl discoverable on
-bluetoothctl pairable on
-</pre>
-
-Pair a device to the RPi:
-<pre>
-/bin/sh -c 'yes | /usr/bin/bt-agent -c NoInputNoOutput'
-</pre>
-
-Save your connection:
-<pre>
-PLAYER=`bluetoothctl player.list | sed 's/.*dev_//' | sed 's/\/.*//' | sed 's/_/:/g'`
-echo "saving connection from $PLAYER"
-bluetoothctl trust $PLAYER
-</pre>
-
-Check the status:
-<pre>
-bluetoothctl show
 </pre>
 
 == BT connected devices ==
