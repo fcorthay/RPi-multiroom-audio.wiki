@@ -231,7 +231,8 @@ sudo nano /etc/asound.conf
 
 And write:
 <pre>
-pcm.dmixloop {
+# Loopback 0 input
+pcm.dmixloop00 {
     type dmix
     ipc_key 4242
     ipc_perm 0666
@@ -247,7 +248,26 @@ pcm.dmixloop {
 
 pcm.loopback00 {
     type plug
-    slave.pcm "dmixloop"
+    slave.pcm "dmixloop00"
+}
+# Loopback 1 input
+pcm.dmixloop01 {
+    type dmix
+    ipc_key 4243
+    ipc_perm 0666
+    slave {
+        pcm "hw:Loopback,0,1"
+        format S32_LE
+        rate 48000
+        channels 2
+        period_size 2048
+        buffer_size 16384
+    }
+}
+
+pcm.loopback01 {
+    type plug
+    slave.pcm "dmixloop01"
 }
 </pre>
 
@@ -262,8 +282,8 @@ Adjust the buffer time (given in microseconds) to have flawless music playing.
 
 == Streaming to the DSP processor ==
 
-Connect a smartphone or any other Bluetooth audio source device to the RPi and start playing.
-
+If using [[install DSP|camillaDSP]], the 44.1&nbsp;kHz BT sampling rate has to be adapted to the DSP's 48&nbsp:kHz.
+This is done with the following setup in the <code>$CAMILLA_CONFIGURATION_FILE</code> configuration file:
 <pre>
 devices:
   samplerate: 48000
