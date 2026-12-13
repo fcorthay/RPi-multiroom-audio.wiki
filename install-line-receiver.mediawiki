@@ -71,7 +71,26 @@ When playing the line-in audio, one should mute <code>snapclient</code>.
 
 = System service =
 
-Based on the previous test, edit <code>$AUDIO_BASE_DIR/Services/dac-line_in.service</code>
+== CamillaDSP ==
+
+Using [[install DSP|CamillaDSP]] rather than <code>alsaloop</code> allows to control the streaming via an API.
+This comprises monitoring the level, setting the volume and muting the audio.
+
+Check (and possibly update) the configuration:
+<pre>
+nano $AUDIO_BASE_DIR/LineIn/lineIn.yaml
+</pre>
+
+Try it:
+<pre>
+/opt/camilladsp -c LineIn/lineIn.yaml
+
+/opt/camilladsp LineIn/lineIn.yaml
+</pre>
+
+== Service ==
+
+Based on the previous test, edit <code>$AUDIO_BASE_DIR/LineIn/dac-line_in.service</code>
 and modify the <code>Description</code> and <code>ExecStart</code> lines to suit your needs.
 <pre>
 nano $AUDIO_BASE_DIR/Services/dac-line_in.service
@@ -80,7 +99,7 @@ nano $AUDIO_BASE_DIR/Services/dac-line_in.service
 Copy the service file to the system
 <pre>
 sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /etc/systemd/system/
-sudo systemctl daemon-reload
+#sudo systemctl daemon-reload
 </pre>
 
 Test the service:
