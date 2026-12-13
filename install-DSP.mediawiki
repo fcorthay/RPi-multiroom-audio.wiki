@@ -465,6 +465,11 @@ sed -i "s/\/home\/pi\/camillagui-backend/$CAMILLA_BACKEND_DIR_ESCAPED/" $CAMILLA
 cat $CAMILLA_GUI_SERVICE_FILE
 </pre>
 
+To make sure that it starts after <code>camilladsp</code>, one might want to add the line:
+<pre>
+ExecStartPre=/bin/sleep 2
+</pre>
+
 Copy the service file to the system:
 <pre>
 sudo cp $CAMILLA_GUI_SERVICE_FILE /etc/systemd/system/
