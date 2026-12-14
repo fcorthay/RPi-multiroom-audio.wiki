@@ -122,7 +122,6 @@ busctl | head -n 1 | cut -c -$COLUMNS ; busctl | grep -i blue | cut -c -$COLUMNS
 Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 <pre>
 sudo apt install -y bluez-alsa-utils bluez-tools
-#sudo service bluealsa start
 </pre>
 
 From these, <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
