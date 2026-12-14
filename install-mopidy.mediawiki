@@ -178,10 +178,17 @@ $AUDIO_BASE_DIR/Mopidy/volume.bash -v mute
 $AUDIO_BASE_DIR/Mopidy/volume.bash -v unmute
 </pre>
 
+It also allows to get the current player state:
+<pre>
+$AUDIO_BASE_DIR/Mopidy/volume.bash state
+</pre>
+
 = Installation =
 
 The present installation is presented hereafter:
-<img src="https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-mopidy.png" />
+<p align="center">
+  [[https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-mopidy.png | height=200px]]
+</p>
 
 Mopidy reads music from the disk and sends it to the soundcard.
 
