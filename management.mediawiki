@@ -411,6 +411,12 @@ cat /lib/systemd/system/mopidy.service
 cat /lib/systemd/system/snapserver.service
 cat /lib/systemd/system/snapclient.service
 cat /lib/systemd/system/camilladsp.service
+
+cat /etc/systemd/system/dac-line_in.service
+cat /etc/systemd/system/dac-bluetooth.service
+
+cat /lib/systemd/system/bluealsa.service
+cat /etc/systemd/system/bt-autotrust-agent.service
 </pre>
 
 This presents the startup dependencies.
@@ -499,6 +505,8 @@ you should see lines with the local port <code>6680</code>.
 
 If [[install DSP#digital signal processing|CamillaDSP]] is running, you should see a line with the local port <code>5005</code>.
 If the [[install DSP#user interface|CamillaDSP GUI]] is running, you should see lines with the local port <code>5006</code>.
+
+If [[install-line-receiver#System_service|Line in to Loopback]] is running, you should see a line with the local port <code>5007</code>.
 
 == SD card speed ==
 
