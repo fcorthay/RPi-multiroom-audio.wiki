@@ -124,11 +124,6 @@ Install the [https://github.com/arkq/bluez-alsa BT audio ALSA backend]:
 sudo apt install -y bluez-alsa-utils bluez-tools
 </pre>
 
-Install the [https://github.com/altdesktop/playerctl media players controller]:
-<pre>
-sudo apt install -y playerctl
-</pre>
-
 From these, <code>bluealsa</code> serves the [https://en.wikipedia.org/wiki/List_of_Bluetooth_profiles#Advanced_Audio_Distribution_Profile_(A2DP) Advanced Audio Distribution Profile] (A2DP) pairing.
 It generates an audio source called <code>bluealsa</code> as seen from the command:
 <pre>
