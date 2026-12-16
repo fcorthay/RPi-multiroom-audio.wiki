@@ -220,15 +220,9 @@ $AUDIO_BASE_DIR/Mopidy/control.bash -v play
 
 The control script:
 <pre>
-$AUDIO_BASE_DIR/Bluetooth/streamControl.bash -v
+$AUDIO_BASE_DIR/Bluetooth/selectAudioSource.bash
 </pre>
-
-runs an infinite loop which:
-* on the connection of a Bluetooth device
-** pauses <i>mopidy</i>
-** sends a play command to the Bluetooth device
-* on the disconnection of the Bluetooth device
-** sends a play command to <i>mopidy</i>
+runs a state machine which switches between the possible sources.
 
 = Service =
 
