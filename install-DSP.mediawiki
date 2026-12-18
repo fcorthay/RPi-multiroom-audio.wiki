@@ -439,7 +439,7 @@ cat $CAMILLA_GUI_CONFIGURATION_FILE
 
 Start the graphical user interface:
 <pre>
-python3 $CAMILLA_BACKEND_DIR/main.py &
+python3 $CAMILLA_BACKEND_DIR/main.py
 </pre>
 
 Wait until the console displays a message similar to <code>======== Running on http://audioAmp.local:5006 ========</code>.
@@ -477,7 +477,7 @@ sudo cp $CAMILLA_GUI_SERVICE_FILE /etc/systemd/system/
 
 Test the service:
 <pre>
-sudo pkill -f CamillaDSP/Backend/main.py
+#sudo pkill -f CamillaDSP/Backend/main.py
 sudo systemctl daemon-reload
 sudo service camillagui start
 sudo service camillagui status
