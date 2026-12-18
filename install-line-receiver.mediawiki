@@ -45,7 +45,7 @@ is done for the following possible reasons:
 
 Send the audio towards [[install-snapserver#user-content-Installation-2|snapserver]]:
 <pre>
-alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,1 -c 2 -f S32_LE -r 48000 -t 30000
+alsaloop -C hw:sndrpihifiberry -P loopback01 -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 This corresponds to the following path:
 <p align="center">
@@ -60,7 +60,7 @@ When playing the line-in audio, one should pause <code>mopidy</code>.
 
 Send the audio towards [[install-DSP#user-content-Audio_path|camillaDSP]]:
 <pre>
-alsaloop -C hw:sndrpihifiberry -P dmix:Loopback,0,0 -c 2 -f S32_LE -r 48000 -t 30000
+alsaloop -C hw:sndrpihifiberry -P loopback00 -c 2 -f S32_LE -r 48000 -t 30000
 </pre>
 <p align="center">
   [[https://raw.githubusercontent.com/fcorthay/RPi-multiroom-audio/main/Management/audio_path-line_in_2.png | height=300px]]
@@ -98,7 +98,7 @@ nano $AUDIO_BASE_DIR/Services/dac-line_in.service
 
 Copy the service file to the system
 <pre>
-sudo cp $AUDIO_BASE_DIR/Services/dac-line_in.service /etc/systemd/system/
+sudo cp $AUDIO_BASE_DIR/LineIn/dac-line_in.service /etc/systemd/system/
 #sudo systemctl daemon-reload
 </pre>
 
