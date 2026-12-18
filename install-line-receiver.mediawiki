@@ -9,7 +9,7 @@ echo "channel nb     : $AUDIO_CHANNEL_NB"
 echo "samples bit nb : $AUDIO_BIT_NB"
 echo "sampling rate  : $AUDIO_RATE"
 echo
-$AUDIO_BASE_DIR/Management/showInstallation.bash
+sudo $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 == Streaming directly to the DAC ==
