@@ -418,7 +418,7 @@ sed -i "s/camilla_port:\s.*/camilla_port: $CAMILLA_CONTROL_PORT/" $CAMILLA_GUI_C
 # bind address
 hostname='0.0.0.0'
 hostname=`hostname`.local
-sed -i "s/bind_address:\s.*/bind_address: \"$hostname\"/" $CAMILLA_GUI_CONFIGURATION_FILE
+sed -i "s/bind_address:\s.*/bind_address: \"0.0.0.0\"/" $CAMILLA_GUI_CONFIGURATION_FILE
 # port
 sed -i "s/^port:\s.*/port: $CAMILLA_GUI_PORT/" $CAMILLA_GUI_CONFIGURATION_FILE
 # generic path
