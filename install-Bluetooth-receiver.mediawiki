@@ -32,13 +32,6 @@ sudo rfkill unblock bluetooth
 rfkill list
 </pre>
 
-In order to use ALSA, disable [https://pipewire.org/ PipeWire]:
-<pre>
-systemctl --user status wireplumber pipewire pipewire-pulse
-
-systemctl --user disable --now wireplumber pipewire pipewire-pulse pipewire.socket pipewire-pulse.socket
-</pre>
-
 In order to serve as a BT audio receiver, edit the BT configuration:
 <pre>
 sudo nano /etc/bluetooth/main.conf
@@ -54,10 +47,7 @@ and change:
 
 One can also set the device's name with the command line:
 <pre>
-bluetoothctl
-
-system-alias FabPlayer
-exit
+bluetoothctl system-alias FabPlayer
 </pre>
 
 Restart the service:
@@ -72,8 +62,6 @@ bluetoothctl show
 
 Enable automatic connection:
 <pre>
-sudo cp $AUDIO_BASE_DIR/Bluetooth/bt-autotrust-agent.py /usr/local/bin/
-sudo chmod +x /usr/local/bin/bt-autotrust-agent.py
 sudo cp $AUDIO_BASE_DIR/Bluetooth/bt-autotrust-agent.service /etc/systemd/system/
 </pre>
 
@@ -82,6 +70,9 @@ Enable the service:
 #sudo systemctl daemon-reload
 sudo systemctl enable --now bt-autotrust-agent
 </pre>
+
+Connect to the BT from a phone or another device.
+You will see the device, but not yet play audio.
 
 == BT connection ==
 
@@ -149,8 +140,7 @@ sudo service bluealsa restart
 
 As we are going to use the play command differently, disable the <code>bluealsa-aplay</code> service:
 <pre>
-sudo systemctl disable bluealsa-aplay
-sudo systemctl daemon-reload
+sudo systemctl disable --now bluealsa-aplay
 </pre>
 
 = First tests =
