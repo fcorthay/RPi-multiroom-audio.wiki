@@ -125,13 +125,13 @@ sudo apt install -y git
 
 If the <code>amp</code> user doesn't exist yet, create it:
 <pre>
-sudo useradd -m -g users -G dialout,audio,sudo -s /bin/bash amp
+sudo useradd -m -g users -G dialout,audio,bluetooth,sudo -s /bin/bash amp
 sudo passwd amp
 </pre>
 
-Else add the <code>amp</code> user to the <code>users</code> and <code>audio</code> groups:
+Else add the <code>amp</code> user to the <code>users</code>, <code>audio</code> and <code>bluetooth</code> groups:
 <pre>
-sudo usermod -a -G users,audio amp
+sudo usermod -a -G users,audio,bluetooth amp
 cat /etc/group | grep users
 sudo chown amp:users /home/amp
 </pre>
