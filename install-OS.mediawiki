@@ -255,7 +255,7 @@ a sound configuration file will define the <code>loopback00</code> and <code>loo
 sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
 </pre>
 
-<i>to do: CLI command to update the sampling rate in asound.conf</i>.
+<i>to do: CLI command to update the sampling rate and the bit nb in asound.conf</i>.
 
 On a headless RPi, one can remove [https://pipewire.org/ PipeWire], so it doesn't interfere with the ALSA system:
 <pre>
