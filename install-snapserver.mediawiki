@@ -43,7 +43,7 @@ With this, we can change the audio stream source in the snapserver configuration
 <pre>
 source ~/.bash_aliases
 ORIGINAL='source = pipe:///tmp/snapfifo?name=default'
-REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+REPLACEMENT="#$ORIGINAL\nsource = alsa:///?name=Loopback&device=hw:$ALSA_LOOPBACK_SNAPCAST_PLAYBACK_DEVICE"
 ORIGINAL=${ORIGINAL////\\/}
 REPLACEMENT=${REPLACEMENT//&/\\&}
 REPLACEMENT=${REPLACEMENT////\\/}
@@ -82,10 +82,10 @@ sudo service snapserver status | cat
 Connect the <i>mopidy</i> output to the <code>Loopback</code> device:
 <pre>
 ORIGINAL="output = alsasink device=dmix:$AMPLIFIER_SOUNDCARD"
-REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
-REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
-# REPLACEMENT+=" ! alsasink device=dmix:$ALSA_LOOPBACK_CAPTURE_DEVICE,$SNAPSERVER_LOOPBACK_SUBDEVICE"
-REPLACEMENT+=" ! alsasink device=loopback0,$SNAPSERVER_LOOPBACK_SUBDEVICE"
+#REPLACEMENT="#$ORIGINAL\noutput = audioresample ! audioconvert"
+#REPLACEMENT+=" ! audio\/x-raw,rate=$AUDIO_RATE,channels=2,format=S${AUDIO_BIT_NB}LE"
+#REPLACEMENT+=" ! alsasink device=$ALSA_LOOPBACK_SNAPCAST_CAPTURE_DEVICE"
+REPLACEMENT="#$ORIGINAL\noutput = alsasink device=$ALSA_LOOPBACK_SNAPCAST_CAPTURE_DEVICE"
 sudo sed -i "s/$ORIGINAL/$REPLACEMENT/" /etc/mopidy/mopidy.conf
 sudo service mopidy restart
 </pre>
@@ -215,7 +215,7 @@ alias snapstatus='getsnapserver && $AUDIO_BASE_DIR/Snapcast/getStatus.py -s $SNA
 
 Check the audio path:
 <pre>
-$AUDIO_BASE_DIR/Management/showInstallation.bash
+sudo $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
 See the devices served:
