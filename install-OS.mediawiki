@@ -263,8 +263,6 @@ Copy the definition to the system:
 sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
 </pre>
 
-<i>to do: CLI command to update the sampling rate and the bit nb in asound.conf</i>.
-
 On a headless RPi, one can remove [https://pipewire.org/ PipeWire], so it doesn't interfere with the ALSA system:
 <pre>
 sudo apt purge pipewire pipewire-pulse wireplumber
