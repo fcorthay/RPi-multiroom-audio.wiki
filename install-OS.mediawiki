@@ -250,7 +250,15 @@ source ~/.bash_aliases
 </pre>
 
 As not all programs are able to access the <code>Loopback</code> in multiplexing (<code>dmix</code>) mode,
-a sound configuration file will define the <code>loopback00</code> and <code>loopback01</code> inputs:
+a sound configuration file will define the <code>loopback00</code> and <code>loopback01</code> inputs.
+
+Update configuration:
+<pre>
+sed -i "s/rate .*/rate $AUDIO_RATE/g" $AUDIO_BASE_DIR/Management/asound.conf
+sed -i "s/format .*/format S${AUDIO_BIT_NB}_LE/g" $AUDIO_BASE_DIR/Management/asound.conf
+</pre>
+
+Copy the definition to the system:
 <pre>
 sudo cp $AUDIO_BASE_DIR/Management/asound.conf /etc/
 </pre>
