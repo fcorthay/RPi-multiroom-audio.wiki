@@ -9,6 +9,11 @@ Yet from one room amplifier to another, some changes may have to be done.
 As different amps may have different configurations, such as the amplifiers,
 the files in <code>RPi-multiroom-audio/LocalSettings</code> are ignored on a master <code>git push</code>.
 
+Prevent local changes on the configuration script to be overwritten:
+<pre>
+git update-index --skip-worktree configuration.bash
+</pre>
+
 Backup the files before a new <code>git pull</code> and restore them afterwards:
 <pre>
 source ~/.bash_aliases
