@@ -221,7 +221,11 @@ echo
 echo "sampling rate : $AMPLIFIER_RATE"
 AMPLIFIER_FORMAT=`aplay -v -D dmix:$AMPLIFIER_SOUNDCARD --dump-hw-params /dev/zero 2>&1| grep ^FORMAT | sed 's/.*:\s*//'`
 echo "samples format: $AMPLIFIER_FORMAT"
-alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
+</pre>
+
+Restart the music:
+<pre>
+alsaloop -C hw:$ALSA_LOOPBACK_SOUNDCARD_PLAYBACK_DEVICE -P plughw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
 </pre>
 
 Edit a stereo to mono configuration file.
@@ -236,23 +240,23 @@ cat << EOF > $CAMILLA_CONFIG_FILE
 ---
 devices:
   samplerate: $AMPLIFIER_RATE
+  capture_samplerate: $AUDIO_RATE
   enable_rate_adjust: true
   resampler:
     type: AsyncPoly
     interpolation: Cubic
-  capture_samplerate: $AUDIO_RATE
   chunksize: 2048
   silence_threshold: -60
   silence_timeout: 3.0
   capture:
     type: Alsa
     channels: 2
-    device: "hw:Loopback,1,$CAMILLADSP_LOOPBACK_SUBDEVICE"
+    device: "$ALSA_LOOPBACK_SOUNDCARD_PLAYBACK_DEVICE"
     format: $AMPLIFIER_FORMAT
   playback:
     type: Alsa
     channels: 2
-    device: "dmix:$AMPLIFIER_SOUNDCARD"
+    device: "hw:$AMPLIFIER_SOUNDCARD"
     format: $AMPLIFIER_FORMAT
 
 EOF
@@ -309,6 +313,7 @@ $AUDIO_BASE_DIR/Management/showInstallation.bash
 Free the path for <i>CamillaDSP</i> and test it:
 <pre>
 sudo pkill alsaloop
+sleep 1
 /opt/camilladsp $CAMILLA_CONFIG_FILE &
 </pre>
 
@@ -353,7 +358,6 @@ ls -l $CAMILLA_CONFIGURATIONS_DIR
 
 Link the configuration to the passthrough:
 <pre>
-source $AUDIO_BASE_DIR/configuration.bash
 ln -fs $CAMILLA_CONFIG_FILE $CAMILLA_CONFIGURATION_FILE
 </pre>
 
@@ -373,13 +377,14 @@ sed -i "s/Group=.*/Group=users/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 sed -i "s/WantedBy=graphical.target/WantedBy=multi-user.target/" $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 # copy to system
 cat $CAMILLA_CONFIGURATION_DIR/camilladsp.service
-sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /etc/systemd/system
+
+sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /etc/systemd/system/
 </pre>
 
 Test the service:
 <pre>
 sudo pkill camilladsp
-sudo systemctl daemon-reload
+#sudo systemctl daemon-reload
 sudo service camilladsp start
 sudo service camilladsp status | cat
 </pre>
