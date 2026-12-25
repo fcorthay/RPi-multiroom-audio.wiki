@@ -119,13 +119,23 @@ The present time path can be checked with:
 $AUDIO_BASE_DIR/Management/showInstallation.bash
 </pre>
 
+The loopback devices can be checked with:
+<pre>
+env | grep ALSA
+</pre>
+
 In a first step, we will replace the DSP by a simple forwarding by <code>alsaloop</code>.
 This is done in 2&nbsp;steps:
 
 1. Reroute the audio stream which was going to the soundcard and bring it to the loopback device.
 In the case of <i>snapclient</i>:
 <pre>
-sudo sed -i "s/$AMPLIFIER_SOUNDCARD/Loopback/" /etc/default/snapclient
+SNAPCLIENT_CONFIG_FILE='/etc/default/snapclient'
+sudo sed -i 's/^SNAPCLIENT_OPTS/# &/' $SNAPCLIENT_CONFIG_FILE
+snapclientHost=`cat $SNAPCLIENT_CONFIG_FILE | grep ^SNAPCLIENT_OPTS | sed 's/.*--host *//' | sed 's/ .*//'`
+echo "SNAPCLIENT_OPTS=\"--host $snapclientHost --soundcard $ALSA_LOOPBACK_SOUNDCARD_CAPTURE_DEVICE\"" >> $SNAPCLIENT_CONFIG_FILE
+cat $SNAPCLIENT_CONFIG_FILE
+
 sudo service snapclient restart
 </pre>
 
@@ -133,10 +143,15 @@ sudo service snapclient restart
 
 2. Bridge the <code>loopback</code> audio to the soundcard:
 <pre>
-alsaloop -C hw:$ALSA_LOOPBACK_PLAYBACK_DEVICE,$CAMILLADSP_LOOPBACK_SUBDEVICE -P hw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
+alsaloop -C hw:$ALSA_LOOPBACK_SOUNDCARD_PLAYBACK_DEVICE -P plughw:$AMPLIFIER_SOUNDCARD
 </pre>
 
 In the preceeding command, <code>C</code> defines the ''capture'' and <code>P</code> the ''playback'' devices.
+
+If it works fine, run the streaming in backgroung:
+<pre>
+alsaloop -C hw:$ALSA_LOOPBACK_SOUNDCARD_PLAYBACK_DEVICE -P plughw:$AMPLIFIER_SOUNDCARD 2>/dev/null &
+</pre>
 
 = Digital Signal Processing =
 
