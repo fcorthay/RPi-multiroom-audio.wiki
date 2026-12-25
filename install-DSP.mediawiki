@@ -381,6 +381,21 @@ cat $CAMILLA_CONFIGURATION_DIR/camilladsp.service
 sudo cp $CAMILLA_CONFIGURATION_DIR/camilladsp.service /etc/systemd/system/
 </pre>
 
+To ensure it doesn't start too early, one might want to have:
+<pre>
+After=sound.target alsa-restore.service
+Wants=sound.target
+</pre>
+
+With an <code>ezsound6x8</code> soundcard, I had to add a loop to have it on before starting <code>CamillaDSP</code>:
+<pre>
+ExecStartPre=/bin/sh -c 'until aplay -q -D hw:ezsound6x8,1 -t raw -f S24_LE -c 8 -r 96000 -d 1 /dev/zero; do sleep 1; done'
+...
+Restart=on-failure
+RestartSec=2
+TimeoutStartSec=20
+</pre>
+
 Test the service:
 <pre>
 sudo pkill camilladsp
@@ -487,7 +502,7 @@ cat $CAMILLA_GUI_SERVICE_FILE
 
 To make sure that it starts after <code>camilladsp</code>, one might want to add the line:
 <pre>
-ExecStartPre=/bin/sleep 2
+Wants=camilladsp.service
 </pre>
 
 Copy the service file to the system:
@@ -500,20 +515,13 @@ Test the service:
 #sudo pkill -f CamillaDSP/Backend/main.py
 sudo systemctl daemon-reload
 sudo service camillagui start
-sudo service camillagui status
+echo q | service camillagui status
 </pre>
 
 Once the backend GUI web page works, enable the service:
 <pre>
 sudo systemctl enable camillagui
 </pre>
-
-I had the problem that <code>camiullagui</code> had started before <code>camiulladsp</code> was fully ready.
-To cope for this, I have added in the service description file
-* within <code>[Unit]</code>:
-** <code>Requires=camilladsp.service</code>
-* within <code>[Service]</code>:
-** <code>ExecStartPre=/bin/sleep 2</code>
 
 = Changing the configuration =
 
