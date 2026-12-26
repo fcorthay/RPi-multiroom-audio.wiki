@@ -308,6 +308,23 @@ aplay -l | grep ^card
 nano $CAMILLA_CONFIGURATION_FILE
 </pre>
 
+== Sound test ==
+
+Test the sound on the ALSA loopback inputs:
+<pre>
+speaker-test -D loopback01 -l 2 -c 2 -t sine
+speaker-test -D loopback00 -l 2 -c 2 -t sine
+</pre>
+
+Test the sound on the amplifier output (adapt the service and the channel number):
+<pre>
+sudo $AUDIO_BASE_DIR/Management/showInstallation.bash
+
+sudo service camilladsp stop
+speaker-test -D plughw:$AMPLIFIER_SOUNDCARD -l 2 -c 2 -t sine
+sudo service camilladsp restart
+</pre>
+
 == Output volume ==
 
 The volume is given  by a series of volume controls along the audio chain.
